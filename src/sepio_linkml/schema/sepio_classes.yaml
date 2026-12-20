@@ -781,6 +781,20 @@ classes:
         range: Qualifier
         required: false
         multivalued: true
+      negated:
+        description: A boolean flag set to 'true' to represent a negation of the proposition
+          expressed by the subject, predicate, object, and qualifier(s) of the Statment 
+          (e.g. that "Variant X is NOT pathogenic for Disease Y")
+        comments:
+        - Along with the 'subject', 'predicate', 'object', and 'qualifier' attributes,
+          the 'negated' element contributes to the semantics of the possible fact
+          that a Statement assesses or puts forth as true.
+        - When proposition semantics are cpatured in a separate Proposition object, use its 
+          negated attribute instead of this attribute on the Statement.
+        status: Draft
+        range: boolean
+        required: false
+        multivalued: false
       direction:
         description: A term indicating whether the Statement supports, disputes, or
           remains neutral w.r.t. the validity of the Proposition it evaluates.
@@ -1233,13 +1247,13 @@ classes:
       \ it; (2) in Evidence Lines to represent the possible fact that an argument\
       \ built from evidence items is evaluated against."
     from_schema: https://w3id.org/sepio-model
-    status: Informative
+    status: Draft
     is_a: Entity
     attributes:
       proposition_text:
         description: A natural-language expression of the Proposition's meaning (i.e.
           the 'possible fact' it expresses).
-        status: Informative
+        status: Draft
         range: string
         required: false
         multivalued: false
@@ -1253,7 +1267,7 @@ classes:
           about variation (e.g. a statement that a gene is valid for some disease
           is one type of evidence that may support the pathogenicity of a variant
           that affects that gene).
-        status: Informative
+        status: Draft
         range: string
         required: true
         multivalued: false
@@ -1268,7 +1282,7 @@ classes:
           the predicate value set might include terms from the GENO ontology defining  'pathogenic
           for condition', 'benign for condition', and 'uncertain significance for
           condition' relationships (GENO:0000840, GENO:0000843, GENO:0000845).
-        status: Informative
+        status: Draft
         range: Coding
         required: true
         multivalued: false
@@ -1279,7 +1293,7 @@ classes:
         - The object of a Proposition can be any Entity or concept that is related
           to the subject, e.g. for Genetic Variation subjects this is often a disease,
           drug, gene, molecular consequence, functional impact on gene or protein.
-        status: Informative
+        status: Draft
         range: string
         required: true
         multivalued: false
@@ -1313,7 +1327,7 @@ classes:
           \ which conceptually specialize the core-im 'qualifier' property. Under\
           \ this approach, the core 'qualifier' acts as a placeholder to seed such\
           \ specializations, but is not used directly in profiles."
-        status: Informative
+        status: Draft
         range: Qualifier
         required: false
         multivalued: true
@@ -1323,9 +1337,9 @@ classes:
           "Variant X is NOT pathogenic for Disease Y")
         comments:
         - Along with the 'subject', predicate', 'object', and 'qualifier' attributes,
-          the 'negated' element contributes to the semantics of the 'possible fact'
+          the 'negated' element contributes to the semantics of the possible fact
           that a Proposition expresses.
-        status: Informative
+        status: Draft
         range: boolean
         required: false
         multivalued: false

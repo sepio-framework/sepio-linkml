@@ -558,12 +558,12 @@
 <hr/>
 <p><a href="../../slots/negated/">negated</a> --&gt; <a href="../../types/Boolean/">Boolean</a> [0..1] <br/></p>
 <blockquote>
-<p>A boolean flag set to 'true' to represent a negation of the proposition expressed by the subject, predicate, object, and qualifier(s) (e.g. that "Variant X is NOT pathogenic for Disease Y")</p>
+<p>A boolean flag set to 'true' to represent a negation of the proposition expressed by the subject, predicate, object, and qualifier(s) of the Statment (e.g. that "Variant X is NOT pathogenic for Disease Y")</p>
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* Along with the 'subject', 'predicate', 'object', and 'qualifier' attributes, the 'negated' element contributes to the semantics of the 'possible fact' that a Statement assesses or puts forth as true.<br/>
-* When a separate Proposition object is used, its negated attribute is used instead of this attribute on the Statement.<br/>
+* Along with the 'subject', 'predicate', 'object', and 'qualifier' attributes, the 'negated' element contributes to the semantics of the possible fact that a Statement assesses or puts forth as true.<br/>
+* When proposition semantics are cpatured in a separate Proposition object, use its negated attribute instead of this attribute on the Statement.<br/>
 </details>
 <hr/>
 <p><a href="../../slots/direction/">direction</a> --&gt; <a href="../../types/String/">String</a> [0..1] <br/></p>
@@ -979,16 +979,16 @@
 <span class="w">  </span><span class="nt">negated</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">negated</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A boolean flag set to 'true' to represent a negation of the proposition</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">expressed by the subject, predicate, object, and qualifier(s) (e.g. that "Variant</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">X is NOT pathogenic for Disease Y")</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">expressed by the subject, predicate, object, and qualifier(s) of the Statment</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">(e.g. that "Variant X is NOT pathogenic for Disease Y")</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Along with the 'subject', 'predicate', 'object', and 'qualifier' attributes,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the 'negated' element contributes to the semantics of the 'possible fact' that</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the 'negated' element contributes to the semantics of the possible fact that</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a Statement assesses or puts forth as true.</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">When a separate Proposition object is used, its negated attribute is used instead</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of this attribute on the Statement.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">When proposition semantics are cpatured in a separate Proposition object, use</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">its negated attribute instead of this attribute on the Statement.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
-<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
@@ -1352,16 +1352,16 @@
 <span class="w">  </span><span class="nt">negated</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">negated</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A boolean flag set to 'true' to represent a negation of the proposition</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">expressed by the subject, predicate, object, and qualifier(s) (e.g. that "Variant</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">X is NOT pathogenic for Disease Y")</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">expressed by the subject, predicate, object, and qualifier(s) of the Statment</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">(e.g. that "Variant X is NOT pathogenic for Disease Y")</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Along with the 'subject', 'predicate', 'object', and 'qualifier' attributes,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the 'negated' element contributes to the semantics of the 'possible fact' that</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the 'negated' element contributes to the semantics of the possible fact that</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a Statement assesses or puts forth as true.</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">When a separate Proposition object is used, its negated attribute is used instead</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of this attribute on the Statement.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">When proposition semantics are cpatured in a separate Proposition object, use</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">its negated attribute instead of this attribute on the Statement.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
-<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>

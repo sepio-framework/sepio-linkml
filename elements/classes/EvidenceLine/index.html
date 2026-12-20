@@ -329,12 +329,12 @@
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
 <h1 id="class-evidence-line-evidenceline">Class: Evidence Line (EvidenceLine)</h1>
-<p><em>An independent, evidence-based argument that may support or refute the validity of a specific proposition. The strength and direction of this argument is based on an interpretation of one or more pieces of information as evidence for or against the target proposition.</em></p>
+<p><em>An independent, evidence-based argument that may support or refute the validity of a specific proposition. The strength and direction of this argument are based on an interpretation of one or more pieces of information as evidence for or against the target proposition.</em></p>
 <h2 id="comments">Comments</h2>
 <ul>
-<li>Evidence Lines are used to capture various pieces of information (i.e. 'evidence items') that are assessed together as an argument for or against some 'target proposition' - and to report the direction (supports or disputes) and strength (e.g. strong, moderate, weak) that the argument is determined to make. For example, the various allele counts and population frequency calculations for the BRCA2 c.8023A&gt;G variant in the ExAC database are evidence items that may be collectively assessed to build an EvidenceLine making argument of 'moderate' strength that 'supports' a target proposition that the variant is pathogenic for Breast Cancer.</li>
+<li>Evidence Lines are used to capture various pieces of information (i.e. 'evidence items') that are assessed together as an argument for or against some 'target proposition' - and to report the direction (supports or disputes) and strength (e.g. strong, moderate, weak) that the argument is determined to make. For example, the various allele counts and population frequency calculations for the BRCA2 c.8023A&gt;G variant in the ExAC database are evidence items that may be collectively assessed to build an EvidenceLine making an argument of 'moderate' strength that 'supports' a target proposition that the variant is pathogenic for Breast Cancer.</li>
 <li>Evidence Lines are flexible with respect to the granularity of arguments they support, and the scope of evidence items they can collectively assess. Narrow scoping will bucket available evidence into many, fine-grained Evidence Lines that make the most atomic independently meaningful arguments possible. The ACMG Variant Pathogenicity Interpretation Guidelines are an example of a fairly fine-grained evidence interpretation framework. Broader scoping approaches may organize the same available evidence into fewer Evidence Lines that build and assess less atomic arguments based on a wider and more diverse set of evidence items.  For example, CIViC curators assess the strength and direction of evidence items at the level of <em>all information reported in a publication for a specific study</em> - which can encompass many different results and evidence types that under more fine-grained interpretation approaches might be split apart and assessed as separate lines of evidence.</li>
-<li>This CIViC EID5682 record (<a href="https://civicdb.org/evidence/5682/summary">https://civicdb.org/evidence/5682/summary</a>) is a clear example of this - illustrating how ACMG-curated evidence assessed at a finer-grained level would lend itself to SEPIO representations that creates a larger number of more atomic Evidence Lines, as compared to how CIViC-curated evidence from the same source or publication would be represented. We see here that CIViC evidence assessments are performed at the level of all results reported in PMID:23143947 - which SEPIO would capture as a single Evidence Line that assigns a strength (level C) and direction (supports) to the collective argument made by this evidence. However, as detailed in the free-text summary of this EID, the more fine-grained ACMG framework breaks out and separately assess two arguments here - one based on criterion PP1 (disease co-segregation evidence), and one based on criterion PP4 (highly specific gene-phenotype information) - which SEPIO woudl capture as two distinct Evidence Lines.</li>
+<li>This CIViC EID5682 record (<a href="https://civicdb.org/evidence/5682/summary">https://civicdb.org/evidence/5682/summary</a>) is a clear example of this - illustrating how ACMG-curated evidence assessed at a finer-grained level would lend itself to SEPIO representations that create a larger number of more atomic Evidence Lines, as compared to how CIViC-curated evidence from the same source or publication would be represented. We see here that CIViC evidence assessments are performed at the level of all results reported in PMID:23143947 - which SEPIO would capture as a single Evidence Line that assigns a strength (level C) and direction (supports) to the collective argument made by this evidence. However, as detailed in the free-text summary of this EID, the more fine-grained ACMG framework breaks out and separately assesses two arguments here - one based on criterion PP1 (disease co-segregation evidence), and one based on criterion PP4 (highly specific gene-phenotype information) - which SEPIO would capture as two distinct Evidence Lines.</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/class/EvidenceLine">sepio_linkml:class/EvidenceLine</a></p>
 <pre class="mermaid"><code> classDiagram
@@ -494,7 +494,7 @@
 <details>
 <summary>Implementation Guidance</summary>
 * A given Evidence Line may be supported by one or many individual evidence items. What matters is that all evidence items in a given Evidence Line get collectively assessed and assigned direction and strength  as a single argument for or against a target proposition.<br/>
-* Different types and scales of information entity can serve as evidence (experimental measurements or observations, data tables or figures, images, prior assertions, etc.) Only when assessed as evidence do we consider the information to be an 'Evidence Item'.  For example, a piece of population frequency data about BRCA2 c.8023A&gt;G  becomes an Evidence Item when it is assessed for the support it may offer for a target proposition (e.g. the prospect of the variant’s pathogenicity).<br/>
+* Different types and scales of information entity can serve as evidence (experimental measurements or observations, data tables or figures, images, prior assertions, etc.). Only when assessed as evidence do we consider the information to be an 'Evidence Item'.  For example, a piece of population frequency data about BRCA2 c.8023A&gt;G  becomes an Evidence Item when it is assessed for the support it may offer for a target proposition (e.g. the prospect of the variant’s pathogenicity).<br/>
 </details>
 <hr/>
 <p><a href="../../slots/direction_of_evidence_provided/">direction_of_evidence_provided</a> --&gt; <a href="../../types/String/">String</a> [0..1] <br/></p>
@@ -508,7 +508,7 @@
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* Values of this attribute can be defined by for a given profile based on domain/application needs, but should be framed in qualitative terms (e.g. 'strong', 'moderate', 'weak'). The 'score_of_evidence_provided' attribute can be used to report quantitative assessments of evidence provided.<br/>
+* Values of this attribute can be defined for a given profile based on domain/application needs, but should be framed in qualitative terms (e.g. 'strong', 'moderate', 'weak'). The 'score_of_evidence_provided' attribute can be used to report quantitative assessments of evidence provided.<br/>
 </details>
 <hr/>
 <p><a href="../../slots/score_of_evidence_provided/">score_of_evidence_provided</a> --&gt; <a href="../../types/Float/">Float</a> [0..1] <br/></p>
@@ -555,7 +555,7 @@
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
 <summary>Implementation Guidance</summary>
-* The term 'authored' as used in the model refers to the generation of 'information content' in the abstract  sense, as opposed to a concrete encoding of this information in a specific language or format. e.g. for a Statement, this attribute captures when the information content expressed in the Statement was first generated by an agent.  Information about when a particular concrete encoding of this information was created (e.g. as row in a table, or object in a json document) would live in a RecordMetadata object attached to the Information Entity).<br/>
+* The term 'authored' as used in the model refers to the generation of 'information content' in the abstract  sense, as opposed to a concrete encoding of this information in a specific language or format. e.g. for a Statement, this attribute captures when the information content expressed in the Statement was first generated by an agent.  Information about when a particular concrete encoding of this information was created (e.g. as a row in a table, or an object in a json document) would live in a RecordMetadata object attached to the Information Entity.<br/>
 </details>
 <p><a href="../../slots/specified_by/">specified_by</a> --&gt; <a href="../../types/String/">String</a> [*] <br/></p>
 <blockquote>
@@ -584,8 +584,8 @@
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
 <summary>Implementation Guidance</summary>
-* This field captures terms representing TYPES of methods applied, vs the 'specified_by' or'supporting_methods' attributes which capture specific INSTANCES of methods used. These may include types of methods that directly produced the Information Entity, or upstream/accessory methods that indirectly support creation of the Information Entity<br/>
-* Implementers should define a relevant source or set of method type codes/terms to use here, based on the needs of the domain or application.'<br/>
+* This field captures terms representing TYPES of methods applied, vs the 'specified_by' or 'supporting_methods' attributes which capture specific INSTANCES of methods used. These may include types of methods that directly produced the Information Entity, or upstream/accessory methods that indirectly support creation of the Information Entity.<br/>
+* Implementers should define a relevant source or set of method type codes/terms to use here, based on the needs of the domain or application.<br/>
 </details>
 <p><a href="../../slots/derived_from/">derived_from</a> --&gt; <a href="../InformationEntity/">InformationEntity</a> [*] <br/></p>
 <blockquote>
@@ -603,12 +603,12 @@
 </details>
 <p><a href="../../slots/sources/">sources</a> --&gt; <a href="../../types/String/">String</a> [*] <br/></p>
 <blockquote>
-<p>A document or other informtion resource in which the information entity, or evidence supporting it, is reported. <br/></p>
+<p>A document or other information resource in which the information entity, or evidence supporting it, is reported. <br/></p>
 </blockquote>
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
 <summary>Implementation Guidance</summary>
-* This attribute is more general than InformationEntity.reported_in (which is used to references a Docuement that directly reports the infrormation), and Statement.has_evidence_from_sources (which is used to reference resources that provided evidence used to generate the knowledge expressed in a Statement). It can be used to cover both cases, in situations where a data provider does not know which is the case, or does not wish to make the distinction.<br/>
+* This attribute is more general than InformationEntity.reported_in (which is used to reference a Document that directly reports the information), and Statement.has_evidence_from_sources (which is used to reference resources that provided evidence used to generate the knowledge expressed in a Statement). It can be used to cover both cases, in situations where a data provider does not know which is the case, or does not wish to make the distinction.<br/>
 </details>
 <p><a href="../../slots/information_quality/">information_quality</a> --&gt; <a href="../Coding/">Coding</a> [0..1] <br/></p>
 <blockquote>
@@ -619,8 +619,8 @@
 <summary>Implementation Guidance</summary>
 * This is typically based on the quality of design and execution of the study or curation activity that generated it (e.g. were relevant controls assessed to show instruments were working, were all samples taken care of and handled identically, are methods sound and well documented, etc.).<br/>
 * The quality of information is intrinsic to the information itself, and not to a particular application of the information (e.g. as evidence for making an Assertion)<br/>
-* The quality of information is one factor that goes into the confidence we have in the information''s veracity (i.e. that it is an accurate reflection of reality it intends to measure or describe). Other factors informing confidence may include who did it (we may just not trust some Agents), when (if data created 500 years ago, we may have less confidence in it), and for Assertions, the relevance and abundance of supporting evidence.<br/>
-* Implementers should define a relevant source of codes or terms to use here, based on the needs of the domain or application.'<br/>
+* The quality of information is one factor that goes into the confidence we have in the information's veracity (i.e. that it is an accurate reflection of reality it intends to measure or describe). Other factors informing confidence may include who did it (we may just not trust some Agents), when (if data were created 500 years ago, we may have less confidence in it), and for Assertions, the relevance and abundance of supporting evidence.<br/>
+* Implementers should define a relevant source of codes or terms to use here, based on the needs of the domain or application.<br/>
 </details>
 <p><a href="../../slots/record_metadata/">record_metadata</a> --&gt; <a href="../RecordMetadata/">RecordMetadata</a> [0..1] <br/></p>
 <blockquote>
@@ -629,7 +629,7 @@
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
 <summary>Implementation Guidance</summary>
-* This attribute holds a structured RecordMetadata objects, which can be used to capture when, how, and by whom a record serialization was generated or modified; what upstream resources it was derived or retrieved from; and record-level administrative information such as versioning and lifecycle status.<br/>
+* This attribute holds a structured RecordMetadata object, which can be used to capture when, how, and by whom a record serialization was generated or modified; what upstream resources it was derived or retrieved from; and record-level administrative information such as versioning and lifecycle status.<br/>
 </details>
 <p><a href="../../slots/id/">id</a> --&gt; <a href="../../types/String/">String</a> [1] <br/></p>
 <blockquote>
@@ -733,8 +733,8 @@
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EvidenceLine</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An independent, evidence-based argument that may support or refute the</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">validity of a specific proposition. The strength and direction of this argument</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">is based on an interpretation of one or more pieces of information as evidence for</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or against the target proposition.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">are based on an interpretation of one or more pieces of information as evidence</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">for or against the target proposition.</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Evidence Line</span>
 <span class="nt">comments</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Evidence Lines are used to capture various pieces of information (i.e. 'evidence</span>
@@ -743,7 +743,7 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">moderate, weak) that the argument is determined to make. For example, the various</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">allele counts and population frequency calculations for the BRCA2 c.8023A&gt;G variant</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">in the ExAC database are evidence items that may be collectively assessed to build</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">an EvidenceLine making argument of 'moderate' strength that 'supports' a target</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">an EvidenceLine making an argument of 'moderate' strength that 'supports' a target</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">proposition that the variant is pathogenic for Breast Cancer.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Evidence Lines are flexible with respect to the granularity of arguments they support,</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and the scope of evidence items they can collectively assess. Narrow scoping will</span>
@@ -759,16 +759,16 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">be split apart and assessed as separate lines of evidence.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This CIViC EID5682 record (https://civicdb.org/evidence/5682/summary) is a clear</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">example of this - illustrating how ACMG-curated evidence assessed at a finer-grained</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">level would lend itself to SEPIO representations that creates a larger number of</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">level would lend itself to SEPIO representations that create a larger number of</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">more atomic Evidence Lines, as compared to how CIViC-curated evidence from the same</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">source or publication would be represented. We see here that CIViC evidence assessments</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">are performed at the level of all results reported in PMID:23143947 - which SEPIO</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">would capture as a single Evidence Line that assigns a strength (level C) and direction</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">(supports) to the collective argument made by this evidence. However, as detailed</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">in the free-text summary of this EID, the more fine-grained ACMG framework breaks</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">out and separately assess two arguments here - one based on criterion PP1 (disease</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">out and separately assesses two arguments here - one based on criterion PP1 (disease</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">co-segregation evidence), and one based on criterion PP4 (highly specific gene-phenotype</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">information) - which SEPIO woudl capture as two distinct Evidence Lines.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">information) - which SEPIO would capture as two distinct Evidence Lines.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationEntity</span>
@@ -835,7 +835,7 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a target proposition.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Different types and scales of information entity can serve as evidence (experimental</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">measurements or observations, data tables or figures, images, prior assertions,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">etc.) Only when assessed as evidence do we consider the information to be an</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">etc.). Only when assessed as evidence do we consider the information to be an</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">'Evidence Item'.  For example, a piece of population frequency data about BRCA2</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">c.8023A&gt;G  becomes an Evidence Item when it is assessed for the support it may</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">offer for a target proposition (e.g. the prospect of the variant’s pathogenicity).</span>
@@ -865,7 +865,7 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">for or against its target Proposition, evaluated relative to the direction indicated</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">by the direction_of_evidence_provided.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Values of this attribute can be defined by for a given profile based on domain/application</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Values of this attribute can be defined for a given profile based on domain/application</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">needs, but should be framed in qualitative terms (e.g. 'strong', 'moderate',</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">'weak'). The 'score_of_evidence_provided' attribute can be used to report quantitative</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">assessments of evidence provided.</span>
@@ -919,8 +919,8 @@
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EvidenceLine</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An independent, evidence-based argument that may support or refute the</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">validity of a specific proposition. The strength and direction of this argument</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">is based on an interpretation of one or more pieces of information as evidence for</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or against the target proposition.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">are based on an interpretation of one or more pieces of information as evidence</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">for or against the target proposition.</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Evidence Line</span>
 <span class="nt">comments</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Evidence Lines are used to capture various pieces of information (i.e. 'evidence</span>
@@ -929,7 +929,7 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">moderate, weak) that the argument is determined to make. For example, the various</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">allele counts and population frequency calculations for the BRCA2 c.8023A&gt;G variant</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">in the ExAC database are evidence items that may be collectively assessed to build</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">an EvidenceLine making argument of 'moderate' strength that 'supports' a target</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">an EvidenceLine making an argument of 'moderate' strength that 'supports' a target</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">proposition that the variant is pathogenic for Breast Cancer.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Evidence Lines are flexible with respect to the granularity of arguments they support,</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and the scope of evidence items they can collectively assess. Narrow scoping will</span>
@@ -945,16 +945,16 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">be split apart and assessed as separate lines of evidence.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This CIViC EID5682 record (https://civicdb.org/evidence/5682/summary) is a clear</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">example of this - illustrating how ACMG-curated evidence assessed at a finer-grained</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">level would lend itself to SEPIO representations that creates a larger number of</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">level would lend itself to SEPIO representations that create a larger number of</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">more atomic Evidence Lines, as compared to how CIViC-curated evidence from the same</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">source or publication would be represented. We see here that CIViC evidence assessments</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">are performed at the level of all results reported in PMID:23143947 - which SEPIO</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">would capture as a single Evidence Line that assigns a strength (level C) and direction</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">(supports) to the collective argument made by this evidence. However, as detailed</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">in the free-text summary of this EID, the more fine-grained ACMG framework breaks</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">out and separately assess two arguments here - one based on criterion PP1 (disease</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">out and separately assesses two arguments here - one based on criterion PP1 (disease</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">co-segregation evidence), and one based on criterion PP4 (highly specific gene-phenotype</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">information) - which SEPIO woudl capture as two distinct Evidence Lines.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">information) - which SEPIO would capture as two distinct Evidence Lines.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationEntity</span>
@@ -1023,7 +1023,7 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a target proposition.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Different types and scales of information entity can serve as evidence (experimental</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">measurements or observations, data tables or figures, images, prior assertions,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">etc.) Only when assessed as evidence do we consider the information to be an</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">etc.). Only when assessed as evidence do we consider the information to be an</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">'Evidence Item'.  For example, a piece of population frequency data about BRCA2</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">c.8023A&gt;G  becomes an Evidence Item when it is assessed for the support it may</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">offer for a target proposition (e.g. the prospect of the variant’s pathogenicity).</span>
@@ -1055,7 +1055,7 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">for or against its target Proposition, evaluated relative to the direction indicated</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">by the direction_of_evidence_provided.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Values of this attribute can be defined by for a given profile based on domain/application</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Values of this attribute can be defined for a given profile based on domain/application</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">needs, but should be framed in qualitative terms (e.g. 'strong', 'moderate',</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">'weak'). The 'score_of_evidence_provided' attribute can be used to report quantitative</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">assessments of evidence provided.</span>
@@ -1153,8 +1153,8 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in a specific language or format. e.g. for a Statement, this attribute captures</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">when the information content expressed in the Statement was first generated</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">by an agent.  Information about when a particular concrete encoding of this</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">information was created (e.g. as row in a table, or object in a json document)</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">would live in a RecordMetadata object attached to the Information Entity).</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">information was created (e.g. as a row in a table, or an object in a json document)</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">would live in a RecordMetadata object attached to the Information Entity.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -1212,12 +1212,12 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or indirectly support creation of the Information Entity.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This field captures terms representing TYPES of methods applied, vs the 'specified_by'</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or'supporting_methods' attributes which capture specific INSTANCES of methods</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or 'supporting_methods' attributes which capture specific INSTANCES of methods</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">used. These may include types of methods that directly produced the Information</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Entity, or upstream/accessory methods that indirectly support creation of the</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Information Entity</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Information Entity.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Implementers should define a relevant source or set of method type codes/terms</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to use here, based on the needs of the domain or application.'</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to use here, based on the needs of the domain or application.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -1260,15 +1260,15 @@
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">sources</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sources</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A document or other informtion resource in which the information</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A document or other information resource in which the information</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">entity, or evidence supporting it, is reported.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute is more general than InformationEntity.reported_in (which is</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">used to references a Docuement that directly reports the infrormation), and</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Statement.has_evidence_from_sources (which is used to reference resources that</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">provided evidence used to generate the knowledge expressed in a Statement).</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">It can be used to cover both cases, in situations where a data provider does</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">not know which is the case, or does not wish to make the distinction.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">used to reference a Document that directly reports the information), and Statement.has_evidence_from_sources</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">(which is used to reference resources that provided evidence used to generate</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the knowledge expressed in a Statement). It can be used to cover both cases,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in situations where a data provider does not know which is the case, or does</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">not wish to make the distinction.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -1291,13 +1291,13 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a particular application of the information (e.g. as evidence for making an</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Assertion)</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The quality of information is one factor that goes into the confidence we have</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in the information''s veracity (i.e. that it is an accurate reflection of reality</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in the information's veracity (i.e. that it is an accurate reflection of reality</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">it intends to measure or describe). Other factors informing confidence may include</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">who did it (we may just not trust some Agents), when (if data created 500 years</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">ago, we may have less confidence in it), and for Assertions, the relevance and</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">abundance of supporting evidence.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">who did it (we may just not trust some Agents), when (if data were created 500</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">years ago, we may have less confidence in it), and for Assertions, the relevance</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and abundance of supporting evidence.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Implementers should define a relevant source of codes or terms to use here,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">based on the needs of the domain or application.'</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">based on the needs of the domain or application.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -1313,8 +1313,8 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">as encoded/serialized in a particular data set or object (as opposed to provenance</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">about the abstract information content the encoding carries).</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute holds a structured RecordMetadata objects, which can be used</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to capture when, how, and by whom a record serialization was generated or modified;</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute holds a structured RecordMetadata object, which can be used to</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">capture when, how, and by whom a record serialization was generated or modified;</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">what upstream resources it was derived or retrieved from; and record-level administrative</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">information such as versioning and lifecycle status.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>

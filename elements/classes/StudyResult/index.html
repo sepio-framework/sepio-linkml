@@ -337,8 +337,8 @@
 <li>StudyResults provide a useful way to capture a subset of items from a study dataset that are used as evidence in generating higher order knowledge assertions about the entity that is the focus of the study result. For example, a subset of allele frequency data items about a particular variant of interest in the complete gnomAD dataset can be reported in a StudyResult object, along with relevant provenance information, so they can be referenced as evidence for a higher-order assertion about the variant's pathogenicity.</li>
 </ul>
 </li>
-<li>As an example, consider the comprehensive allele frequency dataset provided by gnomAD, which covers millions of variants. A curator looking to assess the pathogenicity of a particular variant might create a StudyResult object to capture a subset of data related to this focus allele, including  its count, frequency, homozygous frequency, along with metadata concerning the shared provenance or quality of this data. The StudyResult could then be references as a piece of evidence used to inform the focus alleles final pathogenicity classification.</li>
-<li>Note that the use of a Study Results is not reserved only for defining subsets of data from a larger HTP/clinical study data sets.  A StudyResult might be used to organize the data from a simple, small scale bench experiment - e.g. a western blot analysis of protein expression, or an in vitro binding assay focused on a single protein.  Even such small 'studies' can generate multiple data items and metadata, and a StudyResult object can be used to collect all or some of these data points pertinent to a particular focus into an organized structure.</li>
+<li>As an example, consider the comprehensive allele frequency dataset provided by gnomAD, which covers millions of variants. A curator looking to assess the pathogenicity of a particular variant might create a StudyResult object to capture a subset of data related to this focus allele, including  its count, frequency, homozygous frequency, along with metadata concerning the shared provenance or quality of this data. The StudyResult could then be referenced as a piece of evidence used to inform the focus allele's final pathogenicity classification.</li>
+<li>Note that the use of a StudyResult is not reserved only for defining subsets of data from a larger HTP/clinical study data set.  A StudyResult might be used to organize the data from a simple, small scale bench experiment - e.g. a western blot analysis of protein expression, or an in vitro binding assay focused on a single protein.  Even such small 'studies' can generate multiple data items and metadata, and a StudyResult object can be used to collect all or some of these data points pertinent to a particular focus into an organized structure.</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/class/StudyResult">sepio_linkml:class/StudyResult</a></p>
 <pre class="mermaid"><code> classDiagram
@@ -491,12 +491,12 @@
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* The 'focus' of a StudyResult is the what anchors selection of all data items and provenance information that it contains. This focus may be a single participant or subject of a study (e.g. one patient in a clinical study, or one allele in a population frequency analysis). It may be a study group defined as an experimental unit in the study (e.g. a specific treatment arm of a clinical study). Or it may be a variable defined as a unit of analysis in the study (e.g. 'exposure to nicotine' in an analysis correlating this variable with clinical outcomes).<br/>
+* The 'focus' of a StudyResult is what anchors selection of all data items and provenance information that it contains. This focus may be a single participant or subject of a study (e.g. one patient in a clinical study, or one allele in a population frequency analysis). It may be a study group defined as an experimental unit in the study (e.g. a specific treatment arm of a clinical study). Or it may be a variable defined as a unit of analysis in the study (e.g. 'exposure to nicotine' in an analysis correlating this variable with clinical outcomes).<br/>
 </details>
 <hr/>
 <p><a href="../../slots/data_items/">data_items</a> --&gt; <a href="../DataItem/">DataItem</a> [*] <br/></p>
 <blockquote>
-<p>One or more data items that are included in the StudyResult because it pertains to the 'focus' of the result. This can be data that directly describes this 'focus' (e.g. the population frequency of an allele focus), or be metadata about how data about the 'focus' were generated (e.g the quality measures for the sequencing run used to determine this allele frequency).</p>
+<p>One or more data items that are included in the StudyResult because they pertain to the 'focus' of the result. This can be data that directly describe this 'focus' (e.g. the population frequency of an allele focus), or be metadata about how data about the 'focus' were generated (e.g. the quality measures for the sequencing run used to determine this allele frequency).</p>
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
@@ -506,7 +506,7 @@
 <hr/>
 <p><a href="../../slots/interpretation/">interpretation</a> --&gt; <a href="../Coding/">Coding</a> [0..1] <br/></p>
 <blockquote>
-<p>The outcome of an interpretation of lower-level data item(s) in a StudyResult, that express some broader conclusion or insight that was made (e.g. that data indicates a result to be is high, normal, or low).</p>
+<p>The outcome of an interpretation of lower-level data item(s) in a StudyResult, that express some broader conclusion or insight that was made (e.g. that data indicates a result to be high, normal, or low).</p>
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
@@ -524,11 +524,11 @@
 <hr/>
 <p><a href="../../slots/component_result/">component_result</a> --&gt; <a href="./">StudyResult</a> [*] <br/></p>
 <blockquote>
-<p>Another StudyResult comprised of data items about the same focus as its parent Result, but based on a more narrowly scoped analysis of the foundational data (e.g. an analysis based on data about a subset of the parent Results full study population).</p>
+<p>Another StudyResult comprised of data items about the same focus as its parent Result, but based on a more narrowly scoped analysis of the foundational data (e.g. an analysis based on data about a subset of the parent Result's full study population).</p>
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* This attribute allows data creators to break down a StudyResult into finer-grained StudyResult instances with a narrower scope. For example, a StudyResult about the frequency of an allele in a global population of individuals can be broken down into separate 'component' Results about distinct subpopulations of individuals in the source data (e.g. frequency of the allele in asian vs african subpopulations, or male vs female subgroups).<br/>
+* This attribute allows data creators to break down a StudyResult into finer-grained StudyResult instances with a narrower scope. For example, a StudyResult about the frequency of an allele in a global population of individuals can be broken down into separate 'component' Results about distinct subpopulations of individuals in the source data (e.g. frequency of the allele in Asian vs African subpopulations, or male vs female subgroups).<br/>
 </details>
 <hr/>
 <p><a href="../../slots/study_group/">study_group</a> --&gt; <a href="../StudyGroup/">StudyGroup</a> [0..1] <br/></p>
@@ -566,7 +566,7 @@
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
 <summary>Implementation Guidance</summary>
-* The term 'authored' as used in the model refers to the generation of 'information content' in the abstract  sense, as opposed to a concrete encoding of this information in a specific language or format. e.g. for a Statement, this attribute captures when the information content expressed in the Statement was first generated by an agent.  Information about when a particular concrete encoding of this information was created (e.g. as row in a table, or object in a json document) would live in a RecordMetadata object attached to the Information Entity).<br/>
+* The term 'authored' as used in the model refers to the generation of 'information content' in the abstract  sense, as opposed to a concrete encoding of this information in a specific language or format. e.g. for a Statement, this attribute captures when the information content expressed in the Statement was first generated by an agent.  Information about when a particular concrete encoding of this information was created (e.g. as a row in a table, or an object in a json document) would live in a RecordMetadata object attached to the Information Entity.<br/>
 </details>
 <p><a href="../../slots/specified_by/">specified_by</a> --&gt; <a href="../../types/String/">String</a> [*] <br/></p>
 <blockquote>
@@ -595,8 +595,8 @@
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
 <summary>Implementation Guidance</summary>
-* This field captures terms representing TYPES of methods applied, vs the 'specified_by' or'supporting_methods' attributes which capture specific INSTANCES of methods used. These may include types of methods that directly produced the Information Entity, or upstream/accessory methods that indirectly support creation of the Information Entity<br/>
-* Implementers should define a relevant source or set of method type codes/terms to use here, based on the needs of the domain or application.'<br/>
+* This field captures terms representing TYPES of methods applied, vs the 'specified_by' or 'supporting_methods' attributes which capture specific INSTANCES of methods used. These may include types of methods that directly produced the Information Entity, or upstream/accessory methods that indirectly support creation of the Information Entity.<br/>
+* Implementers should define a relevant source or set of method type codes/terms to use here, based on the needs of the domain or application.<br/>
 </details>
 <p><a href="../../slots/derived_from/">derived_from</a> --&gt; <a href="../InformationEntity/">InformationEntity</a> [*] <br/></p>
 <blockquote>
@@ -614,12 +614,12 @@
 </details>
 <p><a href="../../slots/sources/">sources</a> --&gt; <a href="../../types/String/">String</a> [*] <br/></p>
 <blockquote>
-<p>A document or other informtion resource in which the information entity, or evidence supporting it, is reported. <br/></p>
+<p>A document or other information resource in which the information entity, or evidence supporting it, is reported. <br/></p>
 </blockquote>
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
 <summary>Implementation Guidance</summary>
-* This attribute is more general than InformationEntity.reported_in (which is used to references a Docuement that directly reports the infrormation), and Statement.has_evidence_from_sources (which is used to reference resources that provided evidence used to generate the knowledge expressed in a Statement). It can be used to cover both cases, in situations where a data provider does not know which is the case, or does not wish to make the distinction.<br/>
+* This attribute is more general than InformationEntity.reported_in (which is used to reference a Document that directly reports the information), and Statement.has_evidence_from_sources (which is used to reference resources that provided evidence used to generate the knowledge expressed in a Statement). It can be used to cover both cases, in situations where a data provider does not know which is the case, or does not wish to make the distinction.<br/>
 </details>
 <p><a href="../../slots/information_quality/">information_quality</a> --&gt; <a href="../Coding/">Coding</a> [0..1] <br/></p>
 <blockquote>
@@ -630,8 +630,8 @@
 <summary>Implementation Guidance</summary>
 * This is typically based on the quality of design and execution of the study or curation activity that generated it (e.g. were relevant controls assessed to show instruments were working, were all samples taken care of and handled identically, are methods sound and well documented, etc.).<br/>
 * The quality of information is intrinsic to the information itself, and not to a particular application of the information (e.g. as evidence for making an Assertion)<br/>
-* The quality of information is one factor that goes into the confidence we have in the information''s veracity (i.e. that it is an accurate reflection of reality it intends to measure or describe). Other factors informing confidence may include who did it (we may just not trust some Agents), when (if data created 500 years ago, we may have less confidence in it), and for Assertions, the relevance and abundance of supporting evidence.<br/>
-* Implementers should define a relevant source of codes or terms to use here, based on the needs of the domain or application.'<br/>
+* The quality of information is one factor that goes into the confidence we have in the information's veracity (i.e. that it is an accurate reflection of reality it intends to measure or describe). Other factors informing confidence may include who did it (we may just not trust some Agents), when (if data were created 500 years ago, we may have less confidence in it), and for Assertions, the relevance and abundance of supporting evidence.<br/>
+* Implementers should define a relevant source of codes or terms to use here, based on the needs of the domain or application.<br/>
 </details>
 <p><a href="../../slots/record_metadata/">record_metadata</a> --&gt; <a href="../RecordMetadata/">RecordMetadata</a> [0..1] <br/></p>
 <blockquote>
@@ -640,7 +640,7 @@
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
 <summary>Implementation Guidance</summary>
-* This attribute holds a structured RecordMetadata objects, which can be used to capture when, how, and by whom a record serialization was generated or modified; what upstream resources it was derived or retrieved from; and record-level administrative information such as versioning and lifecycle status.<br/>
+* This attribute holds a structured RecordMetadata object, which can be used to capture when, how, and by whom a record serialization was generated or modified; what upstream resources it was derived or retrieved from; and record-level administrative information such as versioning and lifecycle status.<br/>
 </details>
 <p><a href="../../slots/id/">id</a> --&gt; <a href="../../types/String/">String</a> [1] <br/></p>
 <blockquote>
@@ -759,10 +759,10 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">of a particular variant might create a StudyResult object to capture a subset of</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">data related to this focus allele, including  its count, frequency, homozygous frequency,</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">along with metadata concerning the shared provenance or quality of this data. The</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">StudyResult could then be references as a piece of evidence used to inform the focus</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">alleles final pathogenicity classification.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Note that the use of a Study Results is not reserved only for defining subsets of</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">data from a larger HTP/clinical study data sets.  A StudyResult might be used to</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">StudyResult could then be referenced as a piece of evidence used to inform the focus</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">allele's final pathogenicity classification.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Note that the use of a StudyResult is not reserved only for defining subsets of</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">data from a larger HTP/clinical study data set.  A StudyResult might be used to</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">organize the data from a simple, small scale bench experiment - e.g. a western blot</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">analysis of protein expression, or an in vitro binding assay focused on a single</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">protein.  Even such small 'studies' can generate multiple data items and metadata,</span>
@@ -778,8 +778,8 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the StudyResult object is about - e.g. a particular variant in a population</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">allele frequency dataset like ExAC or gnomAD.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The 'focus' of a StudyResult is the what anchors selection of all data items</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and provenance information that it contains. This focus may be a single participant</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The 'focus' of a StudyResult is what anchors selection of all data items and</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">provenance information that it contains. This focus may be a single participant</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or subject of a study (e.g. one patient in a clinical study, or one allele in</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a population frequency analysis). It may be a study group defined as an experimental</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">unit in the study (e.g. a specific treatment arm of a clinical study). Or it</span>
@@ -795,9 +795,9 @@
 <span class="w">  </span><span class="nt">data_items</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data_items</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">One or more data items that are included in the StudyResult because</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">it pertains to the 'focus' of the result. This can be data that directly describes</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">they pertain to the 'focus' of the result. This can be data that directly describe</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">this 'focus' (e.g. the population frequency of an allele focus), or be metadata</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">about how data about the 'focus' were generated (e.g the quality measures for</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">about how data about the 'focus' were generated (e.g. the quality measures for</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the sequencing run used to determine this allele frequency).</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Any type of data item from a Study may be captured in a StudyResult - including</span>
@@ -829,7 +829,7 @@
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">interpretation</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The outcome of an interpretation of lower-level data item(s) in a</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">StudyResult, that express some broader conclusion or insight that was made (e.g.</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">that data indicates a result to be is high, normal, or low).</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">that data indicates a result to be high, normal, or low).</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute allows basic interpretations / classifications to be included</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in a Study Result, such as binning a data item or items as being in or out of</span>
@@ -861,14 +861,14 @@
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">component_result</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Another StudyResult comprised of data items about the same focus</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">as its parent Result, but based on a more narrowly scoped analysis of the foundational</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">data (e.g. an analysis based on data about a subset of the parent Results full</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">data (e.g. an analysis based on data about a subset of the parent Result's full</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">study population).</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute allows data creators to break down a StudyResult into finer-grained</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">StudyResult instances with a narrower scope. For example, a StudyResult about</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the frequency of an allele in a global population of individuals can be broken</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">down into separate 'component' Results about distinct subpopulations of individuals</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in the source data (e.g. frequency of the allele in asian vs african subpopulations,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in the source data (e.g. frequency of the allele in Asian vs African subpopulations,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or male vs female subgroups).</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
@@ -915,10 +915,10 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">of a particular variant might create a StudyResult object to capture a subset of</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">data related to this focus allele, including  its count, frequency, homozygous frequency,</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">along with metadata concerning the shared provenance or quality of this data. The</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">StudyResult could then be references as a piece of evidence used to inform the focus</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">alleles final pathogenicity classification.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Note that the use of a Study Results is not reserved only for defining subsets of</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">data from a larger HTP/clinical study data sets.  A StudyResult might be used to</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">StudyResult could then be referenced as a piece of evidence used to inform the focus</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">allele's final pathogenicity classification.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Note that the use of a StudyResult is not reserved only for defining subsets of</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">data from a larger HTP/clinical study data set.  A StudyResult might be used to</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">organize the data from a simple, small scale bench experiment - e.g. a western blot</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">analysis of protein expression, or an in vitro binding assay focused on a single</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">protein.  Even such small 'studies' can generate multiple data items and metadata,</span>
@@ -934,8 +934,8 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the StudyResult object is about - e.g. a particular variant in a population</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">allele frequency dataset like ExAC or gnomAD.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The 'focus' of a StudyResult is the what anchors selection of all data items</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and provenance information that it contains. This focus may be a single participant</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The 'focus' of a StudyResult is what anchors selection of all data items and</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">provenance information that it contains. This focus may be a single participant</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or subject of a study (e.g. one patient in a clinical study, or one allele in</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a population frequency analysis). It may be a study group defined as an experimental</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">unit in the study (e.g. a specific treatment arm of a clinical study). Or it</span>
@@ -952,9 +952,9 @@
 <span class="w">  </span><span class="nt">data_items</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data_items</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">One or more data items that are included in the StudyResult because</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">it pertains to the 'focus' of the result. This can be data that directly describes</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">they pertain to the 'focus' of the result. This can be data that directly describe</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">this 'focus' (e.g. the population frequency of an allele focus), or be metadata</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">about how data about the 'focus' were generated (e.g the quality measures for</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">about how data about the 'focus' were generated (e.g. the quality measures for</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the sequencing run used to determine this allele frequency).</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Any type of data item from a Study may be captured in a StudyResult - including</span>
@@ -987,7 +987,7 @@
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">interpretation</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The outcome of an interpretation of lower-level data item(s) in a</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">StudyResult, that express some broader conclusion or insight that was made (e.g.</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">that data indicates a result to be is high, normal, or low).</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">that data indicates a result to be high, normal, or low).</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute allows basic interpretations / classifications to be included</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in a Study Result, such as binning a data item or items as being in or out of</span>
@@ -1021,14 +1021,14 @@
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">component_result</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Another StudyResult comprised of data items about the same focus</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">as its parent Result, but based on a more narrowly scoped analysis of the foundational</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">data (e.g. an analysis based on data about a subset of the parent Results full</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">data (e.g. an analysis based on data about a subset of the parent Result's full</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">study population).</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute allows data creators to break down a StudyResult into finer-grained</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">StudyResult instances with a narrower scope. For example, a StudyResult about</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the frequency of an allele in a global population of individuals can be broken</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">down into separate 'component' Results about distinct subpopulations of individuals</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in the source data (e.g. frequency of the allele in asian vs african subpopulations,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in the source data (e.g. frequency of the allele in Asian vs African subpopulations,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or male vs female subgroups).</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
@@ -1103,8 +1103,8 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in a specific language or format. e.g. for a Statement, this attribute captures</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">when the information content expressed in the Statement was first generated</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">by an agent.  Information about when a particular concrete encoding of this</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">information was created (e.g. as row in a table, or object in a json document)</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">would live in a RecordMetadata object attached to the Information Entity).</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">information was created (e.g. as a row in a table, or an object in a json document)</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">would live in a RecordMetadata object attached to the Information Entity.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -1162,12 +1162,12 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or indirectly support creation of the Information Entity.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This field captures terms representing TYPES of methods applied, vs the 'specified_by'</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or'supporting_methods' attributes which capture specific INSTANCES of methods</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or 'supporting_methods' attributes which capture specific INSTANCES of methods</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">used. These may include types of methods that directly produced the Information</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Entity, or upstream/accessory methods that indirectly support creation of the</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Information Entity</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Information Entity.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Implementers should define a relevant source or set of method type codes/terms</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to use here, based on the needs of the domain or application.'</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to use here, based on the needs of the domain or application.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -1210,15 +1210,15 @@
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">sources</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sources</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A document or other informtion resource in which the information</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A document or other information resource in which the information</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">entity, or evidence supporting it, is reported.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute is more general than InformationEntity.reported_in (which is</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">used to references a Docuement that directly reports the infrormation), and</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Statement.has_evidence_from_sources (which is used to reference resources that</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">provided evidence used to generate the knowledge expressed in a Statement).</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">It can be used to cover both cases, in situations where a data provider does</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">not know which is the case, or does not wish to make the distinction.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">used to reference a Document that directly reports the information), and Statement.has_evidence_from_sources</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">(which is used to reference resources that provided evidence used to generate</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the knowledge expressed in a Statement). It can be used to cover both cases,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in situations where a data provider does not know which is the case, or does</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">not wish to make the distinction.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -1241,13 +1241,13 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a particular application of the information (e.g. as evidence for making an</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Assertion)</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The quality of information is one factor that goes into the confidence we have</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in the information''s veracity (i.e. that it is an accurate reflection of reality</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in the information's veracity (i.e. that it is an accurate reflection of reality</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">it intends to measure or describe). Other factors informing confidence may include</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">who did it (we may just not trust some Agents), when (if data created 500 years</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">ago, we may have less confidence in it), and for Assertions, the relevance and</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">abundance of supporting evidence.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">who did it (we may just not trust some Agents), when (if data were created 500</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">years ago, we may have less confidence in it), and for Assertions, the relevance</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and abundance of supporting evidence.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Implementers should define a relevant source of codes or terms to use here,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">based on the needs of the domain or application.'</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">based on the needs of the domain or application.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -1263,8 +1263,8 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">as encoded/serialized in a particular data set or object (as opposed to provenance</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">about the abstract information content the encoding carries).</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute holds a structured RecordMetadata objects, which can be used</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to capture when, how, and by whom a record serialization was generated or modified;</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute holds a structured RecordMetadata object, which can be used to</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">capture when, how, and by whom a record serialization was generated or modified;</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">what upstream resources it was derived or retrieved from; and record-level administrative</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">information such as versioning and lifecycle status.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>

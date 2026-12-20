@@ -325,7 +325,7 @@
 <ul>
 <li>Primary assertions of knowledge about some subject entity are captured in self-contained Statement objects. Every Statement puts forth a 'proposition' - a possible fact it assesses or reports to be true.  The semantics of this proposition are explicitly captured using 'subject', 'predicate', and 'object' attributes, and optional 'qualifier' slots (SPOQ).</li>
 <li>The model supports two " modes of use" for Statements, which differ in what they say about their proposition, and can be distinguished by whether 'direction' and 'strength' or 'score' attributes are populated.</li>
-<li>In "Assertion Mode" a Statement simply reports an SPOQ proposition to be true (e.g. that "BRCA2 c.8023A&gt;G is pathogenic for Breast Cancer"), and 'direction', 'strength', and 'score' attributes are not populated.  Thos mode is used by project reporting conclusive assertions about a domain of discourse, but not providing confidence or evidence level assessments.</li>
+<li>In "Assertion Mode" a Statement simply reports an SPOQ proposition to be true (e.g. that "BRCA2 c.8023A&gt;G is pathogenic for Breast Cancer"), and 'direction', 'strength', and 'score' attributes are not populated.  This mode is used by projects reporting conclusive assertions about a domain of discourse, but not providing confidence or evidence level assessments.</li>
 <li>In "Proposition Assessment Mode" a Statement describes the overall state of evidence and/or confidence surrounding the SPOQ proposition - which may or may not be true. The 'direction' and 'strength' or 'score' attributes are populated, which allows for Statements to report that "there is very strong evidence supporting the proposition that 'BRCA2 c.8023A&gt;G is pathogenic for Breast Cancer'", or "we have high confidence that the proposition 'BRCA2 c.8023A&gt;G is pathogenic for Breast Cancer' is false").  This mode is used in curation projects to track the evolving state of support for propositions of interest, as curators continue to collect evidence and work toward a conclusive assertion.</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/class/Statement">sepio_linkml:class/Statement</a></p>
@@ -520,7 +520,7 @@
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* This attribute supports an alternate modeling pattern where the structured semantics of the possible fact asserted or evaluated by a Statement is encapsulated in a separate 'Proposition' object. In such a case, the subject-predicate-object-qualifier properties on the Statement are not utilized. A given implementation should decide which pattern to follow and drop attributes not required for their approach.<br/>
+* This attribute supports an alternate modeling pattern where the structured semantics of the possible fact asserted or evaluated by a Statement are encapsulated in a separate 'Proposition' object. In such a case, the subject-predicate-object-qualifier properties on the Statement are not utilized. A given implementation should decide which pattern to follow and drop attributes not required for their approach.<br/>
 </details>
 <hr/>
 <p><a href="../../slots/subject/">subject</a> --&gt; <a href="../../types/String/">String</a> [0..1] <br/></p>
@@ -558,12 +558,12 @@
 <hr/>
 <p><a href="../../slots/negated/">negated</a> --&gt; <a href="../../types/Boolean/">Boolean</a> [0..1] <br/></p>
 <blockquote>
-<p>A boolean flag set to 'true' to represent a negation of the proposition expressed by the subject, predicate, object, and qualifier(s) of the Statment (e.g. that "Variant X is NOT pathogenic for Disease Y")</p>
+<p>A boolean flag set to 'true' to represent a negation of the proposition expressed by the subject, predicate, object, and qualifier(s) of the Statement (e.g. that "Variant X is NOT pathogenic for Disease Y")</p>
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
 * Along with the 'subject', 'predicate', 'object', and 'qualifier' attributes, the 'negated' element contributes to the semantics of the possible fact that a Statement assesses or puts forth as true.<br/>
-* When proposition semantics are cpatured in a separate Proposition object, use its negated attribute instead of this attribute on the Statement.<br/>
+* When proposition semantics are captured in a separate Proposition object, use its negated attribute instead of this attribute on the Statement.<br/>
 </details>
 <hr/>
 <p><a href="../../slots/direction/">direction</a> --&gt; <a href="../../types/String/">String</a> [0..1] <br/></p>
@@ -581,7 +581,7 @@
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* Statements put forth a Proposition that expresses some possible fact about the world, and may provide an assessment of this proposition's validity (i.e. how likely it is to be true or false based on evaluated evidence). The semantics of the Proposition are captured in the 'subject,' 'predicate', 'object', and optional 'qualifier' attributes. An assessment of the Proposition's validity can be captured using 'direction',  'strength', and 'score' attributes. The 'strength' attribute is used to report the strength of this assessment in the direction indicated. Strength can be framed as a *level of confidence* that the Proposition is true or false, or as a *level of evidence* that supports or disputes it. Data creators can define the permissible values for the 'strength' attribute to indicate which of these facets is being assessed (e.g. 'high confidence' vs 'low confidence', or 'strong evidence' vs 'weak evidence') - or they can choose values that don't commit to one or the other if they don't want to make the distinction (e.g. 'high' vs 'medium' vs 'low').<br/>
+* Statements put forth a Proposition that expresses some possible fact about the world, and may provide an assessment of this proposition's validity (i.e. how likely it is to be true or false based on evaluated evidence). The semantics of the Proposition are captured in the 'subject', 'predicate', 'object', and optional 'qualifier' attributes. An assessment of the Proposition's validity can be captured using 'direction',  'strength', and 'score' attributes. The 'strength' attribute is used to report the strength of this assessment in the direction indicated. Strength can be framed as a *level of confidence* that the Proposition is true or false, or as a *level of evidence* that supports or disputes it. Data creators can define the permissible values for the 'strength' attribute to indicate which of these facets is being assessed (e.g. 'high confidence' vs 'low confidence', or 'strong evidence' vs 'weak evidence') - or they can choose values that don't commit to one or the other if they don't want to make the distinction (e.g. 'high' vs 'medium' vs 'low').<br/>
 </details>
 <hr/>
 <p><a href="../../slots/score/">score</a> --&gt; <a href="../../types/Float/">Float</a> [0..1] <br/></p>
@@ -590,7 +590,7 @@
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* Statements put forth a Proposition that expresses some possible fact about the world, and may provide an assessment of this proposition's validity (i.e. how likely it is to be true or false based on evaluated evidence). The semantics of the Proposition are captured in the 'subject', 'predicate', 'object', and optional 'qualifier' attributes. The assessment of the Proposition's validity are captured in 'direction', 'strength', and 'score' attributes.  The 'score' attribute serves the same purpose as 'strength', but allows for a quantitative assessment based on a numerical score.<br/>
+* Statements put forth a Proposition that expresses some possible fact about the world, and may provide an assessment of this proposition's validity (i.e. how likely it is to be true or false based on evaluated evidence). The semantics of the Proposition are captured in the 'subject', 'predicate', 'object', and optional 'qualifier' attributes. The assessment of the Proposition's validity is captured in 'direction', 'strength', and 'score' attributes.  The 'score' attribute serves the same purpose as 'strength', but allows for a quantitative assessment based on a numerical score.<br/>
 </details>
 <hr/>
 <p><a href="../../slots/subject_classification/">subject_classification</a> --&gt; <a href="../Coding/">Coding</a> [0..1] <br/></p>
@@ -599,36 +599,36 @@
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* Permissible values for this attribute are  typically selected to be succinct and familiar in the target community of practice - and can be provided to report of a statement's conclusion in user-friendly terms. For example, in a Statement assessing the proposition that "BRCA2 c.8023A&gt;G is pathogenic for Breast Cancer", and reporting a direction of 'supports' and strength of 'likely', the term  'likely pathogenic' from the ACMG Variant Interpretation Guidelines would be used as a subject classification.<br/>
+* Permissible values for this attribute are  typically selected to be succinct and familiar in the target community of practice - and can be provided to report a statement's conclusion in user-friendly terms. For example, in a Statement assessing the proposition that "BRCA2 c.8023A&gt;G is pathogenic for Breast Cancer", and reporting a direction of 'supports' and strength of 'likely', the term  'likely pathogenic' from the ACMG Variant Interpretation Guidelines would be used as a subject classification.<br/>
 </details>
 <hr/>
 <p><a href="../../slots/has_evidence_of_types/">has_evidence_of_types</a> --&gt; <a href="../../types/String/">String</a> [*] <br/></p>
 <blockquote>
-<p>A term describing a type of evidence used to assess the validity of Statement's proposition (e.g. 'sequence similarity evidence', 'in vitro assay evidence').</p>
+<p>A term describing a type of evidence used to assess the validity of the Statement's proposition (e.g. 'sequence similarity evidence', 'in vitro assay evidence').</p>
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* This contrasts with has_evidence and hasEvidenceLine attributes that describe specific instances of evidence information, such as a particular data item, study result, or prior assertions, etc. Where possible, data cretors should use of terms from ontologies such as the Evidence and Conclusion Ontology (ECO) to describe specific types of evidence (e.g. ECO:0000044 'sequence similarity evidence').<br/>
+* This contrasts with has_evidence and hasEvidenceLine attributes that describe specific instances of evidence information, such as a particular data item, study result, or prior assertions, etc. Where possible, data creators should use terms from ontologies such as the Evidence and Conclusion Ontology (ECO) to describe specific types of evidence (e.g. ECO:0000044 'sequence similarity evidence').<br/>
 </details>
 <hr/>
 <p><a href="../../slots/has_evidence_lines/">has_evidence_lines</a> --&gt; <a href="../EvidenceLine/">EvidenceLine</a> [*] <br/></p>
 <blockquote>
-<p>An evidence-based argument that supports or disputes the validity of the proposition that a Statement assesses or puts forth as true. The strength and direction of this argument (whether it supports or disputes  the proposition, and how strongly) is based on an interpretation of one or more pieces of information as evidence (i.e. 'Evidence Items).</p>
+<p>An evidence-based argument that supports or disputes the validity of the proposition that a Statement assesses or puts forth as true. The strength and direction of this argument (whether it supports or disputes  the proposition, and how strongly) is based on an interpretation of one or more pieces of information as evidence (i.e. 'Evidence Items').</p>
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* Evidence Lines result from the interpretation of one or more pieces of information to build an argument for or against a particular Proposition. These arguments have direction (supporting / disputing) and strength (e.g. strong, moderate, weak) relative to the Proposition they are evaluated against. For example, ExaC allele counts and frequency calculations for the BRCA2 c.8023A&gt;G variant in different populations may be collectively assessed to provide an argument of 'moderate' strength in 'support of ' a proposition that the variant is pathogenicity for breast cancer.<br/>
-* Evidence Lines are useful in cases where a data provider wants to describe in detail how information was  assessed as evidence to generate and score different arguments for or against a Statement''s proposition. Evidence Lines can be omitted if such information is not available or needed.<br/>
+* Evidence Lines result from the interpretation of one or more pieces of information to build an argument for or against a particular Proposition. These arguments have direction (supporting / disputing) and strength (e.g. strong, moderate, weak) relative to the Proposition they are evaluated against. For example, ExAC allele counts and frequency calculations for the BRCA2 c.8023A&gt;G variant in different populations may be collectively assessed to provide an argument of 'moderate' strength in 'support of' a proposition that the variant is pathogenic for breast cancer.<br/>
+* Evidence Lines are useful in cases where a data provider wants to describe in detail how information was  assessed as evidence to generate and score different arguments for or against a Statement's proposition. Evidence Lines can be omitted if such information is not available or needed.<br/>
 </details>
 <hr/>
 <p><a href="../../slots/has_evidence/">has_evidence</a> --&gt; <a href="../InformationEntity/">InformationEntity</a> [*] <br/></p>
 <blockquote>
-<p>A piece of information that represents or contributes to an argument for or against the validity of the Proposition put forth in a Statement. This is a shortcut relation that links a Statement directly to a piece of evidence supporting it, bypassing the Evidence Line class when used data creators do not utilize an Evidence Line object.</p>
+<p>A piece of information that represents or contributes to an argument for or against the validity of the Proposition put forth in a Statement. This is a shortcut relation that links a Statement directly to a piece of evidence supporting it, bypassing the Evidence Line class when data creators do not utilize an Evidence Line object.</p>
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
 * - Evidence is any information that is interpreted in assessing the truth of  the proposition a Statement puts forth as true or false.  A piece of information only becomes evidence when it is interpreted in this way. Different types of information entities can be used and cited as evidence, including direct observation or measurement data, derived statistical calculations, data tables or figures in a publication, conclusions/findings from a particular study, or prior assertions of knowledge  that themselves are based on their own set of evidence.<br/>
-* This is a shortcut relation that links a Statement directly to a piece of evidence supporting it, bypassing the Evidence Line class - to be used data creators cannot or do not wish to create an Evidence Line object.<br/>
+* This is a shortcut relation that links a Statement directly to a piece of evidence supporting it, bypassing the Evidence Line class - to be used when data creators cannot or do not wish to create an Evidence Line object.<br/>
 </details>
 <hr/>
 <p><a href="../../slots/has_evidence_from_sources/">has_evidence_from_sources</a> --&gt; <a href="../InformationEntity/">InformationEntity</a> [*] <br/></p>
@@ -666,7 +666,7 @@
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
 <summary>Implementation Guidance</summary>
-* The term 'authored' as used in the model refers to the generation of 'information content' in the abstract  sense, as opposed to a concrete encoding of this information in a specific language or format. e.g. for a Statement, this attribute captures when the information content expressed in the Statement was first generated by an agent.  Information about when a particular concrete encoding of this information was created (e.g. as row in a table, or object in a json document) would live in a RecordMetadata object attached to the Information Entity).<br/>
+* The term 'authored' as used in the model refers to the generation of 'information content' in the abstract  sense, as opposed to a concrete encoding of this information in a specific language or format. e.g. for a Statement, this attribute captures when the information content expressed in the Statement was first generated by an agent.  Information about when a particular concrete encoding of this information was created (e.g. as a row in a table, or an object in a json document) would live in a RecordMetadata object attached to the Information Entity.<br/>
 </details>
 <p><a href="../../slots/specified_by/">specified_by</a> --&gt; <a href="../../types/String/">String</a> [*] <br/></p>
 <blockquote>
@@ -695,8 +695,8 @@
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
 <summary>Implementation Guidance</summary>
-* This field captures terms representing TYPES of methods applied, vs the 'specified_by' or'supporting_methods' attributes which capture specific INSTANCES of methods used. These may include types of methods that directly produced the Information Entity, or upstream/accessory methods that indirectly support creation of the Information Entity<br/>
-* Implementers should define a relevant source or set of method type codes/terms to use here, based on the needs of the domain or application.'<br/>
+* This field captures terms representing TYPES of methods applied, vs the 'specified_by' or 'supporting_methods' attributes which capture specific INSTANCES of methods used. These may include types of methods that directly produced the Information Entity, or upstream/accessory methods that indirectly support creation of the Information Entity.<br/>
+* Implementers should define a relevant source or set of method type codes/terms to use here, based on the needs of the domain or application.<br/>
 </details>
 <p><a href="../../slots/derived_from/">derived_from</a> --&gt; <a href="../InformationEntity/">InformationEntity</a> [*] <br/></p>
 <blockquote>
@@ -714,12 +714,12 @@
 </details>
 <p><a href="../../slots/sources/">sources</a> --&gt; <a href="../../types/String/">String</a> [*] <br/></p>
 <blockquote>
-<p>A document or other informtion resource in which the information entity, or evidence supporting it, is reported. <br/></p>
+<p>A document or other information resource in which the information entity, or evidence supporting it, is reported. <br/></p>
 </blockquote>
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
 <summary>Implementation Guidance</summary>
-* This attribute is more general than InformationEntity.reported_in (which is used to references a Docuement that directly reports the infrormation), and Statement.has_evidence_from_sources (which is used to reference resources that provided evidence used to generate the knowledge expressed in a Statement). It can be used to cover both cases, in situations where a data provider does not know which is the case, or does not wish to make the distinction.<br/>
+* This attribute is more general than InformationEntity.reported_in (which is used to reference a Document that directly reports the information), and Statement.has_evidence_from_sources (which is used to reference resources that provided evidence used to generate the knowledge expressed in a Statement). It can be used to cover both cases, in situations where a data provider does not know which is the case, or does not wish to make the distinction.<br/>
 </details>
 <p><a href="../../slots/information_quality/">information_quality</a> --&gt; <a href="../Coding/">Coding</a> [0..1] <br/></p>
 <blockquote>
@@ -730,8 +730,8 @@
 <summary>Implementation Guidance</summary>
 * This is typically based on the quality of design and execution of the study or curation activity that generated it (e.g. were relevant controls assessed to show instruments were working, were all samples taken care of and handled identically, are methods sound and well documented, etc.).<br/>
 * The quality of information is intrinsic to the information itself, and not to a particular application of the information (e.g. as evidence for making an Assertion)<br/>
-* The quality of information is one factor that goes into the confidence we have in the information''s veracity (i.e. that it is an accurate reflection of reality it intends to measure or describe). Other factors informing confidence may include who did it (we may just not trust some Agents), when (if data created 500 years ago, we may have less confidence in it), and for Assertions, the relevance and abundance of supporting evidence.<br/>
-* Implementers should define a relevant source of codes or terms to use here, based on the needs of the domain or application.'<br/>
+* The quality of information is one factor that goes into the confidence we have in the information's veracity (i.e. that it is an accurate reflection of reality it intends to measure or describe). Other factors informing confidence may include who did it (we may just not trust some Agents), when (if data were created 500 years ago, we may have less confidence in it), and for Assertions, the relevance and abundance of supporting evidence.<br/>
+* Implementers should define a relevant source of codes or terms to use here, based on the needs of the domain or application.<br/>
 </details>
 <p><a href="../../slots/record_metadata/">record_metadata</a> --&gt; <a href="../RecordMetadata/">RecordMetadata</a> [0..1] <br/></p>
 <blockquote>
@@ -740,7 +740,7 @@
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
 <summary>Implementation Guidance</summary>
-* This attribute holds a structured RecordMetadata objects, which can be used to capture when, how, and by whom a record serialization was generated or modified; what upstream resources it was derived or retrieved from; and record-level administrative information such as versioning and lifecycle status.<br/>
+* This attribute holds a structured RecordMetadata object, which can be used to capture when, how, and by whom a record serialization was generated or modified; what upstream resources it was derived or retrieved from; and record-level administrative information such as versioning and lifecycle status.<br/>
 </details>
 <p><a href="../../slots/id/">id</a> --&gt; <a href="../../types/String/">String</a> [1] <br/></p>
 <blockquote>
@@ -839,7 +839,7 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">'strength' or 'score' attributes are populated.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">In "Assertion Mode" a Statement simply reports an SPOQ proposition to be true (e.g.</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">that "BRCA2 c.8023A&gt;G is pathogenic for Breast Cancer"), and 'direction', 'strength',</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and 'score' attributes are not populated.  Thos mode is used by project reporting</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and 'score' attributes are not populated.  This mode is used by projects reporting</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">conclusive assertions about a domain of discourse, but not providing confidence</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or evidence level assessments.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">In "Proposition Assessment Mode" a Statement describes the overall state of evidence</span>
@@ -878,7 +878,7 @@
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A possible fact that the Statement assesses or puts forth as true.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute supports an alternate modeling pattern where the structured semantics</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of the possible fact asserted or evaluated by a Statement is encapsulated in</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of the possible fact asserted or evaluated by a Statement are encapsulated in</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a separate 'Proposition' object. In such a case, the subject-predicate-object-qualifier</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">properties on the Statement are not utilized. A given implementation should</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">decide which pattern to follow and drop attributes not required for their approach.</span>
@@ -979,13 +979,13 @@
 <span class="w">  </span><span class="nt">negated</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">negated</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A boolean flag set to 'true' to represent a negation of the proposition</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">expressed by the subject, predicate, object, and qualifier(s) of the Statment</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">expressed by the subject, predicate, object, and qualifier(s) of the Statement</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">(e.g. that "Variant X is NOT pathogenic for Disease Y")</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Along with the 'subject', 'predicate', 'object', and 'qualifier' attributes,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the 'negated' element contributes to the semantics of the possible fact that</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a Statement assesses or puts forth as true.</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">When proposition semantics are cpatured in a separate Proposition object, use</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">When proposition semantics are captured in a separate Proposition object, use</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">its negated attribute instead of this attribute on the Statement.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
@@ -1032,7 +1032,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statements put forth a Proposition that expresses some possible fact about the</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">world, and may provide an assessment of this proposition's validity (i.e. how</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">likely it is to be true or false based on evaluated evidence). The semantics</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of the Proposition are captured in the 'subject,' 'predicate', 'object', and</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of the Proposition are captured in the 'subject', 'predicate', 'object', and</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">optional 'qualifier' attributes. An assessment of the Proposition's validity</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">can be captured using 'direction',  'strength', and 'score' attributes. The</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">'strength' attribute is used to report the strength of this assessment in the</span>
@@ -1064,7 +1064,7 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">likely it is to be true or false based on evaluated evidence). The semantics</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of the Proposition are captured in the 'subject', 'predicate', 'object', and</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">optional 'qualifier' attributes. The assessment of the Proposition's validity</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">are captured in 'direction', 'strength', and 'score' attributes.  The 'score'</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">is captured in 'direction', 'strength', and 'score' attributes.  The 'score'</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">attribute serves the same purpose as 'strength', but allows for a quantitative</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">assessment based on a numerical score.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
@@ -1083,7 +1083,7 @@
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Permissible values for this attribute are  typically selected to be succinct</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and familiar in the target community of practice - and can be provided to report</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of a statement's conclusion in user-friendly terms. For example, in a Statement</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a statement's conclusion in user-friendly terms. For example, in a Statement</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">assessing the proposition that "BRCA2 c.8023A&gt;G is pathogenic for Breast Cancer",</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and reporting a direction of 'supports' and strength of 'likely', the term  'likely</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">pathogenic' from the ACMG Variant Interpretation Guidelines would be used as</span>
@@ -1099,13 +1099,13 @@
 <span class="w">  </span><span class="nt">has_evidence_of_types</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">has_evidence_of_types</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A term describing a type of evidence used to assess the validity</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of Statement's proposition (e.g. 'sequence similarity evidence', 'in vitro assay</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">evidence').</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of the Statement's proposition (e.g. 'sequence similarity evidence', 'in vitro</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">assay evidence').</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This contrasts with has_evidence and hasEvidenceLine attributes that describe</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">specific instances of evidence information, such as a particular data item,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">study result, or prior assertions, etc. Where possible, data cretors should</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">use of terms from ontologies such as the Evidence and Conclusion Ontology (ECO)</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">study result, or prior assertions, etc. Where possible, data creators should</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">use terms from ontologies such as the Evidence and Conclusion Ontology (ECO)</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to describe specific types of evidence (e.g. ECO:0000044 'sequence similarity</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">evidence').</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
@@ -1122,19 +1122,19 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of the proposition that a Statement assesses or puts forth as true. The strength</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and direction of this argument (whether it supports or disputes  the proposition,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and how strongly) is based on an interpretation of one or more pieces of information</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">as evidence (i.e. 'Evidence Items).</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">as evidence (i.e. 'Evidence Items').</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Evidence Lines result from the interpretation of one or more pieces of information</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to build an argument for or against a particular Proposition. These arguments</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">have direction (supporting / disputing) and strength (e.g. strong, moderate,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">weak) relative to the Proposition they are evaluated against. For example, ExaC</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">weak) relative to the Proposition they are evaluated against. For example, ExAC</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">allele counts and frequency calculations for the BRCA2 c.8023A&gt;G variant in</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">different populations may be collectively assessed to provide an argument of</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">'moderate' strength in 'support of ' a proposition that the variant is pathogenicity</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">'moderate' strength in 'support of' a proposition that the variant is pathogenic</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">for breast cancer.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Evidence Lines are useful in cases where a data provider wants to describe in</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">detail how information was  assessed as evidence to generate and score different</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">arguments for or against a Statement''s proposition. Evidence Lines can be omitted</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">arguments for or against a Statement's proposition. Evidence Lines can be omitted</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">if such information is not available or needed.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
@@ -1149,8 +1149,8 @@
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A piece of information that represents or contributes to an argument</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">for or against the validity of the Proposition put forth in a Statement. This</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">is a shortcut relation that links a Statement directly to a piece of evidence</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">supporting it, bypassing the Evidence Line class when used data creators do</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">not utilize an Evidence Line object.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">supporting it, bypassing the Evidence Line class when data creators do not utilize</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">an Evidence Line object.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'-</span><span class="nv"> </span><span class="s">Evidence</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">any</span><span class="nv"> </span><span class="s">information</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">interpreted</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">assessing</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">truth</span><span class="nv"> </span><span class="s">of</span><span class="nv">  </span><span class="s">the</span>
 <span class="w">      </span><span class="s">proposition</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">Statement</span><span class="nv"> </span><span class="s">puts</span><span class="nv"> </span><span class="s">forth</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">true</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">false.</span><span class="nv">  </span><span class="s">A</span><span class="nv"> </span><span class="s">piece</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">information</span>
@@ -1160,7 +1160,7 @@
 <span class="w">      </span><span class="s">in</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">publication,</span><span class="nv"> </span><span class="s">conclusions/findings</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">particular</span><span class="nv"> </span><span class="s">study,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">prior</span><span class="nv"> </span><span class="s">assertions</span>
 <span class="w">      </span><span class="s">of</span><span class="nv"> </span><span class="s">knowledge</span><span class="nv">  </span><span class="s">that</span><span class="nv"> </span><span class="s">themselves</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">based</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">their</span><span class="nv"> </span><span class="s">own</span><span class="nv"> </span><span class="s">set</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">evidence.'</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This is a shortcut relation that links a Statement directly to a piece of evidence</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">supporting it, bypassing the Evidence Line class - to be used data creators</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">supporting it, bypassing the Evidence Line class - to be used when data creators</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">cannot or do not wish to create an Evidence Line object.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
@@ -1206,7 +1206,7 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">'strength' or 'score' attributes are populated.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">In "Assertion Mode" a Statement simply reports an SPOQ proposition to be true (e.g.</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">that "BRCA2 c.8023A&gt;G is pathogenic for Breast Cancer"), and 'direction', 'strength',</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and 'score' attributes are not populated.  Thos mode is used by project reporting</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and 'score' attributes are not populated.  This mode is used by projects reporting</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">conclusive assertions about a domain of discourse, but not providing confidence</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or evidence level assessments.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">In "Proposition Assessment Mode" a Statement describes the overall state of evidence</span>
@@ -1246,7 +1246,7 @@
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A possible fact that the Statement assesses or puts forth as true.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute supports an alternate modeling pattern where the structured semantics</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of the possible fact asserted or evaluated by a Statement is encapsulated in</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of the possible fact asserted or evaluated by a Statement are encapsulated in</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a separate 'Proposition' object. In such a case, the subject-predicate-object-qualifier</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">properties on the Statement are not utilized. A given implementation should</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">decide which pattern to follow and drop attributes not required for their approach.</span>
@@ -1352,13 +1352,13 @@
 <span class="w">  </span><span class="nt">negated</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">negated</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A boolean flag set to 'true' to represent a negation of the proposition</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">expressed by the subject, predicate, object, and qualifier(s) of the Statment</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">expressed by the subject, predicate, object, and qualifier(s) of the Statement</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">(e.g. that "Variant X is NOT pathogenic for Disease Y")</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Along with the 'subject', 'predicate', 'object', and 'qualifier' attributes,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the 'negated' element contributes to the semantics of the possible fact that</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a Statement assesses or puts forth as true.</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">When proposition semantics are cpatured in a separate Proposition object, use</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">When proposition semantics are captured in a separate Proposition object, use</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">its negated attribute instead of this attribute on the Statement.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
@@ -1407,7 +1407,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statements put forth a Proposition that expresses some possible fact about the</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">world, and may provide an assessment of this proposition's validity (i.e. how</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">likely it is to be true or false based on evaluated evidence). The semantics</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of the Proposition are captured in the 'subject,' 'predicate', 'object', and</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of the Proposition are captured in the 'subject', 'predicate', 'object', and</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">optional 'qualifier' attributes. An assessment of the Proposition's validity</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">can be captured using 'direction',  'strength', and 'score' attributes. The</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">'strength' attribute is used to report the strength of this assessment in the</span>
@@ -1440,7 +1440,7 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">likely it is to be true or false based on evaluated evidence). The semantics</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of the Proposition are captured in the 'subject', 'predicate', 'object', and</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">optional 'qualifier' attributes. The assessment of the Proposition's validity</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">are captured in 'direction', 'strength', and 'score' attributes.  The 'score'</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">is captured in 'direction', 'strength', and 'score' attributes.  The 'score'</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">attribute serves the same purpose as 'strength', but allows for a quantitative</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">assessment based on a numerical score.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
@@ -1460,7 +1460,7 @@
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Permissible values for this attribute are  typically selected to be succinct</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and familiar in the target community of practice - and can be provided to report</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of a statement's conclusion in user-friendly terms. For example, in a Statement</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a statement's conclusion in user-friendly terms. For example, in a Statement</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">assessing the proposition that "BRCA2 c.8023A&gt;G is pathogenic for Breast Cancer",</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and reporting a direction of 'supports' and strength of 'likely', the term  'likely</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">pathogenic' from the ACMG Variant Interpretation Guidelines would be used as</span>
@@ -1477,13 +1477,13 @@
 <span class="w">  </span><span class="nt">has_evidence_of_types</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">has_evidence_of_types</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A term describing a type of evidence used to assess the validity</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of Statement's proposition (e.g. 'sequence similarity evidence', 'in vitro assay</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">evidence').</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of the Statement's proposition (e.g. 'sequence similarity evidence', 'in vitro</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">assay evidence').</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This contrasts with has_evidence and hasEvidenceLine attributes that describe</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">specific instances of evidence information, such as a particular data item,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">study result, or prior assertions, etc. Where possible, data cretors should</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">use of terms from ontologies such as the Evidence and Conclusion Ontology (ECO)</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">study result, or prior assertions, etc. Where possible, data creators should</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">use terms from ontologies such as the Evidence and Conclusion Ontology (ECO)</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to describe specific types of evidence (e.g. ECO:0000044 'sequence similarity</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">evidence').</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
@@ -1501,19 +1501,19 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of the proposition that a Statement assesses or puts forth as true. The strength</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and direction of this argument (whether it supports or disputes  the proposition,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and how strongly) is based on an interpretation of one or more pieces of information</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">as evidence (i.e. 'Evidence Items).</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">as evidence (i.e. 'Evidence Items').</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Evidence Lines result from the interpretation of one or more pieces of information</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to build an argument for or against a particular Proposition. These arguments</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">have direction (supporting / disputing) and strength (e.g. strong, moderate,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">weak) relative to the Proposition they are evaluated against. For example, ExaC</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">weak) relative to the Proposition they are evaluated against. For example, ExAC</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">allele counts and frequency calculations for the BRCA2 c.8023A&gt;G variant in</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">different populations may be collectively assessed to provide an argument of</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">'moderate' strength in 'support of ' a proposition that the variant is pathogenicity</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">'moderate' strength in 'support of' a proposition that the variant is pathogenic</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">for breast cancer.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Evidence Lines are useful in cases where a data provider wants to describe in</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">detail how information was  assessed as evidence to generate and score different</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">arguments for or against a Statement''s proposition. Evidence Lines can be omitted</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">arguments for or against a Statement's proposition. Evidence Lines can be omitted</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">if such information is not available or needed.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
@@ -1529,8 +1529,8 @@
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A piece of information that represents or contributes to an argument</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">for or against the validity of the Proposition put forth in a Statement. This</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">is a shortcut relation that links a Statement directly to a piece of evidence</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">supporting it, bypassing the Evidence Line class when used data creators do</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">not utilize an Evidence Line object.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">supporting it, bypassing the Evidence Line class when data creators do not utilize</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">an Evidence Line object.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'-</span><span class="nv"> </span><span class="s">Evidence</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">any</span><span class="nv"> </span><span class="s">information</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">interpreted</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">assessing</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">truth</span><span class="nv"> </span><span class="s">of</span><span class="nv">  </span><span class="s">the</span>
 <span class="w">      </span><span class="s">proposition</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">Statement</span><span class="nv"> </span><span class="s">puts</span><span class="nv"> </span><span class="s">forth</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">true</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">false.</span><span class="nv">  </span><span class="s">A</span><span class="nv"> </span><span class="s">piece</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">information</span>
@@ -1540,7 +1540,7 @@
 <span class="w">      </span><span class="s">in</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">publication,</span><span class="nv"> </span><span class="s">conclusions/findings</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">particular</span><span class="nv"> </span><span class="s">study,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">prior</span><span class="nv"> </span><span class="s">assertions</span>
 <span class="w">      </span><span class="s">of</span><span class="nv"> </span><span class="s">knowledge</span><span class="nv">  </span><span class="s">that</span><span class="nv"> </span><span class="s">themselves</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">based</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">their</span><span class="nv"> </span><span class="s">own</span><span class="nv"> </span><span class="s">set</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">evidence.'</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This is a shortcut relation that links a Statement directly to a piece of evidence</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">supporting it, bypassing the Evidence Line class - to be used data creators</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">supporting it, bypassing the Evidence Line class - to be used when data creators</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">cannot or do not wish to create an Evidence Line object.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
@@ -1615,8 +1615,8 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in a specific language or format. e.g. for a Statement, this attribute captures</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">when the information content expressed in the Statement was first generated</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">by an agent.  Information about when a particular concrete encoding of this</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">information was created (e.g. as row in a table, or object in a json document)</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">would live in a RecordMetadata object attached to the Information Entity).</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">information was created (e.g. as a row in a table, or an object in a json document)</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">would live in a RecordMetadata object attached to the Information Entity.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -1674,12 +1674,12 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or indirectly support creation of the Information Entity.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This field captures terms representing TYPES of methods applied, vs the 'specified_by'</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or'supporting_methods' attributes which capture specific INSTANCES of methods</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or 'supporting_methods' attributes which capture specific INSTANCES of methods</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">used. These may include types of methods that directly produced the Information</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Entity, or upstream/accessory methods that indirectly support creation of the</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Information Entity</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Information Entity.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Implementers should define a relevant source or set of method type codes/terms</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to use here, based on the needs of the domain or application.'</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to use here, based on the needs of the domain or application.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -1722,15 +1722,15 @@
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">sources</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sources</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A document or other informtion resource in which the information</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A document or other information resource in which the information</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">entity, or evidence supporting it, is reported.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute is more general than InformationEntity.reported_in (which is</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">used to references a Docuement that directly reports the infrormation), and</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Statement.has_evidence_from_sources (which is used to reference resources that</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">provided evidence used to generate the knowledge expressed in a Statement).</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">It can be used to cover both cases, in situations where a data provider does</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">not know which is the case, or does not wish to make the distinction.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">used to reference a Document that directly reports the information), and Statement.has_evidence_from_sources</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">(which is used to reference resources that provided evidence used to generate</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the knowledge expressed in a Statement). It can be used to cover both cases,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in situations where a data provider does not know which is the case, or does</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">not wish to make the distinction.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -1753,13 +1753,13 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a particular application of the information (e.g. as evidence for making an</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Assertion)</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The quality of information is one factor that goes into the confidence we have</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in the information''s veracity (i.e. that it is an accurate reflection of reality</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in the information's veracity (i.e. that it is an accurate reflection of reality</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">it intends to measure or describe). Other factors informing confidence may include</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">who did it (we may just not trust some Agents), when (if data created 500 years</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">ago, we may have less confidence in it), and for Assertions, the relevance and</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">abundance of supporting evidence.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">who did it (we may just not trust some Agents), when (if data were created 500</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">years ago, we may have less confidence in it), and for Assertions, the relevance</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and abundance of supporting evidence.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Implementers should define a relevant source of codes or terms to use here,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">based on the needs of the domain or application.'</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">based on the needs of the domain or application.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -1775,8 +1775,8 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">as encoded/serialized in a particular data set or object (as opposed to provenance</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">about the abstract information content the encoding carries).</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute holds a structured RecordMetadata objects, which can be used</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to capture when, how, and by whom a record serialization was generated or modified;</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute holds a structured RecordMetadata object, which can be used to</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">capture when, how, and by whom a record serialization was generated or modified;</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">what upstream resources it was derived or retrieved from; and record-level administrative</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">information such as versioning and lifecycle status.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>

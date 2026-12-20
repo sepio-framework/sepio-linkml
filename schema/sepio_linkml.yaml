@@ -472,8 +472,8 @@ slots:
       in a specific language or format. e.g. for a Statement, this attribute captures
       when the information content expressed in the Statement was first generated
       by an agent.  Information about when a particular concrete encoding of this
-      information was created (e.g. as row in a table, or object in a json document)
-      would live in a RecordMetadata object attached to the Information Entity).
+      information was created (e.g. as a row in a table, or an object in a json document)
+      would live in a RecordMetadata object attached to the Information Entity.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:date_authored
@@ -533,12 +533,12 @@ slots:
       or indirectly support creation of the Information Entity.
     comments:
     - This field captures terms representing TYPES of methods applied, vs the 'specified_by'
-      or'supporting_methods' attributes which capture specific INSTANCES of methods
+      or 'supporting_methods' attributes which capture specific INSTANCES of methods
       used. These may include types of methods that directly produced the Information
       Entity, or upstream/accessory methods that indirectly support creation of the
-      Information Entity
+      Information Entity.
     - Implementers should define a relevant source or set of method type codes/terms
-      to use here, based on the needs of the domain or application.'
+      to use here, based on the needs of the domain or application.
     from_schema: https://w3id.org/sepio-model
     status: Informative
     slot_uri: sepio-model:supporting_method_types
@@ -588,15 +588,15 @@ slots:
     multivalued: true
   informationEntity__sources:
     name: informationEntity__sources
-    description: A document or other informtion resource in which the information
+    description: A document or other information resource in which the information
       entity, or evidence supporting it, is reported.
     comments:
     - This attribute is more general than InformationEntity.reported_in (which is
-      used to references a Docuement that directly reports the infrormation), and
-      Statement.has_evidence_from_sources (which is used to reference resources that
-      provided evidence used to generate the knowledge expressed in a Statement).
-      It can be used to cover both cases, in situations where a data provider does
-      not know which is the case, or does not wish to make the distinction.
+      used to reference a Document that directly reports the information), and Statement.has_evidence_from_sources
+      (which is used to reference resources that provided evidence used to generate
+      the knowledge expressed in a Statement). It can be used to cover both cases,
+      in situations where a data provider does not know which is the case, or does
+      not wish to make the distinction.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:sources
@@ -620,13 +620,13 @@ slots:
       a particular application of the information (e.g. as evidence for making an
       Assertion)
     - The quality of information is one factor that goes into the confidence we have
-      in the information''s veracity (i.e. that it is an accurate reflection of reality
+      in the information's veracity (i.e. that it is an accurate reflection of reality
       it intends to measure or describe). Other factors informing confidence may include
-      who did it (we may just not trust some Agents), when (if data created 500 years
-      ago, we may have less confidence in it), and for Assertions, the relevance and
-      abundance of supporting evidence.
+      who did it (we may just not trust some Agents), when (if data were created 500
+      years ago, we may have less confidence in it), and for Assertions, the relevance
+      and abundance of supporting evidence.
     - Implementers should define a relevant source of codes or terms to use here,
-      based on the needs of the domain or application.'
+      based on the needs of the domain or application.
     from_schema: https://w3id.org/sepio-model
     status: Informative
     slot_uri: sepio-model:information_quality
@@ -645,8 +645,8 @@ slots:
       as encoded/serialized in a particular data set or object (as opposed to provenance
       about the abstract information content the encoding carries).
     comments:
-    - This attribute holds a structured RecordMetadata objects, which can be used
-      to capture when, how, and by whom a record serialization was generated or modified;
+    - This attribute holds a structured RecordMetadata object, which can be used to
+      capture when, how, and by whom a record serialization was generated or modified;
       what upstream resources it was derived or retrieved from; and record-level administrative
       information such as versioning and lifecycle status.
     from_schema: https://w3id.org/sepio-model
@@ -851,8 +851,7 @@ slots:
     comments:
     - Examples of statistical measures of variability include an Interquartile Range,
       Variance, Standard Deviation, Standard Error. The type of variability measure
-      used here represents should be reported in the DataItem instance created to
-      represent it.
+      used here should be reported in the DataItem instance created to represent it.
     from_schema: https://w3id.org/sepio-model
     status: Informative
     slot_uri: sepio-model:variability_measures
@@ -872,12 +871,12 @@ slots:
     comments:
     - Confidence intervals reflect the degree of uncertainty in a sampling method.
       They may be bounded on one or both sides, and are  computed for a designated
-      confidence level (most often 95% or 99%.. For example, a Hazard Ratio of 0.47
+      confidence level (most often 95% or 99%). For example, a Hazard Ratio of 0.47
       might have a 95% confidence interval between 0.42 and 0.55, with a p-value of
-      = 0.001.
+      0.001.
     - The DataItem used to represent a confidence interval will indicate what type
-      of interval is reported (e.g. ''95% CI''), and will contain separate componentDataItems
-      representing the upper and lower bounds of the interval (e.g. ''0.42'' and ''0.55'').'
+      of interval is reported (e.g. '95% CI'), and will contain separate componentDataItems
+      representing the upper and lower bounds of the interval (e.g. '0.42' and '0.55').
     from_schema: https://w3id.org/sepio-model
     status: Informative
     slot_uri: sepio-model:confidence_interval
@@ -938,8 +937,8 @@ slots:
     description: Indicates when a version of a DataSet was formally released.
     comments:
     - This attribute may apply to version and distribution-level DataSet representations.
-      It refers to when the data set was released, which may be different than the
-      data set was generated.
+      It refers to when the data set was released, which may be different than when
+      the data set was generated.
     from_schema: https://w3id.org/sepio-model
     status: Informative
     slot_uri: sepio-model:release_date
@@ -1093,8 +1092,8 @@ slots:
     description: The Agent that made the contribution.
     comments:
     - Note that this must be a single agent (which can be a Person, or an Organization).  If
-      multiple Agents contributed to an entity, a separate Contribution instances
-      MUST be created for each.
+      multiple Agents contributed to an entity, a separate Contribution instance MUST
+      be created for each.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:contributor
@@ -1111,12 +1110,12 @@ slots:
     name: contribution__activity_type
     description: The specific type of activity performed or role played by an agent
       in making the contribution (e.g. for a publication, agents may contribute as
-      a primary author, editor, figure designer, data generator, etc. . Values of
+      a primary author, editor, figure designer, data generator, etc.). Values of
       this property may be framed as activities or as contribution roles (e.g. using
       terms from the Contribution Role Ontology (CRO)).
     comments:
     - Each implementation can define terms for the specific types of activities relevant
-      to their use case/application. \n- Note that if the same Agent performed multiple
+      to their use case/application. Note that if the same Agent performed multiple
       types of activities in contributing to some artifact, they may all be captured
       in a single Contribution object. However, if data creators want to provide metadata
       specific to each activity (e.g. when or how each was performed), then a separate
@@ -1205,7 +1204,7 @@ slots:
     description: A possible fact that the Statement assesses or puts forth as true.
     comments:
     - This attribute supports an alternate modeling pattern where the structured semantics
-      of the possible fact asserted or evaluated by a Statement is encapsulated in
+      of the possible fact asserted or evaluated by a Statement are encapsulated in
       a separate 'Proposition' object. In such a case, the subject-predicate-object-qualifier
       properties on the Statement are not utilized. A given implementation should
       decide which pattern to follow and drop attributes not required for their approach.
@@ -1318,13 +1317,13 @@ slots:
   statement__negated:
     name: statement__negated
     description: A boolean flag set to 'true' to represent a negation of the proposition
-      expressed by the subject, predicate, object, and qualifier(s) of the Statment
+      expressed by the subject, predicate, object, and qualifier(s) of the Statement
       (e.g. that "Variant X is NOT pathogenic for Disease Y")
     comments:
     - Along with the 'subject', 'predicate', 'object', and 'qualifier' attributes,
       the 'negated' element contributes to the semantics of the possible fact that
       a Statement assesses or puts forth as true.
-    - When proposition semantics are cpatured in a separate Proposition object, use
+    - When proposition semantics are captured in a separate Proposition object, use
       its negated attribute instead of this attribute on the Statement.
     from_schema: https://w3id.org/sepio-model
     status: Draft
@@ -1374,7 +1373,7 @@ slots:
     - Statements put forth a Proposition that expresses some possible fact about the
       world, and may provide an assessment of this proposition's validity (i.e. how
       likely it is to be true or false based on evaluated evidence). The semantics
-      of the Proposition are captured in the 'subject,' 'predicate', 'object', and
+      of the Proposition are captured in the 'subject', 'predicate', 'object', and
       optional 'qualifier' attributes. An assessment of the Proposition's validity
       can be captured using 'direction',  'strength', and 'score' attributes. The
       'strength' attribute is used to report the strength of this assessment in the
@@ -1408,7 +1407,7 @@ slots:
       likely it is to be true or false based on evaluated evidence). The semantics
       of the Proposition are captured in the 'subject', 'predicate', 'object', and
       optional 'qualifier' attributes. The assessment of the Proposition's validity
-      are captured in 'direction', 'strength', and 'score' attributes.  The 'score'
+      is captured in 'direction', 'strength', and 'score' attributes.  The 'score'
       attribute serves the same purpose as 'strength', but allows for a quantitative
       assessment based on a numerical score.
     from_schema: https://w3id.org/sepio-model
@@ -1429,7 +1428,7 @@ slots:
     comments:
     - Permissible values for this attribute are  typically selected to be succinct
       and familiar in the target community of practice - and can be provided to report
-      of a statement's conclusion in user-friendly terms. For example, in a Statement
+      a statement's conclusion in user-friendly terms. For example, in a Statement
       assessing the proposition that "BRCA2 c.8023A>G is pathogenic for Breast Cancer",
       and reporting a direction of 'supports' and strength of 'likely', the term  'likely
       pathogenic' from the ACMG Variant Interpretation Guidelines would be used as
@@ -1449,13 +1448,13 @@ slots:
   statement__has_evidence_of_types:
     name: statement__has_evidence_of_types
     description: A term describing a type of evidence used to assess the validity
-      of Statement's proposition (e.g. 'sequence similarity evidence', 'in vitro assay
-      evidence').
+      of the Statement's proposition (e.g. 'sequence similarity evidence', 'in vitro
+      assay evidence').
     comments:
     - This contrasts with has_evidence and hasEvidenceLine attributes that describe
       specific instances of evidence information, such as a particular data item,
-      study result, or prior assertions, etc. Where possible, data cretors should
-      use of terms from ontologies such as the Evidence and Conclusion Ontology (ECO)
+      study result, or prior assertions, etc. Where possible, data creators should
+      use terms from ontologies such as the Evidence and Conclusion Ontology (ECO)
       to describe specific types of evidence (e.g. ECO:0000044 'sequence similarity
       evidence').
     from_schema: https://w3id.org/sepio-model
@@ -1474,19 +1473,19 @@ slots:
       of the proposition that a Statement assesses or puts forth as true. The strength
       and direction of this argument (whether it supports or disputes  the proposition,
       and how strongly) is based on an interpretation of one or more pieces of information
-      as evidence (i.e. 'Evidence Items).
+      as evidence (i.e. 'Evidence Items').
     comments:
     - Evidence Lines result from the interpretation of one or more pieces of information
       to build an argument for or against a particular Proposition. These arguments
       have direction (supporting / disputing) and strength (e.g. strong, moderate,
-      weak) relative to the Proposition they are evaluated against. For example, ExaC
+      weak) relative to the Proposition they are evaluated against. For example, ExAC
       allele counts and frequency calculations for the BRCA2 c.8023A>G variant in
       different populations may be collectively assessed to provide an argument of
-      'moderate' strength in 'support of ' a proposition that the variant is pathogenicity
+      'moderate' strength in 'support of' a proposition that the variant is pathogenic
       for breast cancer.
     - Evidence Lines are useful in cases where a data provider wants to describe in
       detail how information was  assessed as evidence to generate and score different
-      arguments for or against a Statement''s proposition. Evidence Lines can be omitted
+      arguments for or against a Statement's proposition. Evidence Lines can be omitted
       if such information is not available or needed.
     from_schema: https://w3id.org/sepio-model
     status: Draft
@@ -1505,8 +1504,8 @@ slots:
     description: A piece of information that represents or contributes to an argument
       for or against the validity of the Proposition put forth in a Statement. This
       is a shortcut relation that links a Statement directly to a piece of evidence
-      supporting it, bypassing the Evidence Line class when used data creators do
-      not utilize an Evidence Line object.
+      supporting it, bypassing the Evidence Line class when data creators do not utilize
+      an Evidence Line object.
     comments:
     - '- Evidence is any information that is interpreted in assessing the truth of  the
       proposition a Statement puts forth as true or false.  A piece of information
@@ -1516,7 +1515,7 @@ slots:
       in a publication, conclusions/findings from a particular study, or prior assertions
       of knowledge  that themselves are based on their own set of evidence.'
     - This is a shortcut relation that links a Statement directly to a piece of evidence
-      supporting it, bypassing the Evidence Line class - to be used data creators
+      supporting it, bypassing the Evidence Line class - to be used when data creators
       cannot or do not wish to create an Evidence Line object.
     from_schema: https://w3id.org/sepio-model
     status: Informative
@@ -1555,8 +1554,8 @@ slots:
       the StudyResult object is about - e.g. a particular variant in a population
       allele frequency dataset like ExAC or gnomAD.
     comments:
-    - The 'focus' of a StudyResult is the what anchors selection of all data items
-      and provenance information that it contains. This focus may be a single participant
+    - The 'focus' of a StudyResult is what anchors selection of all data items and
+      provenance information that it contains. This focus may be a single participant
       or subject of a study (e.g. one patient in a clinical study, or one allele in
       a population frequency analysis). It may be a study group defined as an experimental
       unit in the study (e.g. a specific treatment arm of a clinical study). Or it
@@ -1574,9 +1573,9 @@ slots:
   studyResult__data_items:
     name: studyResult__data_items
     description: One or more data items that are included in the StudyResult because
-      it pertains to the 'focus' of the result. This can be data that directly describes
+      they pertain to the 'focus' of the result. This can be data that directly describe
       this 'focus' (e.g. the population frequency of an allele focus), or be metadata
-      about how data about the 'focus' were generated (e.g the quality measures for
+      about how data about the 'focus' were generated (e.g. the quality measures for
       the sequencing run used to determine this allele frequency).
     comments:
     - Any type of data item from a Study may be captured in a StudyResult - including
@@ -1612,7 +1611,7 @@ slots:
     name: studyResult__interpretation
     description: The outcome of an interpretation of lower-level data item(s) in a
       StudyResult, that express some broader conclusion or insight that was made (e.g.
-      that data indicates a result to be is high, normal, or low).
+      that data indicates a result to be high, normal, or low).
     comments:
     - This attribute allows basic interpretations / classifications to be included
       in a Study Result, such as binning a data item or items as being in or out of
@@ -1652,14 +1651,14 @@ slots:
     name: studyResult__component_result
     description: Another StudyResult comprised of data items about the same focus
       as its parent Result, but based on a more narrowly scoped analysis of the foundational
-      data (e.g. an analysis based on data about a subset of the parent Results full
+      data (e.g. an analysis based on data about a subset of the parent Result's full
       study population).
     comments:
     - This attribute allows data creators to break down a StudyResult into finer-grained
       StudyResult instances with a narrower scope. For example, a StudyResult about
       the frequency of an allele in a global population of individuals can be broken
       down into separate 'component' Results about distinct subpopulations of individuals
-      in the source data (e.g. frequency of the allele in asian vs african subpopulations,
+      in the source data (e.g. frequency of the allele in Asian vs African subpopulations,
       or male vs female subgroups).
     from_schema: https://w3id.org/sepio-model
     status: Draft
@@ -1757,7 +1756,7 @@ slots:
       a target proposition.
     - "Different types and scales of information entity can serve as evidence (experimental\
       \ measurements or observations, data tables or figures, images, prior assertions,\
-      \ etc.) Only when assessed as evidence do we consider the information to be\
+      \ etc.). Only when assessed as evidence do we consider the information to be\
       \ an 'Evidence Item'.  For example, a piece of population frequency data about\
       \ BRCA2 c.8023A>G  becomes an Evidence Item when it is assessed for the support\
       \ it may offer for a target proposition (e.g. the prospect of the variant\u2019\
@@ -1794,7 +1793,7 @@ slots:
       for or against its target Proposition, evaluated relative to the direction indicated
       by the direction_of_evidence_provided.
     comments:
-    - Values of this attribute can be defined by for a given profile based on domain/application
+    - Values of this attribute can be defined for a given profile based on domain/application
       needs, but should be framed in qualitative terms (e.g. 'strong', 'moderate',
       'weak'). The 'score_of_evidence_provided' attribute can be used to report quantitative
       assessments of evidence provided.
@@ -1926,7 +1925,7 @@ slots:
   proposition__qualifier:
     name: proposition__qualifier
     description: An additional piece of information that extends or refines the meaning
-      of a Propositions's core subject - predicate - object 'triple' - by providing
+      of a Proposition's core subject - predicate - object 'triple' - by providing
       additional detail, or constraining the statement to apply in a particular context.
     comments:
     - The qualifier attribute allows representation of more complex, n-ary propositions
@@ -1968,7 +1967,7 @@ slots:
       expressed by the subject, predicate, object, and qualifier(s) (e.g. that "Variant
       X is NOT pathogenic for Disease Y")
     comments:
-    - Along with the 'subject', predicate', 'object', and 'qualifier' attributes,
+    - Along with the 'subject', 'predicate', 'object', and 'qualifier' attributes,
       the 'negated' element contributes to the semantics of the possible fact that
       a Proposition expresses.
     from_schema: https://w3id.org/sepio-model
@@ -2168,7 +2167,7 @@ slots:
   extension__name:
     name: extension__name
     description: A name for the Extension. Should be indicative of its meaning and/or
-      the type of information it value represents.
+      the type of information its value represents.
     from_schema: https://w3id.org/sepio-model
     slot_uri: sepio-model:name
     alias: name
@@ -2255,7 +2254,7 @@ slots:
     multivalued: false
   recordMetadata__contributions:
     name: recordMetadata__contributions
-    description: describes specific contributions made by an human or software agent
+    description: Describes specific contributions made by a human or software agent
       to the creation, modification, or administrative management of a data record
       or object.
     from_schema: https://w3id.org/sepio-model
@@ -2286,8 +2285,8 @@ slots:
     multivalued: false
   characteristic__values:
     name: characteristic__values
-    description: The specific value(s) that the indicated traitor role  holds in all
-      population members (e.g. 'east asian', 'female', 'adolescent', 'cancer').
+    description: The specific value(s) that the indicated trait or role  holds in
+      all population members (e.g. 'east asian', 'female', 'adolescent', 'cancer').
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:values
@@ -2301,7 +2300,7 @@ slots:
   characteristic__value_operator:
     name: characteristic__value_operator
     description: An operation that defines how to logically interpret a set of more
-      than one Characteristic values ('AND', 'OR', 'NOT').
+      than one Characteristic value ('AND', 'OR', 'NOT').
     comments:
     - An 'AND' operator indicates that an individual exhibits all of the characteristic
       values listed.  An 'OR' operator indicates the individual exhibits one or more
@@ -2490,9 +2489,9 @@ classes:
           information in a specific language or format. e.g. for a Statement, this
           attribute captures when the information content expressed in the Statement
           was first generated by an agent.  Information about when a particular concrete
-          encoding of this information was created (e.g. as row in a table, or object
-          in a json document) would live in a RecordMetadata object attached to the
-          Information Entity).
+          encoding of this information was created (e.g. as a row in a table, or an
+          object in a json document) would live in a RecordMetadata object attached
+          to the Information Entity.
         status: Draft
         range: string
         required: false
@@ -2536,12 +2535,12 @@ classes:
           or indirectly support creation of the Information Entity.
         comments:
         - This field captures terms representing TYPES of methods applied, vs the
-          'specified_by' or'supporting_methods' attributes which capture specific
+          'specified_by' or 'supporting_methods' attributes which capture specific
           INSTANCES of methods used. These may include types of methods that directly
           produced the Information Entity, or upstream/accessory methods that indirectly
-          support creation of the Information Entity
+          support creation of the Information Entity.
         - Implementers should define a relevant source or set of method type codes/terms
-          to use here, based on the needs of the domain or application.'
+          to use here, based on the needs of the domain or application.
         status: Informative
         range: Coding
         required: false
@@ -2569,11 +2568,11 @@ classes:
         multivalued: true
       sources:
         name: sources
-        description: A document or other informtion resource in which the information
+        description: A document or other information resource in which the information
           entity, or evidence supporting it, is reported.
         comments:
         - This attribute is more general than InformationEntity.reported_in (which
-          is used to references a Docuement that directly reports the infrormation),
+          is used to reference a Document that directly reports the information),
           and Statement.has_evidence_from_sources (which is used to reference resources
           that provided evidence used to generate the knowledge expressed in a Statement).
           It can be used to cover both cases, in situations where a data provider
@@ -2595,13 +2594,13 @@ classes:
           to a particular application of the information (e.g. as evidence for making
           an Assertion)
         - The quality of information is one factor that goes into the confidence we
-          have in the information''s veracity (i.e. that it is an accurate reflection
+          have in the information's veracity (i.e. that it is an accurate reflection
           of reality it intends to measure or describe). Other factors informing confidence
           may include who did it (we may just not trust some Agents), when (if data
-          created 500 years ago, we may have less confidence in it), and for Assertions,
-          the relevance and abundance of supporting evidence.
+          were created 500 years ago, we may have less confidence in it), and for
+          Assertions, the relevance and abundance of supporting evidence.
         - Implementers should define a relevant source of codes or terms to use here,
-          based on the needs of the domain or application.'
+          based on the needs of the domain or application.
         status: Informative
         range: Coding
         required: false
@@ -2612,7 +2611,7 @@ classes:
           as encoded/serialized in a particular data set or object (as opposed to
           provenance about the abstract information content the encoding carries).
         comments:
-        - This attribute holds a structured RecordMetadata objects, which can be used
+        - This attribute holds a structured RecordMetadata object, which can be used
           to capture when, how, and by whom a record serialization was generated or
           modified; what upstream resources it was derived or retrieved from; and
           record-level administrative information such as versioning and lifecycle
@@ -2782,7 +2781,7 @@ classes:
     title: Data Item
     comments:
     - Examples include raw observations or measurements such as an allele count, or
-      patient's weight, derived calculations such as frequency or mean, and computed
+      a patient's weight, derived calculations such as frequency or mean, and computed
       statistical scores/metrics such as p-values and z-scores.
     from_schema: https://w3id.org/sepio-model
     status: Informative
@@ -2854,8 +2853,8 @@ classes:
         comments:
         - Examples of statistical measures of variability include an Interquartile
           Range, Variance, Standard Deviation, Standard Error. The type of variability
-          measure used here represents should be reported in the DataItem instance
-          created to represent it.
+          measure used here should be reported in the DataItem instance created to
+          represent it.
         status: Informative
         range: DataItem
         required: false
@@ -2868,13 +2867,13 @@ classes:
         comments:
         - Confidence intervals reflect the degree of uncertainty in a sampling method.
           They may be bounded on one or both sides, and are  computed for a designated
-          confidence level (most often 95% or 99%.. For example, a Hazard Ratio of
+          confidence level (most often 95% or 99%). For example, a Hazard Ratio of
           0.47 might have a 95% confidence interval between 0.42 and 0.55, with a
-          p-value of = 0.001.
+          p-value of 0.001.
         - The DataItem used to represent a confidence interval will indicate what
-          type of interval is reported (e.g. ''95% CI''), and will contain separate
+          type of interval is reported (e.g. '95% CI'), and will contain separate
           componentDataItems representing the upper and lower bounds of the interval
-          (e.g. ''0.42'' and ''0.55'').'
+          (e.g. '0.42' and '0.55').
         status: Informative
         range: DataItem
         required: false
@@ -2905,7 +2904,7 @@ classes:
       include the  gnomAD version 3.1.2 dataset carrying allele population frequencies,
       or a specific version of a VCF file that describes variations observed in a
       particular patient and various annotations made on them, or a SIFT dataset of
-      computational predictions functional impact for a set of variants.
+      computational predictions of functional impact for a set of variants.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     is_a: InformationEntity
@@ -2953,7 +2952,7 @@ classes:
         comments:
         - This attribute may apply to version and distribution-level DataSet representations.
           It refers to when the data set was released, which may be different than
-          the data set was generated.
+          when the data set was generated.
         status: Informative
         range: string
         required: false
@@ -2994,13 +2993,13 @@ classes:
       or more entities.
     title: Activity
     comments:
-    - Activities relevant to scientific knowledge generation, and include things like
-      observations of the natural world, designing and performing experiments, data
-      analysis and transformation, publishing research results, data curation and
-      interpretation, and assessment and care of patients in clinical settings.  These
-      activities may produce information that gets encoded in sharable artifacts which
-      are used to generate scientific knowledge. Agents can play different types of
-      roles in the generation and use of such artifacts.
+    - Activities relevant to scientific knowledge generation include things like observations
+      of the natural world, designing and performing experiments, data analysis and
+      transformation, publishing research results, data curation and interpretation,
+      and assessment and care of patients in clinical settings.  These activities
+      may produce information that gets encoded in sharable artifacts which are used
+      to generate scientific knowledge. Agents can play different types of roles in
+      the generation and use of such artifacts.
     from_schema: https://w3id.org/sepio-model
     status: Informative
     is_a: Entity
@@ -3087,7 +3086,7 @@ classes:
     - The scope of a Contribution instance includes only the actions of a single agent
       in contributing to a single artifact, which may be performed in one continuous
       effort, or several discontinuous sessions of work.  The agent can be an individual
-      person, a software agent, or a group or organization of individuals acting together.'
+      person, a software agent, or a group or organization of individuals acting together.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     is_a: Activity
@@ -3114,7 +3113,7 @@ classes:
         description: The Agent that made the contribution.
         comments:
         - Note that this must be a single agent (which can be a Person, or an Organization).  If
-          multiple Agents contributed to an entity, a separate Contribution instances
+          multiple Agents contributed to an entity, a separate Contribution instance
           MUST be created for each.
         status: Draft
         range: Agent
@@ -3124,17 +3123,17 @@ classes:
         name: activity_type
         description: The specific type of activity performed or role played by an
           agent in making the contribution (e.g. for a publication, agents may contribute
-          as a primary author, editor, figure designer, data generator, etc. . Values
+          as a primary author, editor, figure designer, data generator, etc.). Values
           of this property may be framed as activities or as contribution roles (e.g.
           using terms from the Contribution Role Ontology (CRO)).
         comments:
         - Each implementation can define terms for the specific types of activities
-          relevant to their use case/application. \n- Note that if the same Agent
-          performed multiple types of activities in contributing to some artifact,
-          they may all be captured in a single Contribution object. However, if data
-          creators want to provide metadata specific to each activity (e.g. when or
-          how each was performed), then a separate Contribution object should be created
-          for each activity.
+          relevant to their use case/application. Note that if the same Agent performed
+          multiple types of activities in contributing to some artifact, they may
+          all be captured in a single Contribution object. However, if data creators
+          want to provide metadata specific to each activity (e.g. when or how each
+          was performed), then a separate Contribution object should be created for
+          each activity.
         status: Draft
         range: Coding
         required: false
@@ -3158,8 +3157,8 @@ classes:
     - Agents perform activities and make contributions to entities. An agent can be
       an individual person, an organization of multiple individuals acting together,
       or a computational agent such as a software program or automated pipeline.
-    - Agents can belong to organizations, and act on behalf or in the context of an
-      organizational affiliation when contributing to an entity. For example, curators
+    - Agents can belong to organizations, and act on behalf of or in the context of
+      an organizational affiliation when contributing to an entity. For example, curators
       generating these variant pathogenicity interpretations may do so in the context
       of their work with the ClinGen organization, which provides administrative,
       technical, and funding support for their contributions.
@@ -3217,8 +3216,8 @@ classes:
       and 'strength' or 'score' attributes are populated.
     - In "Assertion Mode" a Statement simply reports an SPOQ proposition to be true
       (e.g. that "BRCA2 c.8023A>G is pathogenic for Breast Cancer"), and 'direction',
-      'strength', and 'score' attributes are not populated.  Thos mode is used by
-      project reporting conclusive assertions about a domain of discourse, but not
+      'strength', and 'score' attributes are not populated.  This mode is used by
+      projects reporting conclusive assertions about a domain of discourse, but not
       providing confidence or evidence level assessments.
     - In "Proposition Assessment Mode" a Statement describes the overall state of
       evidence and/or confidence surrounding the SPOQ proposition - which may or may
@@ -3288,8 +3287,8 @@ classes:
           true.
         comments:
         - This attribute supports an alternate modeling pattern where the structured
-          semantics of the possible fact asserted or evaluated by a Statement is encapsulated
-          in a separate 'Proposition' object. In such a case, the subject-predicate-object-qualifier
+          semantics of the possible fact asserted or evaluated by a Statement are
+          encapsulated in a separate 'Proposition' object. In such a case, the subject-predicate-object-qualifier
           properties on the Statement are not utilized. A given implementation should
           decide which pattern to follow and drop attributes not required for their
           approach.
@@ -3369,13 +3368,13 @@ classes:
       negated:
         name: negated
         description: A boolean flag set to 'true' to represent a negation of the proposition
-          expressed by the subject, predicate, object, and qualifier(s) of the Statment
+          expressed by the subject, predicate, object, and qualifier(s) of the Statement
           (e.g. that "Variant X is NOT pathogenic for Disease Y")
         comments:
         - Along with the 'subject', 'predicate', 'object', and 'qualifier' attributes,
           the 'negated' element contributes to the semantics of the possible fact
           that a Statement assesses or puts forth as true.
-        - When proposition semantics are cpatured in a separate Proposition object,
+        - When proposition semantics are captured in a separate Proposition object,
           use its negated attribute instead of this attribute on the Statement.
         status: Draft
         range: boolean
@@ -3414,7 +3413,7 @@ classes:
         - Statements put forth a Proposition that expresses some possible fact about
           the world, and may provide an assessment of this proposition's validity
           (i.e. how likely it is to be true or false based on evaluated evidence).
-          The semantics of the Proposition are captured in the 'subject,' 'predicate',
+          The semantics of the Proposition are captured in the 'subject', 'predicate',
           'object', and optional 'qualifier' attributes. An assessment of the Proposition's
           validity can be captured using 'direction',  'strength', and 'score' attributes.
           The 'strength' attribute is used to report the strength of this assessment
@@ -3444,7 +3443,7 @@ classes:
           (i.e. how likely it is to be true or false based on evaluated evidence).
           The semantics of the Proposition are captured in the 'subject', 'predicate',
           'object', and optional 'qualifier' attributes. The assessment of the Proposition's
-          validity are captured in 'direction', 'strength', and 'score' attributes.  The
+          validity is captured in 'direction', 'strength', and 'score' attributes.  The
           'score' attribute serves the same purpose as 'strength', but allows for
           a quantitative assessment based on a numerical score.
         status: Draft
@@ -3459,8 +3458,8 @@ classes:
         comments:
         - Permissible values for this attribute are  typically selected to be succinct
           and familiar in the target community of practice - and can be provided to
-          report of a statement's conclusion in user-friendly terms. For example,
-          in a Statement assessing the proposition that "BRCA2 c.8023A>G is pathogenic
+          report a statement's conclusion in user-friendly terms. For example, in
+          a Statement assessing the proposition that "BRCA2 c.8023A>G is pathogenic
           for Breast Cancer", and reporting a direction of 'supports' and strength
           of 'likely', the term  'likely pathogenic' from the ACMG Variant Interpretation
           Guidelines would be used as a subject classification.
@@ -3471,15 +3470,15 @@ classes:
       has_evidence_of_types:
         name: has_evidence_of_types
         description: A term describing a type of evidence used to assess the validity
-          of Statement's proposition (e.g. 'sequence similarity evidence', 'in vitro
-          assay evidence').
+          of the Statement's proposition (e.g. 'sequence similarity evidence', 'in
+          vitro assay evidence').
         comments:
         - This contrasts with has_evidence and hasEvidenceLine attributes that describe
           specific instances of evidence information, such as a particular data item,
-          study result, or prior assertions, etc. Where possible, data cretors should
-          use of terms from ontologies such as the Evidence and Conclusion Ontology
-          (ECO) to describe specific types of evidence (e.g. ECO:0000044 'sequence
-          similarity evidence').
+          study result, or prior assertions, etc. Where possible, data creators should
+          use terms from ontologies such as the Evidence and Conclusion Ontology (ECO)
+          to describe specific types of evidence (e.g. ECO:0000044 'sequence similarity
+          evidence').
         status: Informative
         range: string
         required: false
@@ -3490,20 +3489,20 @@ classes:
           of the proposition that a Statement assesses or puts forth as true. The
           strength and direction of this argument (whether it supports or disputes  the
           proposition, and how strongly) is based on an interpretation of one or more
-          pieces of information as evidence (i.e. 'Evidence Items).
+          pieces of information as evidence (i.e. 'Evidence Items').
         comments:
         - Evidence Lines result from the interpretation of one or more pieces of information
           to build an argument for or against a particular Proposition. These arguments
           have direction (supporting / disputing) and strength (e.g. strong, moderate,
           weak) relative to the Proposition they are evaluated against. For example,
-          ExaC allele counts and frequency calculations for the BRCA2 c.8023A>G variant
+          ExAC allele counts and frequency calculations for the BRCA2 c.8023A>G variant
           in different populations may be collectively assessed to provide an argument
-          of 'moderate' strength in 'support of ' a proposition that the variant is
-          pathogenicity for breast cancer.
+          of 'moderate' strength in 'support of' a proposition that the variant is
+          pathogenic for breast cancer.
         - Evidence Lines are useful in cases where a data provider wants to describe
           in detail how information was  assessed as evidence to generate and score
-          different arguments for or against a Statement''s proposition. Evidence
-          Lines can be omitted if such information is not available or needed.
+          different arguments for or against a Statement's proposition. Evidence Lines
+          can be omitted if such information is not available or needed.
         status: Draft
         range: EvidenceLine
         required: false
@@ -3513,8 +3512,8 @@ classes:
         description: A piece of information that represents or contributes to an argument
           for or against the validity of the Proposition put forth in a Statement.
           This is a shortcut relation that links a Statement directly to a piece of
-          evidence supporting it, bypassing the Evidence Line class when used data
-          creators do not utilize an Evidence Line object.
+          evidence supporting it, bypassing the Evidence Line class when data creators
+          do not utilize an Evidence Line object.
         comments:
         - '- Evidence is any information that is interpreted in assessing the truth
           of  the proposition a Statement puts forth as true or false.  A piece of
@@ -3525,8 +3524,8 @@ classes:
           study, or prior assertions of knowledge  that themselves are based on their
           own set of evidence.'
         - This is a shortcut relation that links a Statement directly to a piece of
-          evidence supporting it, bypassing the Evidence Line class - to be used data
-          creators cannot or do not wish to create an Evidence Line object.
+          evidence supporting it, bypassing the Evidence Line class - to be used when
+          data creators cannot or do not wish to create an Evidence Line object.
         status: Informative
         range: InformationEntity
         required: false
@@ -3563,16 +3562,15 @@ classes:
       pathogenicity of a particular variant might create a StudyResult object to capture
       a subset of data related to this focus allele, including  its count, frequency,
       homozygous frequency, along with metadata concerning the shared provenance or
-      quality of this data. The StudyResult could then be references as a piece of
-      evidence used to inform the focus alleles final pathogenicity classification.
-    - Note that the use of a Study Results is not reserved only for defining subsets
-      of data from a larger HTP/clinical study data sets.  A StudyResult might be
-      used to organize the data from a simple, small scale bench experiment - e.g.
-      a western blot analysis of protein expression, or an in vitro binding assay
-      focused on a single protein.  Even such small 'studies' can generate multiple
-      data items and metadata, and a StudyResult object can be used to collect all
-      or some of these data points pertinent to a particular focus into an organized
-      structure.
+      quality of this data. The StudyResult could then be referenced as a piece of
+      evidence used to inform the focus allele's final pathogenicity classification.
+    - Note that the use of a StudyResult is not reserved only for defining subsets
+      of data from a larger HTP/clinical study data set.  A StudyResult might be used
+      to organize the data from a simple, small scale bench experiment - e.g. a western
+      blot analysis of protein expression, or an in vitro binding assay focused on
+      a single protein.  Even such small 'studies' can generate multiple data items
+      and metadata, and a StudyResult object can be used to collect all or some of
+      these data points pertinent to a particular focus into an organized structure.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     is_a: InformationEntity
@@ -3608,7 +3606,7 @@ classes:
           in the StudyResult object is about - e.g. a particular variant in a population
           allele frequency dataset like ExAC or gnomAD.
         comments:
-        - The 'focus' of a StudyResult is the what anchors selection of all data items
+        - The 'focus' of a StudyResult is what anchors selection of all data items
           and provenance information that it contains. This focus may be a single
           participant or subject of a study (e.g. one patient in a clinical study,
           or one allele in a population frequency analysis). It may be a study group
@@ -3622,9 +3620,9 @@ classes:
       data_items:
         name: data_items
         description: One or more data items that are included in the StudyResult because
-          it pertains to the 'focus' of the result. This can be data that directly
-          describes this 'focus' (e.g. the population frequency of an allele focus),
-          or be metadata about how data about the 'focus' were generated (e.g the
+          they pertain to the 'focus' of the result. This can be data that directly
+          describe this 'focus' (e.g. the population frequency of an allele focus),
+          or be metadata about how data about the 'focus' were generated (e.g. the
           quality measures for the sequencing run used to determine this allele frequency).
         comments:
         - Any type of data item from a Study may be captured in a StudyResult - including
@@ -3652,7 +3650,7 @@ classes:
         name: interpretation
         description: The outcome of an interpretation of lower-level data item(s)
           in a StudyResult, that express some broader conclusion or insight that was
-          made (e.g. that data indicates a result to be is high, normal, or low).
+          made (e.g. that data indicates a result to be high, normal, or low).
         comments:
         - This attribute allows basic interpretations / classifications to be included
           in a Study Result, such as binning a data item or items as being in or out
@@ -3679,14 +3677,14 @@ classes:
         description: Another StudyResult comprised of data items about the same focus
           as its parent Result, but based on a more narrowly scoped analysis of the
           foundational data (e.g. an analysis based on data about a subset of the
-          parent Results full study population).
+          parent Result's full study population).
         comments:
         - This attribute allows data creators to break down a StudyResult into finer-grained
           StudyResult instances with a narrower scope. For example, a StudyResult
           about the frequency of an allele in a global population of individuals can
           be broken down into separate 'component' Results about distinct subpopulations
-          of individuals in the source data (e.g. frequency of the allele in asian
-          vs african subpopulations, or male vs female subgroups).
+          of individuals in the source data (e.g. frequency of the allele in Asian
+          vs African subpopulations, or male vs female subgroups).
         status: Draft
         range: StudyResult
         required: false
@@ -3708,7 +3706,7 @@ classes:
     definition_uri: https://example.org/sepio-model/EvidenceLine
     description: An independent, evidence-based argument that may support or refute
       the validity of a specific proposition. The strength and direction of this argument
-      is based on an interpretation of one or more pieces of information as evidence
+      are based on an interpretation of one or more pieces of information as evidence
       for or against the target proposition.
     title: Evidence Line
     comments:
@@ -3718,8 +3716,9 @@ classes:
       (e.g. strong, moderate, weak) that the argument is determined to make. For example,
       the various allele counts and population frequency calculations for the BRCA2
       c.8023A>G variant in the ExAC database are evidence items that may be collectively
-      assessed to build an EvidenceLine making argument of 'moderate' strength that
-      'supports' a target proposition that the variant is pathogenic for Breast Cancer.
+      assessed to build an EvidenceLine making an argument of 'moderate' strength
+      that 'supports' a target proposition that the variant is pathogenic for Breast
+      Cancer.
     - Evidence Lines are flexible with respect to the granularity of arguments they
       support, and the scope of evidence items they can collectively assess. Narrow
       scoping will bucket available evidence into many, fine-grained Evidence Lines
@@ -3735,16 +3734,16 @@ classes:
       separate lines of evidence.
     - This CIViC EID5682 record (https://civicdb.org/evidence/5682/summary) is a clear
       example of this - illustrating how ACMG-curated evidence assessed at a finer-grained
-      level would lend itself to SEPIO representations that creates a larger number
+      level would lend itself to SEPIO representations that create a larger number
       of more atomic Evidence Lines, as compared to how CIViC-curated evidence from
       the same source or publication would be represented. We see here that CIViC
       evidence assessments are performed at the level of all results reported in PMID:23143947
       - which SEPIO would capture as a single Evidence Line that assigns a strength
       (level C) and direction (supports) to the collective argument made by this evidence.
       However, as detailed in the free-text summary of this EID, the more fine-grained
-      ACMG framework breaks out and separately assess two arguments here - one based
+      ACMG framework breaks out and separately assesses two arguments here - one based
       on criterion PP1 (disease co-segregation evidence), and one based on criterion
-      PP4 (highly specific gene-phenotype information) - which SEPIO woudl capture
+      PP4 (highly specific gene-phenotype information) - which SEPIO would capture
       as two distinct Evidence Lines.
     from_schema: https://w3id.org/sepio-model
     status: Draft
@@ -3827,7 +3826,7 @@ classes:
           argument for or against a target proposition.
         - "Different types and scales of information entity can serve as evidence\
           \ (experimental measurements or observations, data tables or figures, images,\
-          \ prior assertions, etc.) Only when assessed as evidence do we consider\
+          \ prior assertions, etc.). Only when assessed as evidence do we consider\
           \ the information to be an 'Evidence Item'.  For example, a piece of population\
           \ frequency data about BRCA2 c.8023A>G  becomes an Evidence Item when it\
           \ is assessed for the support it may offer for a target proposition (e.g.\
@@ -3850,10 +3849,10 @@ classes:
           provide for or against its target Proposition, evaluated relative to the
           direction indicated by the direction_of_evidence_provided.
         comments:
-        - Values of this attribute can be defined by for a given profile based on
-          domain/application needs, but should be framed in qualitative terms (e.g.
-          'strong', 'moderate', 'weak'). The 'score_of_evidence_provided' attribute
-          can be used to report quantitative assessments of evidence provided.
+        - Values of this attribute can be defined for a given profile based on domain/application
+          needs, but should be framed in qualitative terms (e.g. 'strong', 'moderate',
+          'weak'). The 'score_of_evidence_provided' attribute can be used to report
+          quantitative assessments of evidence provided.
         status: Draft
         range: string
         required: false
@@ -3978,7 +3977,7 @@ classes:
       qualifier:
         name: qualifier
         description: An additional piece of information that extends or refines the
-          meaning of a Propositions's core subject - predicate - object 'triple' -
+          meaning of a Proposition's core subject - predicate - object 'triple' -
           by providing additional detail, or constraining the statement to apply in
           a particular context.
         comments:
@@ -4015,7 +4014,7 @@ classes:
           expressed by the subject, predicate, object, and qualifier(s) (e.g. that
           "Variant X is NOT pathogenic for Disease Y")
         comments:
-        - Along with the 'subject', predicate', 'object', and 'qualifier' attributes,
+        - Along with the 'subject', 'predicate', 'object', and 'qualifier' attributes,
           the 'negated' element contributes to the semantics of the possible fact
           that a Proposition expresses.
         status: Draft
@@ -4093,11 +4092,12 @@ classes:
     title: Coding
     comments:
     - Either a code, label, or both must be provided.
-    - Coding supports use of terms form ontologies/terminologies in structured object
-      that reports id, label, and metadata about system it came from.  follows FHIR
-      approach.  Used in model when implementers are free to create own value sets
-      of terms which get reported within coding objects in SEPIO data. Validation
-      requires additional tooling - as constraints are not defined in schema itself.
+    - Coding supports use of terms from ontologies/terminologies in a structured object
+      that reports id, label, and metadata about the system it came from.  This follows
+      the FHIR approach.  It is used in the model when implementers are free to create
+      their own value sets of terms which get reported within coding objects in SEPIO
+      data. Validation requires additional tooling - as constraints are not defined
+      in the schema itself.
     from_schema: https://w3id.org/sepio-model
     is_a: Utility
     slots:
@@ -4142,7 +4142,7 @@ classes:
   Qualifier:
     name: Qualifier
     definition_uri: https://example.org/sepio-model/Qualifier
-    description: A key-value object used to capture additional piece of information
+    description: A key-value object used to capture an additional piece of information
       that extends or refines the meaning of a Statement's core subject - predicate
       - object 'triple' - by providing additional detail, or constraining the statement
       to apply in a particular context.
@@ -4233,10 +4233,10 @@ classes:
       currently supported by the core specification.
     title: Extension
     comments:
-    - Extension objects allow for  descriptions of an class with additional attributes
+    - Extension objects allow for  descriptions of a class with additional attributes
       unique to a content provider
     - The modeling pattern and use of Extensions is based on that defined by the FHIR
-      Speciufication - see https://build.fhir.org/extensibility.html
+      Specification - see https://build.fhir.org/extensibility.html
     from_schema: https://w3id.org/sepio-model
     is_a: Utility
     slots:
@@ -4255,7 +4255,7 @@ classes:
       name:
         name: name
         description: A name for the Extension. Should be indicative of its meaning
-          and/or the type of information it value represents.
+          and/or the type of information its value represents.
         range: string
         required: true
         multivalued: false
@@ -4275,7 +4275,7 @@ classes:
     title: Record Metadata
     comments:
     - Record-level metadata applies to a specific concrete encoding/serialization
-      of information (e.g as a record in a specific data/knowlegebase, or an online
+      of information (e.g. as a record in a specific data/knowledgebase, or an online
       digital resource). A RecordMetadata object can capture when, how, and by whom
       a record serialization was generated or modified; what upstream resources it
       was derived or retrieved from; and record-level administrative information such
@@ -4333,7 +4333,7 @@ classes:
         multivalued: false
       contributions:
         name: contributions
-        description: describes specific contributions made by an human or software
+        description: Describes specific contributions made by a human or software
           agent to the creation, modification, or administrative management of a data
           record or object.
         status: Draft
@@ -4371,7 +4371,7 @@ classes:
         multivalued: false
       values:
         name: values
-        description: The specific value(s) that the indicated traitor role  holds
+        description: The specific value(s) that the indicated trait or role  holds
           in all population members (e.g. 'east asian', 'female', 'adolescent', 'cancer').
         status: Draft
         range: string
@@ -4380,7 +4380,7 @@ classes:
       value_operator:
         name: value_operator
         description: An operation that defines how to logically interpret a set of
-          more than one Characteristic values ('AND', 'OR', 'NOT').
+          more than one Characteristic value ('AND', 'OR', 'NOT').
         comments:
         - An 'AND' operator indicates that an individual exhibits all of the characteristic
           values listed.  An 'OR' operator indicates the individual exhibits one or
@@ -4393,6 +4393,6 @@ classes:
     class_uri: sepio-model:Characteristic
 metamodel_version: 1.12.0
 source_file: sepio_linkml.yaml
-source_file_date: '2026-12-20T22:53:01'
+source_file_date: '2026-12-20T23:06:06'
 source_file_size: 616
 

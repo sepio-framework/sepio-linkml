@@ -333,7 +333,7 @@
 <h2 id="comments">Comments</h2>
 <ul>
 <li>Contributions are used to organize information about when, where, how (e.g. what roles were played), and on whose behalf these actions were performed.</li>
-<li>The scope of a Contribution instance includes only the actions of a single agent in contributing to a single artifact, which may be performed in one continuous effort, or several discontinuous sessions of work.  The agent can be an individual person, a software agent, or a group or organization of individuals acting together.'</li>
+<li>The scope of a Contribution instance includes only the actions of a single agent in contributing to a single artifact, which may be performed in one continuous effort, or several discontinuous sessions of work.  The agent can be an individual person, a software agent, or a group or organization of individuals acting together.</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/class/Contribution">sepio_linkml:class/Contribution</a></p>
 <pre class="mermaid"><code> classDiagram
@@ -456,16 +456,16 @@
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* Note that this must be a single agent (which can be a Person, or an Organization).  If multiple Agents contributed to an entity, a separate Contribution instances MUST be created for each.<br/>
+* Note that this must be a single agent (which can be a Person, or an Organization).  If multiple Agents contributed to an entity, a separate Contribution instance MUST be created for each.<br/>
 </details>
 <hr/>
 <p><a href="../../slots/activity_type/">activity_type</a> --&gt; <a href="../Coding/">Coding</a> [*] <br/></p>
 <blockquote>
-<p>The specific type of activity performed or role played by an agent in making the contribution (e.g. for a publication, agents may contribute as a primary author, editor, figure designer, data generator, etc. . Values of this property may be framed as activities or as contribution roles (e.g. using terms from the Contribution Role Ontology (CRO)).</p>
+<p>The specific type of activity performed or role played by an agent in making the contribution (e.g. for a publication, agents may contribute as a primary author, editor, figure designer, data generator, etc.). Values of this property may be framed as activities or as contribution roles (e.g. using terms from the Contribution Role Ontology (CRO)).</p>
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* Each implementation can define terms for the specific types of activities relevant to their use case/application. \n- Note that if the same Agent performed multiple types of activities in contributing to some artifact, they may all be captured in a single Contribution object. However, if data creators want to provide metadata specific to each activity (e.g. when or how each was performed), then a separate Contribution object should be created for each activity.<br/>
+* Each implementation can define terms for the specific types of activities relevant to their use case/application. Note that if the same Agent performed multiple types of activities in contributing to some artifact, they may all be captured in a single Contribution object. However, if data creators want to provide metadata specific to each activity (e.g. when or how each was performed), then a separate Contribution object should be created for each activity.<br/>
 </details>
 <hr/>
 <p><a href="../../slots/contribution_made_to/">contribution_made_to</a> --&gt; <a href="../InformationEntity/">InformationEntity</a> [0..1] <br/></p>
@@ -670,7 +670,7 @@
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The scope of a Contribution instance includes only the actions of a single agent</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">in contributing to a single artifact, which may be performed in one continuous effort,</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or several discontinuous sessions of work.  The agent can be an individual person,</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">a software agent, or a group or organization of individuals acting together.'</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">a software agent, or a group or organization of individuals acting together.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Activity</span>
@@ -680,8 +680,8 @@
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The Agent that made the contribution.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Note that this must be a single agent (which can be a Person, or an Organization).  If</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">multiple Agents contributed to an entity, a separate Contribution instances</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">MUST be created for each.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">multiple Agents contributed to an entity, a separate Contribution instance MUST</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">be created for each.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -694,12 +694,12 @@
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">activity_type</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The specific type of activity performed or role played by an agent</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in making the contribution (e.g. for a publication, agents may contribute as</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a primary author, editor, figure designer, data generator, etc. . Values of</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a primary author, editor, figure designer, data generator, etc.). Values of</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">this property may be framed as activities or as contribution roles (e.g. using</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">terms from the Contribution Role Ontology (CRO)).</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Each implementation can define terms for the specific types of activities relevant</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to their use case/application. \n- Note that if the same Agent performed multiple</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to their use case/application. Note that if the same Agent performed multiple</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">types of activities in contributing to some artifact, they may all be captured</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in a single Contribution object. However, if data creators want to provide metadata</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">specific to each activity (e.g. when or how each was performed), then a separate</span>
@@ -738,7 +738,7 @@
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The scope of a Contribution instance includes only the actions of a single agent</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">in contributing to a single artifact, which may be performed in one continuous effort,</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or several discontinuous sessions of work.  The agent can be an individual person,</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">a software agent, or a group or organization of individuals acting together.'</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">a software agent, or a group or organization of individuals acting together.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Activity</span>
@@ -748,8 +748,8 @@
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The Agent that made the contribution.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Note that this must be a single agent (which can be a Person, or an Organization).  If</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">multiple Agents contributed to an entity, a separate Contribution instances</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">MUST be created for each.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">multiple Agents contributed to an entity, a separate Contribution instance MUST</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">be created for each.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -763,12 +763,12 @@
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">activity_type</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The specific type of activity performed or role played by an agent</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in making the contribution (e.g. for a publication, agents may contribute as</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a primary author, editor, figure designer, data generator, etc. . Values of</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a primary author, editor, figure designer, data generator, etc.). Values of</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">this property may be framed as activities or as contribution roles (e.g. using</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">terms from the Contribution Role Ontology (CRO)).</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Each implementation can define terms for the specific types of activities relevant</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to their use case/application. \n- Note that if the same Agent performed multiple</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to their use case/application. Note that if the same Agent performed multiple</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">types of activities in contributing to some artifact, they may all be captured</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in a single Contribution object. However, if data creators want to provide metadata</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">specific to each activity (e.g. when or how each was performed), then a separate</span>

@@ -392,17 +392,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#comments" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Comments
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#applicable-classes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -432,23 +421,6 @@
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Identifier and Mapping Information">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#schema-source" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Schema Source
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -496,11 +468,6 @@
 
 
 <h1 id="slot-negated">Slot: negated</h1>
-<p><em>A boolean flag set to 'true' to represent a negation of the proposition expressed by the subject, predicate, object, and qualifier(s) (e.g. that "Variant X is NOT pathogenic for Disease Y")</em></p>
-<h2 id="comments">Comments</h2>
-<ul>
-<li>Along with the 'subject', predicate', 'object', and 'qualifier' attributes, the 'negated' element contributes to the semantics of the 'possible fact' that a Proposition expresses.</li>
-</ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/slot/negated">sepio_linkml:slot/negated</a></p>
 <!-- no inheritance hierarchy -->
 
@@ -515,6 +482,11 @@
 </thead>
 <tbody>
 <tr>
+<td><a href="../../classes/Statement/">Statement</a></td>
+<td>A claim of purported truth as made by a particular agent, on a particular occ...</td>
+<td>no</td>
+</tr>
+<tr>
 <td><a href="../../classes/Proposition/">Proposition</a></td>
 <td>An abstract entity representing a possible fact that is either true or false</td>
 <td>no</td>
@@ -523,13 +495,9 @@
 </table>
 <h2 id="properties">Properties</h2>
 <ul>
-<li>Range: <a href="../../types/Boolean/">Boolean</a></li>
+<li>Range: <a href="../../types/String/">String</a></li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
-<h3 id="schema-source">Schema Source</h3>
-<ul>
-<li>from schema: <a href="https://w3id.org/sepio-framework/sepio-linkml">https://w3id.org/sepio-framework/sepio-linkml</a></li>
-</ul>
 <h2 id="mappings">Mappings</h2>
 <table>
 <thead>
@@ -552,22 +520,10 @@
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">negated</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A boolean flag set to 'true' to represent a negation of the proposition</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">expressed by the subject, predicate, object, and qualifier(s) (e.g. that "Variant</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">X is NOT pathogenic for Disease Y")</span>
-<span class="nt">comments</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Along with the 'subject', predicate', 'object', and 'qualifier' attributes, the</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">'negated' element contributes to the semantics of the 'possible fact' that a Proposition</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">expresses.</span>
-<span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
-<span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
-<span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Proposition</span>
 <span class="nt">domain_of</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Proposition</span>
-<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">boolean</span>
-<span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 </code></pre></div>
 </details>
 

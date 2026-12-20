@@ -1315,6 +1315,27 @@ slots:
     multivalued: true
     inlined: true
     inlined_as_list: true
+  statement__negated:
+    name: statement__negated
+    description: A boolean flag set to 'true' to represent a negation of the proposition
+      expressed by the subject, predicate, object, and qualifier(s) of the Statment
+      (e.g. that "Variant X is NOT pathogenic for Disease Y")
+    comments:
+    - Along with the 'subject', 'predicate', 'object', and 'qualifier' attributes,
+      the 'negated' element contributes to the semantics of the possible fact that
+      a Statement assesses or puts forth as true.
+    - When proposition semantics are cpatured in a separate Proposition object, use
+      its negated attribute instead of this attribute on the Statement.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    slot_uri: sepio-model:negated
+    alias: negated
+    owner: Statement
+    domain_of:
+    - Statement
+    range: boolean
+    required: false
+    multivalued: false
   statement__direction:
     name: statement__direction
     description: A term indicating whether the Statement supports, disputes, or remains
@@ -1831,7 +1852,7 @@ slots:
     description: A natural-language expression of the Proposition's meaning (i.e.
       the 'possible fact' it expresses).
     from_schema: https://w3id.org/sepio-model
-    status: Informative
+    status: Draft
     slot_uri: sepio-model:proposition_text
     alias: proposition_text
     owner: Proposition
@@ -1851,7 +1872,7 @@ slots:
       (e.g. a statement that a gene is valid for some disease is one type of evidence
       that may support the pathogenicity of a variant that affects that gene).
     from_schema: https://w3id.org/sepio-model
-    status: Informative
+    status: Draft
     slot_uri: sepio-model:subject
     alias: subject
     owner: Proposition
@@ -1873,7 +1894,7 @@ slots:
       condition', 'benign for condition', and 'uncertain significance for condition'
       relationships (GENO:0000840, GENO:0000843, GENO:0000845).
     from_schema: https://w3id.org/sepio-model
-    status: Informative
+    status: Draft
     slot_uri: sepio-model:predicate
     alias: predicate
     owner: Proposition
@@ -1893,7 +1914,7 @@ slots:
       the subject, e.g. for Genetic Variation subjects this is often a disease, drug,
       gene, molecular consequence, functional impact on gene or protein.
     from_schema: https://w3id.org/sepio-model
-    status: Informative
+    status: Draft
     slot_uri: sepio-model:object
     alias: object
     owner: Proposition
@@ -1930,7 +1951,7 @@ slots:
       property. Under this approach, the core 'qualifier' acts as a placeholder to
       seed such specializations, but is not used directly in profiles.
     from_schema: https://w3id.org/sepio-model
-    status: Informative
+    status: Draft
     slot_uri: sepio-model:qualifier
     alias: qualifier
     owner: Proposition
@@ -1948,10 +1969,10 @@ slots:
       X is NOT pathogenic for Disease Y")
     comments:
     - Along with the 'subject', predicate', 'object', and 'qualifier' attributes,
-      the 'negated' element contributes to the semantics of the 'possible fact' that
+      the 'negated' element contributes to the semantics of the possible fact that
       a Proposition expresses.
     from_schema: https://w3id.org/sepio-model
-    status: Informative
+    status: Draft
     slot_uri: sepio-model:negated
     alias: negated
     owner: Proposition
@@ -3236,6 +3257,7 @@ classes:
     - statement__predicate
     - statement__object
     - statement__qualifier
+    - statement__negated
     - statement__direction
     - statement__strength
     - statement__score
@@ -3344,6 +3366,21 @@ classes:
         range: Qualifier
         required: false
         multivalued: true
+      negated:
+        name: negated
+        description: A boolean flag set to 'true' to represent a negation of the proposition
+          expressed by the subject, predicate, object, and qualifier(s) of the Statment
+          (e.g. that "Variant X is NOT pathogenic for Disease Y")
+        comments:
+        - Along with the 'subject', 'predicate', 'object', and 'qualifier' attributes,
+          the 'negated' element contributes to the semantics of the possible fact
+          that a Statement assesses or puts forth as true.
+        - When proposition semantics are cpatured in a separate Proposition object,
+          use its negated attribute instead of this attribute on the Statement.
+        status: Draft
+        range: boolean
+        required: false
+        multivalued: false
       direction:
         name: direction
         description: A term indicating whether the Statement supports, disputes, or
@@ -3870,7 +3907,7 @@ classes:
       to represent the possible fact that an argument built from evidence items is
       evaluated against.'
     from_schema: https://w3id.org/sepio-model
-    status: Informative
+    status: Draft
     is_a: Entity
     slots:
     - entity__id
@@ -3891,7 +3928,7 @@ classes:
         name: proposition_text
         description: A natural-language expression of the Proposition's meaning (i.e.
           the 'possible fact' it expresses).
-        status: Informative
+        status: Draft
         range: string
         required: false
         multivalued: false
@@ -3906,7 +3943,7 @@ classes:
           about variation (e.g. a statement that a gene is valid for some disease
           is one type of evidence that may support the pathogenicity of a variant
           that affects that gene).
-        status: Informative
+        status: Draft
         range: string
         required: true
         multivalued: false
@@ -3922,7 +3959,7 @@ classes:
           the predicate value set might include terms from the GENO ontology defining  'pathogenic
           for condition', 'benign for condition', and 'uncertain significance for
           condition' relationships (GENO:0000840, GENO:0000843, GENO:0000845).
-        status: Informative
+        status: Draft
         range: Coding
         required: true
         multivalued: false
@@ -3934,7 +3971,7 @@ classes:
         - The object of a Proposition can be any Entity or concept that is related
           to the subject, e.g. for Genetic Variation subjects this is often a disease,
           drug, gene, molecular consequence, functional impact on gene or protein.
-        status: Informative
+        status: Draft
         range: string
         required: true
         multivalued: false
@@ -3968,7 +4005,7 @@ classes:
           specialize the core-im 'qualifier' property. Under this approach, the core
           'qualifier' acts as a placeholder to seed such specializations, but is not
           used directly in profiles.
-        status: Informative
+        status: Draft
         range: Qualifier
         required: false
         multivalued: true
@@ -3979,9 +4016,9 @@ classes:
           "Variant X is NOT pathogenic for Disease Y")
         comments:
         - Along with the 'subject', predicate', 'object', and 'qualifier' attributes,
-          the 'negated' element contributes to the semantics of the 'possible fact'
+          the 'negated' element contributes to the semantics of the possible fact
           that a Proposition expresses.
-        status: Informative
+        status: Draft
         range: boolean
         required: false
         multivalued: false
@@ -4356,6 +4393,6 @@ classes:
     class_uri: sepio-model:Characteristic
 metamodel_version: 1.12.0
 source_file: sepio_linkml.yaml
-source_file_date: '2026-11-20T10:56:43'
+source_file_date: '2026-12-20T22:53:01'
 source_file_size: 616
 

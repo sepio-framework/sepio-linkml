@@ -781,6 +781,20 @@ classes:
         range: Qualifier
         required: false
         multivalued: true
+      negated:
+        description: A boolean flag set to 'true' to represent a negation of the proposition
+          expressed by the subject, predicate, object, and qualifier(s) (e.g. that
+          "Variant X is NOT pathogenic for Disease Y")
+        comments:
+        - Along with the 'subject', 'predicate', 'object', and 'qualifier' attributes,
+          the 'negated' element contributes to the semantics of the 'possible fact'
+          that a Statement assesses or puts forth as true.
+        - When a separate Proposition object is used, its negated attribute is used
+          instead of this attribute on the Statement.
+        status: Informative
+        range: boolean
+        required: false
+        multivalued: false
       direction:
         description: A term indicating whether the Statement supports, disputes, or
           remains neutral w.r.t. the validity of the Proposition it evaluates.

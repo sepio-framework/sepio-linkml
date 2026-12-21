@@ -184,8 +184,14 @@ classes:
             properties. e.g. the Statement that "BRCA2 c.8023A>G is pathogenic for Breast Cancer"
             might be annotated to be about the variant 'BRCA2 c.8023A>G', and the disease 'Breast
             Cancer'.
+          - >-
+            Use an Entity for a specific entity the Information Entity describes, or a Coding for a
+            concept from a terminology or code system.
         status: Informative
-        range: string
+        range: Any
+        any_of:
+          - range: Entity
+          - range: Coding
         required: false
         multivalued: true
       contributions:
@@ -599,8 +605,23 @@ classes:
         description: >-
           The value of the data item (could be quantitative or qualitative depending on the type of
           data item).
+        comments:
+          - >-
+            Use numeric values for quantitative Data, boolean values for true/false observations,
+            Coding for coded categories, date or datetime for temporal values, and strings for
+            textual values. Profiles should constrain the range and any applicable value set
+            according to the type of Data being represented.
         status: Informative
-        range: string
+        range: Any
+        any_of:
+          - range: string
+          - range: integer
+          - range: float
+          - range: decimal
+          - range: boolean
+          - range: Coding
+          - range: date
+          - range: datetime
         required: true
         multivalued: false
       unit:
@@ -1105,8 +1126,15 @@ classes:
         multivalued: false
       subject:
         description: The Entity or concept about which the Statement is made.
+        comments:
+          - >-
+            Use an Entity for a specific entity about which the claim is made, or a Coding for a
+            subject represented by a concept from a terminology or code system.
         status: Draft
-        range: string
+        range: Any
+        any_of:
+          - range: Entity
+          - range: Coding
         required: false
         multivalued: false
       predicate:
@@ -1133,8 +1161,14 @@ classes:
             The object of a Statement can be any Entity or concept that is related to the subject,
             e.g. for Genetic Variation subjects the object is often a disease, drug, gene, molecular
             consequence, functional impact on gene or protein.
+          - >-
+            Use an Entity for a specific entity related to the subject, or a Coding for an object
+            represented by a concept from a terminology or code system.
         status: Draft
-        range: string
+        range: Any
+        any_of:
+          - range: Entity
+          - range: Coding
         required: false
         multivalued: false
       qualifier:
@@ -1224,8 +1258,21 @@ classes:
             (e.g. 'high confidence' vs 'low confidence', or 'strong evidence' vs 'weak evidence') -
             or they can choose values that don't commit to one or the other if they don't want to
             make the distinction (e.g. 'high' vs 'medium' vs 'low').
+          - >-
+            Different assessment frameworks use different qualitative scales, such as 'strong',
+            'moderate', and 'supporting'; 'high', 'medium', and 'low'; classification terms such as
+            'definitive', 'limited', and 'disputed'; or 'Level A', 'Level B', and 'Level C'. These
+            vocabularies are framework-specific and their values are not necessarily equivalent. A
+            profile should define the applicable vocabulary and how its values express strength in
+            the context of the direction of assessment. A classification that also conveys direction
+            or other semantics should only be used when appropriate for the strength slot. Use a
+            string for an agreed textual value, or a Coding to capture a term and its code system
+            where appropriate.
         status: Draft
-        range: string
+        range: Any
+        any_of:
+          - range: string
+          - range: Coding
         required: false
         multivalued: false
       score:
@@ -1388,7 +1435,14 @@ classes:
             specific treatment arm of a clinical study). Or it may be a variable defined as a unit
             of analysis in the study (e.g. 'exposure to nicotine' in an analysis correlating this
             variable with clinical outcomes).
-        range: string
+          - >-
+            Use an Entity for a particular study subject, experimental unit, or other modeled focus,
+            or a Coding when the focus is a concept or variable represented by a terminology or code
+            system.
+        range: Any
+        any_of:
+          - range: Entity
+          - range: Coding
         required: false
         multivalued: false
       data_items:
@@ -1599,8 +1653,21 @@ classes:
             needs, but should be framed in qualitative terms (e.g. 'strong', 'moderate', 'weak').
             The 'score_of_evidence_provided' attribute can be used to report quantitative
             assessments of evidence provided.
+          - >-
+            Different assessment frameworks use different qualitative scales, such as 'strong',
+            'moderate', and 'supporting'; 'high', 'medium', and 'low'; classification terms such as
+            'definitive', 'limited', and 'disputed'; or 'Level A', 'Level B', and 'Level C'. These
+            vocabularies are framework-specific and their values are not necessarily equivalent. A
+            profile should define the applicable vocabulary and how its values express strength in
+            the context of the direction of assessment. A classification that also conveys direction
+            or other semantics should only be used when appropriate for the strength slot. Use a
+            string for an agreed textual value, or a Coding to capture a term and its code system
+            where appropriate.
         status: Draft
-        range: string
+        range: Any
+        any_of:
+          - range: string
+          - range: Coding
         required: false
         multivalued: false
       score_of_evidence_provided:
@@ -1671,8 +1738,14 @@ classes:
             concepts that represent evidence for a statement about variation (e.g. a statement that
             a gene is valid for some disease is one type of evidence that may support the
             pathogenicity of a variant that affects that gene).
+          - >-
+            Use an Entity for a specific entity about which the Proposition is made, or a Coding for
+            a subject represented by a concept from a terminology or code system.
         status: Draft
-        range: string
+        range: Any
+        any_of:
+          - range: Entity
+          - range: Coding
         required: true
         multivalued: false
       predicate:
@@ -1699,8 +1772,14 @@ classes:
             The object of a Proposition can be any Entity or concept that is related to the subject,
             e.g. for Genetic Variation subjects this is often a disease, drug, gene, molecular
             consequence, functional impact on gene or protein.
+          - >-
+            Use an Entity for a specific entity related to the subject, or a Coding for an object
+            represented by a concept from a terminology or code system.
         status: Draft
-        range: string
+        range: Any
+        any_of:
+          - range: Entity
+          - range: Coding
         required: true
         multivalued: false
       qualifier:
@@ -1847,8 +1926,8 @@ classes:
   Qualifier:
     description: >-
       A key-value object used to capture an additional piece of information that extends or refines
-      the meaning of a Statement's core subject - predicate - object 'triple' - by providing
-      additional detail, or constraining the statement to apply in a particular context.
+      the meaning of the core subject - predicate - object 'triple' of a Statement or Proposition -
+      by providing additional detail, or constraining it to apply in a particular context.
     title: Qualifier
     comments:
       - >-
@@ -1877,14 +1956,31 @@ classes:
         multivalued: false
       value:
         description: >-
-          The value of the qualifier - holding information that refines/extends the meaning of the
-          Statement.
+          The value of the qualifier, holding information that refines or extends the meaning of the
+          Statement or Proposition.
         comments:
           - >-
-            Value can be of any data type - a string, an integer or float, a uriorcurie, a Coding,
-            etc.
+            A qualifier value may be a string, an Entity, a Coding, a numeric or boolean value, or a
+            date or date and time. Use an Entity for a value modeled as an entity in its own right,
+            and a Coding for a concept defined by a terminology or code system.
+          - >-
+            When possible, profiles should constrain the value type and permissible values for
+            specific qualifiers. An application-specific enumeration value may be represented by a
+            string, but the string range alone does not enforce membership in that enumeration.
+            Profiles may define explicitly typed qualifier slots with a named enumeration as their
+            range.
         status: Informative
-        range: string
+        range: Any
+        any_of:
+          - range: string
+          - range: Entity
+          - range: Coding
+          - range: integer
+          - range: float
+          - range: decimal
+          - range: boolean
+          - range: date
+          - range: datetime
         required: true
         multivalued: false
 
@@ -1950,7 +2046,12 @@ classes:
       value:
         description: >-
           The value of the Extension - can be any primitive or structured object
-        range: string
+        comments:
+          - >-
+            The unrestricted Any range permits extension-specific value types, including primitive
+            values and structured objects. An extension specification or application profile should
+            document its expected value type and structure.
+        range: Any
         required: true
         multivalued: false
 
@@ -2157,8 +2258,21 @@ classes:
           The specific value or values of the indicated trait or role that define a criterion for
           group membership (e.g. east Asian, female, adolescent, cancer). The value_operator
           specifies how the values are interpreted, including values that must be absent.
+        comments:
+          - >-
+            Select the value type appropriate to the characteristic, such as a Coding for a coded
+            category, a numeric value for a quantitative characteristic, a boolean for a binary
+            characteristic, or a string for a textual value. Profiles may further constrain the
+            value type and permissible values for a particular characteristic.
         status: Draft
-        range: string
+        range: Any
+        any_of:
+          - range: string
+          - range: Coding
+          - range: integer
+          - range: float
+          - range: decimal
+          - range: boolean
         required: true
         multivalued: true
       value_operator:

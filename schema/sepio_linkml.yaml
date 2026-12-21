@@ -1036,6 +1036,119 @@ slots:
     range: string
     required: false
     multivalued: false
+  informationResource__resource_id:
+    name: informationResource__resource_id
+    description: A version-independent identifier for the underlying InformationResource.
+    comments:
+    - Use of identifiers from the Biolink Information Resource Registry (InfoRes)
+      is strongly recommended when available and appropriate. See the registry at
+      https://biolink.github.io/information-resource-registry/registry/.
+    - Other globally unique identifiers may be used for resources not represented
+      in the registry. For example, an implementation may use a persistent URI or
+      CURIE from another identifier namespace.
+    - InformationResource objects representing different versions or releases of the
+      same resource should share the same resource_id.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    slot_uri: sepio-model:resource_id
+    alias: resource_id
+    owner: InformationResource
+    domain_of:
+    - InformationResource
+    range: uriorcurie
+    required: true
+    multivalued: false
+  informationResource__full_name:
+    name: informationResource__full_name
+    description: The full, expanded name of the InformationResource, independent of
+      any particular version or release.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    slot_uri: sepio-model:full_name
+    alias: full_name
+    owner: InformationResource
+    domain_of:
+    - InformationResource
+    range: string
+    required: false
+    multivalued: false
+  informationResource__resource_version:
+    name: informationResource__resource_version
+    description: The designation of a particular version or release of the InformationResource,
+      if relevant.
+    comments:
+    - When no version is specified, the object represents the resource without reference
+      to a particular version or release.
+    - A resource version should be distinguished from the version of an individual
+      DataSet made available by the resource. A resource may provide independently
+      versioned datasets without undergoing a corresponding resource-wide release.
+    - A date may be used as the value of resource_version when the resource uses dates
+      to designate its releases.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    slot_uri: sepio-model:resource_version
+    alias: resource_version
+    owner: InformationResource
+    domain_of:
+    - InformationResource
+    range: string
+    required: false
+    multivalued: false
+  informationResource__urls:
+    name: informationResource__urls
+    description: URLs providing access to the InformationResource, its interfaces,
+      documentation, or other associated services.
+    comments:
+    - These URLs describe points of access to the resource. The specific URL or endpoint
+      used in a particular retrieval activity should be captured in the provenance
+      of that activity.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    slot_uri: sepio-model:urls
+    alias: urls
+    owner: InformationResource
+    domain_of:
+    - InformationResource
+    range: uri
+    required: false
+    multivalued: true
+  informationResource__maintained_by:
+    name: informationResource__maintained_by
+    description: An Agent responsible for maintaining and making the InformationResource
+      available.
+    comments:
+    - Agents responsible for maintaining a resource need not be the same agents responsible
+      for generating, curating, or interpreting particular items of information it
+      provides.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    slot_uri: sepio-model:maintained_by
+    alias: maintained_by
+    owner: InformationResource
+    domain_of:
+    - InformationResource
+    range: Agent
+    required: false
+    multivalued: true
+  informationResource__upstream_resources:
+    name: informationResource__upstream_resources
+    description: Other InformationResources from which this InformationResource directly
+      obtains content that it incorporates, transforms, or makes available.
+    comments:
+    - This property describes direct content sourcing relationships at the resource
+      level. It does not establish the retrieval or knowledge provenance of any particular
+      item of information provided by the resource, nor does it imply that each item
+      derives from every listed resource.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    slot_uri: sepio-model:upstream_resources
+    alias: upstream_resources
+    owner: InformationResource
+    domain_of:
+    - InformationResource
+    range: InformationResource
+    required: false
+    multivalued: true
   activity__subtype:
     name: activity__subtype
     description: A specific type of activity the Activity instance represents.
@@ -2465,6 +2578,83 @@ slots:
     range: string
     required: false
     multivalued: false
+  InformationResource_id:
+    name: InformationResource_id
+    description: The logical identifier of the InformationResource object within the
+      implementing system.
+    comments:
+    - This slot identifies the local object, rather than the underlying resource as
+      identified by an external authority. Use resource_id to capture the resource's
+      version-independent business identifier, such as an InfoRes identifier.
+    - Multiple objects representing different versions or releases of the same resource
+      must have distinct logical identifiers within the implementing system, even
+      though they share a resource_id. An external identifier may be reused as the
+      logical id only if it satisfies the local uniqueness requirements.
+    from_schema: https://w3id.org/sepio-framework/sepio-linkml
+    is_a: entity__id
+    domain: InformationResource
+    slot_uri: sepio_linkml:id
+    identifier: true
+    alias: id
+    owner: InformationResource
+    domain_of:
+    - InformationResource
+    is_usage_slot: true
+    usage_slot_name: id
+    range: string
+    required: true
+    multivalued: false
+  InformationResource_label:
+    name: InformationResource_label
+    description: The preferred version-independent name of the InformationResource,
+      typically the name by which it is commonly known in its community of use.
+    from_schema: https://w3id.org/sepio-framework/sepio-linkml
+    is_a: entity__label
+    domain: InformationResource
+    slot_uri: sepio_linkml:label
+    alias: label
+    owner: InformationResource
+    domain_of:
+    - InformationResource
+    is_usage_slot: true
+    usage_slot_name: label
+    range: string
+    required: true
+    multivalued: false
+  InformationResource_alternative_labels:
+    name: InformationResource_alternative_labels
+    description: Alternative version-independent names, shorter names, abbreviations,
+      or acronyms used to refer to the InformationResource.
+    from_schema: https://w3id.org/sepio-framework/sepio-linkml
+    is_a: entity__alternative_labels
+    domain: InformationResource
+    slot_uri: sepio_linkml:alternative_labels
+    alias: alternative_labels
+    owner: InformationResource
+    domain_of:
+    - InformationResource
+    is_usage_slot: true
+    usage_slot_name: alternative_labels
+    range: string
+    required: false
+    multivalued: true
+  InformationResource_description:
+    name: InformationResource_description
+    description: A free text description of the InformationResource, which may include
+      version-specific information when a particular version or release is represented.
+    from_schema: https://w3id.org/sepio-framework/sepio-linkml
+    is_a: entity__description
+    domain: InformationResource
+    slot_uri: sepio_linkml:description
+    alias: description
+    owner: InformationResource
+    domain_of:
+    - InformationResource
+    is_usage_slot: true
+    usage_slot_name: description
+    range: string
+    required: false
+    multivalued: false
 classes:
   Entity:
     name: Entity
@@ -3237,6 +3427,151 @@ classes:
         required: false
         multivalued: false
     class_uri: sepio-model:DataSet
+  InformationResource:
+    name: InformationResource
+    definition_uri: https://w3id.org/sepio-model/InformationResource
+    description: A system that provides access to information for retrieval and use.
+      Typically, such a system includes one or more databases and a supporting ecosystem
+      of services and interfaces through which consumers can access its content.
+    title: Information Resource
+    comments:
+    - An InformationResource may encompass multiple databases and datasets, including
+      multiple versions of each dataset, and provide access to its content through
+      APIs, query endpoints, streaming services, data downloads, web portals, or other
+      interfaces.
+    - An InformationResource is distinct from the DataSets or other InformationEntities
+      whose content it makes available, and from the Agents responsible for its maintenance
+      and operation.
+    - InformationResources may serve as sources from which evidence items are obtained
+      through manual curation or automated retrieval and ingest activities, but are
+      generally too expansive to serve as discrete evidence items themselves.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    is_a: Entity
+    slots:
+    - entity__identifiers
+    - entity__type
+    - entity__extensions
+    - informationResource__resource_id
+    - informationResource__full_name
+    - informationResource__resource_version
+    - informationResource__urls
+    - informationResource__maintained_by
+    - informationResource__upstream_resources
+    - InformationResource_id
+    - InformationResource_label
+    - InformationResource_alternative_labels
+    - InformationResource_description
+    slot_usage:
+      id:
+        name: id
+        description: The logical identifier of the InformationResource object within
+          the implementing system.
+        comments:
+        - This slot identifies the local object, rather than the underlying resource
+          as identified by an external authority. Use resource_id to capture the resource's
+          version-independent business identifier, such as an InfoRes identifier.
+        - Multiple objects representing different versions or releases of the same
+          resource must have distinct logical identifiers within the implementing
+          system, even though they share a resource_id. An external identifier may
+          be reused as the logical id only if it satisfies the local uniqueness requirements.
+        is_a: entity__id
+      label:
+        name: label
+        description: The preferred version-independent name of the InformationResource,
+          typically the name by which it is commonly known in its community of use.
+        is_a: entity__label
+        required: true
+      alternative_labels:
+        name: alternative_labels
+        description: Alternative version-independent names, shorter names, abbreviations,
+          or acronyms used to refer to the InformationResource.
+        is_a: entity__alternative_labels
+      description:
+        name: description
+        description: A free text description of the InformationResource, which may
+          include version-specific information when a particular version or release
+          is represented.
+        is_a: entity__description
+    attributes:
+      resource_id:
+        name: resource_id
+        description: A version-independent identifier for the underlying InformationResource.
+        comments:
+        - Use of identifiers from the Biolink Information Resource Registry (InfoRes)
+          is strongly recommended when available and appropriate. See the registry
+          at https://biolink.github.io/information-resource-registry/registry/.
+        - Other globally unique identifiers may be used for resources not represented
+          in the registry. For example, an implementation may use a persistent URI
+          or CURIE from another identifier namespace.
+        - InformationResource objects representing different versions or releases
+          of the same resource should share the same resource_id.
+        status: Draft
+        range: uriorcurie
+        required: true
+        multivalued: false
+      full_name:
+        name: full_name
+        description: The full, expanded name of the InformationResource, independent
+          of any particular version or release.
+        status: Draft
+        range: string
+        required: false
+        multivalued: false
+      resource_version:
+        name: resource_version
+        description: The designation of a particular version or release of the InformationResource,
+          if relevant.
+        comments:
+        - When no version is specified, the object represents the resource without
+          reference to a particular version or release.
+        - A resource version should be distinguished from the version of an individual
+          DataSet made available by the resource. A resource may provide independently
+          versioned datasets without undergoing a corresponding resource-wide release.
+        - A date may be used as the value of resource_version when the resource uses
+          dates to designate its releases.
+        status: Draft
+        range: string
+        required: false
+        multivalued: false
+      urls:
+        name: urls
+        description: URLs providing access to the InformationResource, its interfaces,
+          documentation, or other associated services.
+        comments:
+        - These URLs describe points of access to the resource. The specific URL or
+          endpoint used in a particular retrieval activity should be captured in the
+          provenance of that activity.
+        status: Draft
+        range: uri
+        required: false
+        multivalued: true
+      maintained_by:
+        name: maintained_by
+        description: An Agent responsible for maintaining and making the InformationResource
+          available.
+        comments:
+        - Agents responsible for maintaining a resource need not be the same agents
+          responsible for generating, curating, or interpreting particular items of
+          information it provides.
+        status: Draft
+        range: Agent
+        required: false
+        multivalued: true
+      upstream_resources:
+        name: upstream_resources
+        description: Other InformationResources from which this InformationResource
+          directly obtains content that it incorporates, transforms, or makes available.
+        comments:
+        - This property describes direct content sourcing relationships at the resource
+          level. It does not establish the retrieval or knowledge provenance of any
+          particular item of information provided by the resource, nor does it imply
+          that each item derives from every listed resource.
+        status: Draft
+        range: InformationResource
+        required: false
+        multivalued: true
+    class_uri: sepio-model:InformationResource
   Activity:
     name: Activity
     definition_uri: https://w3id.org/sepio-model/Activity
@@ -4766,6 +5101,6 @@ classes:
     class_uri: sepio-model:Characteristic
 metamodel_version: 1.12.0
 source_file: sepio_linkml.yaml
-source_file_date: '2026-12-21T20:18:31'
+source_file_date: '2026-12-21T21:06:26'
 source_file_size: 616
 

@@ -639,6 +639,10 @@
 <td>An Information Entity representing a bounded sequence of characters reproduced from a textual information source.</td>
 </tr>
 <tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="classes/InformationResource/">InformationResource</a></td>
+<td>A system that provides access to information for retrieval and use. Typically, such a system includes one or more databases and a supporting ecosystem of services and interfaces through which consumers can access its content.</td>
+</tr>
+<tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="classes/Proposition/">Proposition</a></td>
 <td>An abstract entity representing a possible fact that is either true or false.</td>
 </tr>
@@ -790,6 +794,10 @@
 <td>A specific subject or experimental unit in a Study, that data in the StudyResult object is about - e.g. a particular variant in a population allele frequency dataset like ExAC or gnomAD.</td>
 </tr>
 <tr>
+<td><a href="slots/full_name/">full_name</a></td>
+<td>The full, expanded name of the InformationResource, independent of any particular version or release.</td>
+</tr>
+<tr>
 <td><a href="slots/has_evidence/">has_evidence</a></td>
 <td>A piece of information that represents or contributes to an argument for or against the validity of the Proposition put forth in a Statement. This is a shortcut relation that links a Statement directly to a piece of evidence supporting it, bypassing the Evidence Line class when data creators do not utilize an Evidence Line object.</td>
 </tr>
@@ -848,6 +856,10 @@
 <tr>
 <td><a href="slots/location_description/">location_description</a></td>
 <td>Additional free-text information describing the location of the passage within the source.</td>
+</tr>
+<tr>
+<td><a href="slots/maintained_by/">maintained_by</a></td>
+<td>An Agent responsible for maintaining and making the InformationResource available.</td>
 </tr>
 <tr>
 <td><a href="slots/member_count/">member_count</a></td>
@@ -924,6 +936,14 @@
 <tr>
 <td><a href="slots/reported_in/">reported_in</a></td>
 <td>A document in which the Information Entity is reported.</td>
+</tr>
+<tr>
+<td><a href="slots/resource_id/">resource_id</a></td>
+<td>A version-independent identifier for the underlying InformationResource.</td>
+</tr>
+<tr>
+<td><a href="slots/resource_version/">resource_version</a></td>
+<td>The designation of a particular version or release of the InformationResource, if relevant.</td>
 </tr>
 <tr>
 <td><a href="slots/score/">score</a></td>
@@ -1032,6 +1052,10 @@
 <tr>
 <td><a href="slots/unit/">unit</a></td>
 <td>A unit of measure for the value (e.g. meters, grams, fluorescent units, seconds, mg/ml, etc.)</td>
+</tr>
+<tr>
+<td><a href="slots/upstream_resources/">upstream_resources</a></td>
+<td>Other InformationResources from which this InformationResource directly obtains content that it incorporates, transforms, or makes available.</td>
 </tr>
 <tr>
 <td><a href="slots/urls/">urls</a></td>

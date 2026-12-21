@@ -633,6 +633,138 @@ classes:
         required: false
         multivalued: false
 
+  InformationResource:
+    description: >-
+      A system that provides access to information for retrieval and use. Typically, such a system
+      includes one or more databases and a supporting ecosystem of services and interfaces through
+      which consumers can access its content.
+    title: Information Resource
+    comments:
+      - >-
+        An InformationResource may encompass multiple databases and datasets, including multiple
+        versions of each dataset, and provide access to its content through APIs, query endpoints,
+        streaming services, data downloads, web portals, or other interfaces.
+      - >-
+        An InformationResource is distinct from the DataSets or other InformationEntities whose
+        content it makes available, and from the Agents responsible for its maintenance and
+        operation.
+      - >-
+        InformationResources may serve as sources from which evidence items are obtained through
+        manual curation or automated retrieval and ingest activities, but are generally too
+        expansive to serve as discrete evidence items themselves.
+    status: Draft
+    is_a: Entity
+    slot_usage:
+      id:
+        description: >-
+          The logical identifier of the InformationResource object within the implementing system.
+        comments:
+          - >-
+            This slot identifies the local object, rather than the underlying resource as identified
+            by an external authority. Use resource_id to capture the resource's version-independent
+            business identifier, such as an InfoRes identifier.
+          - >-
+            Multiple objects representing different versions or releases of the same resource must
+            have distinct logical identifiers within the implementing system, even though they
+            share a resource_id. An external identifier may be reused as the logical id only if
+            it satisfies the local uniqueness requirements.
+      label:
+        description: >-
+          The preferred version-independent name of the InformationResource, typically the name
+          by which it is commonly known in its community of use.
+        required: true
+      alternative_labels:
+        description: >-
+          Alternative version-independent names, shorter names, abbreviations, or acronyms used
+          to refer to the InformationResource.
+      description:
+        description: >-
+          A free text description of the InformationResource, which may include version-specific
+          information when a particular version or release is represented.
+    attributes:
+      resource_id:
+        description: A version-independent identifier for the underlying InformationResource.
+        comments:
+          - >-
+            Use of identifiers from the Biolink Information Resource Registry (InfoRes) is
+            strongly recommended when available and appropriate. See the registry at
+            https://biolink.github.io/information-resource-registry/registry/.
+          - >-
+            Other globally unique identifiers may be used for resources not represented in the
+            registry. For example, an implementation may use a persistent URI or CURIE from
+            another identifier namespace.
+          - >-
+            InformationResource objects representing different versions or releases of the same
+            resource should share the same resource_id.
+        status: Draft
+        range: uriorcurie
+        required: true
+        multivalued: false
+      full_name:
+        description: >-
+          The full, expanded name of the InformationResource, independent of any particular
+          version or release.
+        status: Draft
+        range: string
+        required: false
+        multivalued: false
+      resource_version:
+        description: >-
+          The designation of a particular version or release of the InformationResource, if relevant.
+        comments:
+          - >-
+            When no version is specified, the object represents the resource without reference
+            to a particular version or release.
+          - >-
+            A resource version should be distinguished from the version of an individual DataSet
+            made available by the resource. A resource may provide independently versioned
+            datasets without undergoing a corresponding resource-wide release.
+          - >-
+            A date may be used as the value of resource_version when the resource uses dates to
+            designate its releases.
+        status: Draft
+        range: string
+        required: false
+        multivalued: false
+      urls:
+        description: >-
+          URLs providing access to the InformationResource, its interfaces, documentation, or
+          other associated services.
+        comments:
+          - >-
+            These URLs describe points of access to the resource. The specific URL or endpoint
+            used in a particular retrieval activity should be captured in the provenance of that
+            activity.
+        status: Draft
+        range: uri
+        required: false
+        multivalued: true
+      maintained_by:
+        description: >-
+          An Agent responsible for maintaining and making the InformationResource available.
+        comments:
+          - >-
+            Agents responsible for maintaining a resource need not be the same agents responsible
+            for generating, curating, or interpreting particular items of information it provides.
+        status: Draft
+        range: Agent
+        required: false
+        multivalued: true
+      upstream_resources:
+        description: >-
+          Other InformationResources from which this InformationResource directly obtains content
+          that it incorporates, transforms, or makes available.
+        comments:
+          - >-
+            This property describes direct content sourcing relationships at the resource level.
+            It does not establish the retrieval or knowledge provenance of any particular item
+            of information provided by the resource, nor does it imply that each item derives
+            from every listed resource.
+        status: Draft
+        range: InformationResource
+        required: false
+        multivalued: true
+
   Activity:
     description: >-
       An action or set of actions performed by an agent, that occurs over a period of time.

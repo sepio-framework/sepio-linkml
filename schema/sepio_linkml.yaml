@@ -350,10 +350,11 @@ slots:
     description: The name of the class that is instantiated by a data object representing
       the Entity.
     comments:
-    - MUST be the label of a concrete class from the data model.
+    - MUST be the name of a concrete class from the data model.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:type
+    designates_type: true
     alias: type
     owner: Entity
     domain_of:
@@ -1545,6 +1546,7 @@ slots:
     domain_of:
     - Statement
     range: InformationEntity
+    required: false
     multivalued: true
     inlined: true
     inlined_as_list: true
@@ -2319,7 +2321,7 @@ slots:
 classes:
   Entity:
     name: Entity
-    definition_uri: https://example.org/sepio-model/Entity
+    definition_uri: https://w3id.org/sepio-model/Entity
     description: Anything that exists, has existed, or will exist.
     title: Entity
     comments:
@@ -2376,8 +2378,9 @@ classes:
         description: The name of the class that is instantiated by a data object representing
           the Entity.
         comments:
-        - MUST be the label of a concrete class from the data model.
+        - MUST be the name of a concrete class from the data model.
         status: Draft
+        designates_type: true
         range: string
         required: true
         multivalued: false
@@ -2418,7 +2421,7 @@ classes:
     class_uri: sepio-model:Entity
   InformationEntity:
     name: InformationEntity
-    definition_uri: https://example.org/sepio-model/InformationEntity
+    definition_uri: https://w3id.org/sepio-model/InformationEntity
     description: An abstract (non-physical) entity that is about something - representing
       the underlying 'information content' conveyed by physical or digital information
       artifacts like books, web pages, data tables, or photographs.
@@ -2623,7 +2626,7 @@ classes:
     class_uri: sepio-model:InformationEntity
   Method:
     name: Method
-    definition_uri: https://example.org/sepio-model/Method
+    definition_uri: https://w3id.org/sepio-model/Method
     description: A set of instructions that specify how to achieve some objective.
     title: Method
     comments:
@@ -2677,7 +2680,7 @@ classes:
     class_uri: sepio-model:Method
   Document:
     name: Document
-    definition_uri: https://example.org/sepio-model/Document
+    definition_uri: https://w3id.org/sepio-model/Document
     description: A collection of information, usually in a text-based or graphic human-readable
       form, intended to be read and understood together as a whole.
     title: Document
@@ -2774,7 +2777,7 @@ classes:
     class_uri: sepio-model:Document
   DataItem:
     name: DataItem
-    definition_uri: https://example.org/sepio-model/DataItem
+    definition_uri: https://w3id.org/sepio-model/DataItem
     description: An Information Entity representing an individual piece of data, generated
       or acquired through methods which reliably produce truthful information about
       something.
@@ -2894,7 +2897,7 @@ classes:
     class_uri: sepio-model:DataItem
   DataSet:
     name: DataSet
-    definition_uri: https://example.org/sepio-model/DataSet
+    definition_uri: https://w3id.org/sepio-model/DataSet
     description: A collection of related data items or records that are organized
       together in a common format or structure, to enable their computational manipulation
       as a unit.
@@ -2987,7 +2990,7 @@ classes:
     class_uri: sepio-model:DataSet
   Activity:
     name: Activity
-    definition_uri: https://example.org/sepio-model/Activity
+    definition_uri: https://w3id.org/sepio-model/Activity
     description: An action or set of actions performed by an agent, that occurs over
       a period of time. Activities may use, generate, modify, move, or destroy one
       or more entities.
@@ -3075,7 +3078,7 @@ classes:
     class_uri: sepio-model:Activity
   Contribution:
     name: Contribution
-    definition_uri: https://example.org/sepio-model/Contribution
+    definition_uri: https://w3id.org/sepio-model/Contribution
     description: An action or actions taken by a particular agent in the creation,
       modification, assessment, or deprecation of some entity (e.g. a Statement, Evidence
       Line, DataSet, Publication, etc.).
@@ -3148,7 +3151,7 @@ classes:
     class_uri: sepio-model:Contribution
   Agent:
     name: Agent
-    definition_uri: https://example.org/sepio-model/Agent
+    definition_uri: https://w3id.org/sepio-model/Agent
     description: An autonomous actor (person, organization, or software agent) that
       bears some form of responsibility for an activity taking place,  for the existence
       of an entity, or for another agent's activity.
@@ -3199,7 +3202,7 @@ classes:
     class_uri: sepio-model:Agent
   Statement:
     name: Statement
-    definition_uri: https://example.org/sepio-model/Statement
+    definition_uri: https://w3id.org/sepio-model/Statement
     description: A claim of purported truth as made by a particular agent, on a particular
       occasion. Statements may be used to simply put forth a possible fact (i.e. a
       'proposition') as true, or to provide a more nuanced assessment of the level
@@ -3540,11 +3543,12 @@ classes:
           to sources that provided evidence supporting/disputing it, without having
           to create Evidence Lines or Evidence Items in the data.
         range: InformationEntity
+        required: false
         multivalued: true
     class_uri: sepio-model:Statement
   StudyResult:
     name: StudyResult
-    definition_uri: https://example.org/sepio-model/StudyResult
+    definition_uri: https://w3id.org/sepio-model/StudyResult
     description: A collection of data items from a single study that pertain to a
       particular subject or experimental unit in the study, along with optional provenance
       information describing how these data items were generated.
@@ -3703,7 +3707,7 @@ classes:
     class_uri: sepio-model:StudyResult
   EvidenceLine:
     name: EvidenceLine
-    definition_uri: https://example.org/sepio-model/EvidenceLine
+    definition_uri: https://w3id.org/sepio-model/EvidenceLine
     description: An independent, evidence-based argument that may support or refute
       the validity of a specific proposition. The strength and direction of this argument
       are based on an interpretation of one or more pieces of information as evidence
@@ -3888,7 +3892,7 @@ classes:
     class_uri: sepio-model:EvidenceLine
   Proposition:
     name: Proposition
-    definition_uri: https://example.org/sepio-model/Proposition
+    definition_uri: https://w3id.org/sepio-model/Proposition
     description: An abstract entity representing a possible fact that is either true
       or false.
     title: Proposition
@@ -4024,7 +4028,7 @@ classes:
     class_uri: sepio-model:Proposition
   StudyGroup:
     name: StudyGroup
-    definition_uri: https://example.org/sepio-model/StudyGroup
+    definition_uri: https://w3id.org/sepio-model/StudyGroup
     description: A collection of individuals or specimens from the same taxonomic
       class, selected for analysis in a scientific study based on their exhibiting
       one or more common characteristics  (e.g. species, race, age, gender, disease
@@ -4074,19 +4078,21 @@ classes:
     class_uri: sepio-model:StudyGroup
   Utility:
     name: Utility
-    definition_uri: https://example.org/sepio-model/Utility
+    definition_uri: https://w3id.org/sepio-model/Utility
     description: An abstract organizational class that groups classes acting as complex
       datatypes in the model - providing reusable collections of fields that can be
       plugged into other objects to capture sets of related information.
+    title: Utility
     comments:
     - The Utility class itself is abstract and has no direct attributes. Implementers
       would always use one of its concrete subtypes with specifically defined fields
       (e.g. Coding, Expression, Extension).
     from_schema: https://w3id.org/sepio-model
+    abstract: true
     class_uri: sepio-model:Utility
   Coding:
     name: Coding
-    definition_uri: https://example.org/sepio-model/Coding
+    definition_uri: https://w3id.org/sepio-model/Coding
     description: A structured representation of a code for a defined concept in a
       terminology or code system.
     title: Coding
@@ -4141,7 +4147,7 @@ classes:
     class_uri: sepio-model:Coding
   Qualifier:
     name: Qualifier
-    definition_uri: https://example.org/sepio-model/Qualifier
+    definition_uri: https://w3id.org/sepio-model/Qualifier
     description: A key-value object used to capture an additional piece of information
       that extends or refines the meaning of a Statement's core subject - predicate
       - object 'triple' - by providing additional detail, or constraining the statement
@@ -4190,7 +4196,7 @@ classes:
     class_uri: sepio-model:Qualifier
   Expression:
     name: Expression
-    definition_uri: https://example.org/sepio-model/Expression
+    definition_uri: https://w3id.org/sepio-model/Expression
     description: A structure for labels representing systematic expressions that describe
       an entity, as generated by formal nomenclatures (e.g. HGVS for genetic variants,
       ISCN for karyotypes, HLA nomenclature for HLA genes/alleles).
@@ -4227,7 +4233,7 @@ classes:
     class_uri: sepio-model:Expression
   Extension:
     name: Extension
-    definition_uri: https://example.org/sepio-model/Extension
+    definition_uri: https://w3id.org/sepio-model/Extension
     description: A data structure that allows custom attributes to be defined for
       an Entity, to capture information unique to a given content provider, or not
       currently supported by the core specification.
@@ -4263,12 +4269,13 @@ classes:
         name: value
         description: The value of the Extension - can be any primitive or structured
           object
+        range: string
         required: true
         multivalued: false
     class_uri: sepio-model:Extension
   RecordMetadata:
     name: RecordMetadata
-    definition_uri: https://example.org/sepio-model/RecordMetadata
+    definition_uri: https://w3id.org/sepio-model/RecordMetadata
     description: A reusable structure that encapsulates provenance metadata about
       a serialized data record or object in a particular dataset (as opposed to provenance
       of the real world entity this record or object represents).
@@ -4343,7 +4350,7 @@ classes:
     class_uri: sepio-model:RecordMetadata
   Characteristic:
     name: Characteristic
-    definition_uri: https://example.org/sepio-model/Characteristic
+    definition_uri: https://w3id.org/sepio-model/Characteristic
     description: An object holding a name-value pair used to describe a trait or role
       of an individual member of a StudyGroup.
     title: Characteristic
@@ -4393,6 +4400,6 @@ classes:
     class_uri: sepio-model:Characteristic
 metamodel_version: 1.12.0
 source_file: sepio_linkml.yaml
-source_file_date: '2026-12-21T02:03:55'
+source_file_date: '2026-12-21T02:06:35'
 source_file_size: 616
 

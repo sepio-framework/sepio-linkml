@@ -556,9 +556,9 @@
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* A given Evidence Line may include one or many EvidenceItems. These are collectively assessed and assigned direction and, where applicable, strength as a single argument with respect to a target Proposition.<br/>
+* A given Evidence Line may include one or many evidence items. These are collectively assessed and assigned direction and, where applicable, strength as a single argument with respect to a target Proposition.<br/>
 * Examples include a DataItem representing an experimental measurement or population frequency, a StudyResult, a TextPassage, or a prior Statement. For example, a DataItem containing population frequency data about a variant becomes evidence when assessed for the support it may offer for the Proposition that the variant is pathogenic.<br/>
-* Use evidence_item_sources for DataSources from which relevant EvidenceItems were obtained when individual items are not represented.<br/>
+* Use evidence_item_sources for sources from which relevant evidence items were obtained when individual items are not represented.<br/>
 </details>
 <hr/>
 <p><a href="../../slots/direction_of_evidence_provided/">direction_of_evidence_provided</a> --&gt; <a href="../../enums/DirectionEnum/">DirectionEnum</a> [0..1] <br/></p>
@@ -591,8 +591,8 @@
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* This is a shortcut relation that directly links an Evidence Line to DataSources of its EvidenceItems, without having to represent those EvidenceItems directly.<br/>
-* A DataSource referenced here provided information actually evaluated in constructing the Evidence Line. Merely reporting an EvidenceItem, without being used as a source of that item for this Evidence Line, does not warrant a reference in this property.<br/>
+* This is a shortcut relation that directly links an Evidence Line to sources of its evidence items, without having to represent those evidence items directly.<br/>
+* A source referenced here provided information actually evaluated in constructing the Evidence Line. Merely reporting an evidence item, without being used as a source of that item for this Evidence Line, does not warrant a reference in this property.<br/>
 </details>
 <hr/>
 <h3 id="inherited-slots">Inherited slots</h3>
@@ -902,7 +902,7 @@
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An EvidenceItem that was evaluated as evidence in building the argument</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">represented by the Evidence Line.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A given Evidence Line may include one or many EvidenceItems. These are collectively</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A given Evidence Line may include one or many evidence items. These are collectively</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">assessed and assigned direction and, where applicable, strength as a single</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">argument with respect to a target Proposition.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Examples include a DataItem representing an experimental measurement or population</span>
@@ -910,8 +910,8 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a DataItem containing population frequency data about a variant becomes evidence</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">when assessed for the support it may offer for the Proposition that the variant</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">is pathogenic.</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use evidence_item_sources for DataSources from which relevant EvidenceItems</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">were obtained when individual items are not represented.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use evidence_item_sources for sources from which relevant evidence items were</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">obtained when individual items are not represented.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -984,14 +984,14 @@
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A DataSource from which information was curated or retrieved and</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">evaluated as evidence in building the Evidence Line.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This is a shortcut relation that directly links an Evidence Line to DataSources</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of its EvidenceItems, without having to represent those EvidenceItems directly.</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A DataSource referenced here provided information actually evaluated in constructing</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the Evidence Line. Merely reporting an EvidenceItem, without being used as a</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">source of that item for this Evidence Line, does not warrant a reference in</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This is a shortcut relation that directly links an Evidence Line to sources</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of its evidence items, without having to represent those evidence items directly.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A source referenced here provided information actually evaluated in constructing</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the Evidence Line. Merely reporting an evidence item, without being used as</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a source of that item for this Evidence Line, does not warrant a reference in</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">this property.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
-<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EvidenceLine</span>
@@ -1103,7 +1103,7 @@
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An EvidenceItem that was evaluated as evidence in building the argument</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">represented by the Evidence Line.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A given Evidence Line may include one or many EvidenceItems. These are collectively</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A given Evidence Line may include one or many evidence items. These are collectively</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">assessed and assigned direction and, where applicable, strength as a single</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">argument with respect to a target Proposition.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Examples include a DataItem representing an experimental measurement or population</span>
@@ -1111,8 +1111,8 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a DataItem containing population frequency data about a variant becomes evidence</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">when assessed for the support it may offer for the Proposition that the variant</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">is pathogenic.</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use evidence_item_sources for DataSources from which relevant EvidenceItems</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">were obtained when individual items are not represented.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use evidence_item_sources for sources from which relevant evidence items were</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">obtained when individual items are not represented.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -1189,14 +1189,14 @@
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A DataSource from which information was curated or retrieved and</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">evaluated as evidence in building the Evidence Line.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This is a shortcut relation that directly links an Evidence Line to DataSources</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of its EvidenceItems, without having to represent those EvidenceItems directly.</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A DataSource referenced here provided information actually evaluated in constructing</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the Evidence Line. Merely reporting an EvidenceItem, without being used as a</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">source of that item for this Evidence Line, does not warrant a reference in</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This is a shortcut relation that directly links an Evidence Line to sources</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of its evidence items, without having to represent those evidence items directly.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A source referenced here provided information actually evaluated in constructing</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the Evidence Line. Merely reporting an evidence item, without being used as</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a source of that item for this Evidence Line, does not warrant a reference in</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">this property.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
-<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EvidenceLine</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
@@ -1309,7 +1309,7 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">methods used (supporting_method_types) or the actual executions of methods (Activity</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">objects).</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
-<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EvidenceLine</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
@@ -1330,7 +1330,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Implementers should define a relevant source or set of method type codes/terms</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to use here, based on the needs of the domain or application.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
-<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EvidenceLine</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
@@ -1487,7 +1487,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Unprefixed accessions are also permitted. Profiles may require URIs or CURIEs</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">where appropriate.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
-<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EvidenceLine</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>

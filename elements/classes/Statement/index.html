@@ -698,7 +698,7 @@
 <hr/>
 <p><a href="../../slots/has_evidence_lines/">has_evidence_lines</a> --&gt; <a href="../EvidenceLine/">EvidenceLine</a> [*] <br/></p>
 <blockquote>
-<p>An evidence-based argument that contributes to assessing the validity of the Proposition that a Statement assesses or puts forth as true. Its direction and strength, where applicable, are based on interpreting one or more EvidenceItems.</p>
+<p>An evidence-based argument that contributes to assessing the validity of the Proposition that a Statement assesses or puts forth as true. Its direction and strength, where applicable, are based on interpreting one or more evidence items.</p>
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
@@ -712,8 +712,8 @@
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* EvidenceItems can represent different types of information, including measurements, derived statistical values, study results, textual passages, and prior Statements. A piece of information serves as evidence here only when it is interpreted in assessing the validity of the Proposition, regardless of the direction of that assessment.<br/>
-* Use this shortcut when the implementing system does not represent EvidenceLine objects. If only the DataSources from which evidence was obtained are known or represented, use evidence_sources instead.<br/>
+* Evidence items can represent different types of information, including measurements, derived statistical values, study results, textual passages, and prior Statements. A piece of information serves as evidence here only when it is interpreted in assessing the validity of the Proposition, regardless of the direction of that assessment.<br/>
+* Use this shortcut when the implementing system does not represent EvidenceLine objects. If only the sources from which evidence was obtained are known or represented, use evidence_sources instead.<br/>
 </details>
 <hr/>
 <p><a href="../../slots/evidence_sources/">evidence_sources</a> --&gt; <a href="../DataSource/">DataSource</a> [*] <br/></p>
@@ -1220,7 +1220,7 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">terms from ontologies such as the Evidence and Conclusion Ontology (ECO), e.g.</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">ECO:0000044 for sequence similarity evidence.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
-<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
@@ -1231,7 +1231,8 @@
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">has_evidence_lines</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An evidence-based argument that contributes to assessing the validity</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of the Proposition that a Statement assesses or puts forth as true. Its direction</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and strength, where applicable, are based on interpreting one or more EvidenceItems.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and strength, where applicable, are based on interpreting one or more evidence</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">items.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Evidence Lines result from the interpretation of one or more pieces of information</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to build an argument for or against a particular Proposition. These arguments</span>
@@ -1259,16 +1260,16 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Proposition put forth in a Statement. This is a shortcut relation that links</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a Statement directly to evidence, bypassing the EvidenceLine class.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EvidenceItems can represent different types of information, including measurements,</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Evidence items can represent different types of information, including measurements,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">derived statistical values, study results, textual passages, and prior Statements.</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">A piece of information serves as evidence here only when it is interpreted in</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">assessing the validity of the Proposition, regardless of the direction of that</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">assessment.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use this shortcut when the implementing system does not represent EvidenceLine</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">objects. If only the DataSources from which evidence was obtained are known</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or represented, use evidence_sources instead.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">objects. If only the sources from which evidence was obtained are known or represented,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">use evidence_sources instead.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
-<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
@@ -1288,6 +1289,7 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">that merely reports the information expressed by the Statement. A source may</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">be captured in both properties if it fulfills both roles.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
@@ -1614,7 +1616,7 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">terms from ontologies such as the Evidence and Conclusion Ontology (ECO), e.g.</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">ECO:0000044 for sequence similarity evidence.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
-<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
@@ -1626,7 +1628,8 @@
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">has_evidence_lines</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An evidence-based argument that contributes to assessing the validity</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of the Proposition that a Statement assesses or puts forth as true. Its direction</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and strength, where applicable, are based on interpreting one or more EvidenceItems.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and strength, where applicable, are based on interpreting one or more evidence</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">items.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Evidence Lines result from the interpretation of one or more pieces of information</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to build an argument for or against a particular Proposition. These arguments</span>
@@ -1655,16 +1658,16 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Proposition put forth in a Statement. This is a shortcut relation that links</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a Statement directly to evidence, bypassing the EvidenceLine class.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EvidenceItems can represent different types of information, including measurements,</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Evidence items can represent different types of information, including measurements,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">derived statistical values, study results, textual passages, and prior Statements.</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">A piece of information serves as evidence here only when it is interpreted in</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">assessing the validity of the Proposition, regardless of the direction of that</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">assessment.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use this shortcut when the implementing system does not represent EvidenceLine</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">objects. If only the DataSources from which evidence was obtained are known</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or represented, use evidence_sources instead.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">objects. If only the sources from which evidence was obtained are known or represented,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">use evidence_sources instead.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
-<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
@@ -1685,6 +1688,7 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">that merely reports the information expressed by the Statement. A source may</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">be captured in both properties if it fulfills both roles.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
@@ -1797,7 +1801,7 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">methods used (supporting_method_types) or the actual executions of methods (Activity</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">objects).</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
-<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
@@ -1818,7 +1822,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Implementers should define a relevant source or set of method type codes/terms</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to use here, based on the needs of the domain or application.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
-<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
@@ -1975,7 +1979,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Unprefixed accessions are also permitted. Profiles may require URIs or CURIEs</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">where appropriate.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
-<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>

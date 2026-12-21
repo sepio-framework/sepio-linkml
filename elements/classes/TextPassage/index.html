@@ -326,9 +326,7 @@
 <li>A TextPassage represents the textual expression of information as a sequence of characters, rather than a structured semantic representation of the information those characters convey. It is distinct from the physical or digital artifact that carries the text, and from the particular data record in which the passage is encoded.</li>
 <li>A TextPassage may express one or more Statements, report DataItems or StudyResults, describe methods, or convey other types of information. It need not express a Statement or assert the validity of a Proposition. When a structured representation of the information conveyed by a passage is desired, separate InformationEntity objects of the appropriate type can be created to represent that information.</li>
 <li>TextPassages can be obtained through manual curation or automated extraction methods and evaluated as evidence in assessing the validity of a Proposition, without first translating the information the text conveys into structured data or Statements. Evidence direction and strength are assessed in the context of the EvidenceLine or Statement that uses the passage as evidence, rather than being intrinsic properties of the passage.</li>
-<li>The inherited reported_in slot identifies the DataSource containing the passage; sources can identify a DataSource actually used to obtain it. The inherited contributions and associated Activity properties can capture the agents, methods, and dates involved in extracting, selecting, or verifying the passage.</li>
-<li>The inherited date_authored slot refers to when the original textual content was authored, if known, rather than when a curator or software agent extracted it. Use record_metadata for provenance specific to the data record encoding the TextPassage.</li>
-<li>Implementers should generally identify a particular occurrence of text in a particular DataSource and version as a TextPassage. Identical text occurring in different DataSources may be represented by distinct TextPassage objects to preserve their provenance. Where reported_in references more than one DataSource, ensure that any text_location or source_version information unambiguously pertains to the intended DataSource; profiles may constrain reported_in to a single DataSource where appropriate.</li>
+<li>Implementers should generally identify a particular occurrence of text in a particular source and version as a TextPassage. Identical text occurring in different sources may be represented by distinct TextPassage objects to preserve their provenance.</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/class/TextPassage">sepio_linkml:class/TextPassage</a></p>
 <pre class="mermaid"><code> classDiagram
@@ -500,16 +498,16 @@
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* Use the TextLocation structure to provide the location in the DataSource identified by reported_in. Profiles may require particular kinds of location information, such as section names or character offsets, to facilitate retrieval and verification of a passage.<br/>
+* Use the TextLocation structure to provide the location in the source identified by reported_in. Profiles may require particular kinds of location information, such as section names or character offsets, to facilitate retrieval and verification of a passage.<br/>
 </details>
 <hr/>
 <p><a href="../../slots/source_version/">source_version</a> --&gt; <a href="../../types/String/">String</a> [0..1] <br/></p>
 <blockquote>
-<p>The version of the DataSource identified in the reported_in slot in which the passage occurs.</p>
+<p>The version of the source identified in the reported_in slot in which the passage occurs.</p>
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* Use this slot when the DataSource identifier or object does not itself identify the version or revision in which the passage occurs. Where the source is already represented as a version-specific object, this information may be redundant and can be omitted.<br/>
+* Use this slot when the source identifier or object does not itself identify the version or revision in which the passage occurs. Where the source is already represented as a version-specific object, this information may be redundant and can be omitted.<br/>
 </details>
 <hr/>
 <h3 id="inherited-slots">Inherited slots</h3>
@@ -530,7 +528,7 @@
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
 <summary>Implementation Guidance</summary>
-* This attribute holds one or more Contribution objects, which provide structured descriptions of a contribution made to the Information Entity by a particular agent.<br/>
+* Use Contribution objects and their inherited Activity properties to capture the agents, methods, and dates involved in extracting, selecting, or verifying the passage.<br/>
 </details>
 <p><a href="../../slots/date_authored/">date_authored</a> --&gt; <a href="../Any/">Any</a> or <br/><a href="../../types/Datetime/">Datetime</a> or <br/><a href="../../slots/date/">date</a> or <br/><a href="../../types/PartialDate/">PartialDate</a> [0..1] <br/></p>
 <blockquote>
@@ -539,8 +537,7 @@
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
 <summary>Implementation Guidance</summary>
-* The term 'authored' as used in the model refers to the generation of 'information content' in the abstract  sense, as opposed to a concrete encoding of this information in a specific language or format. e.g. for a Statement, this attribute captures when the information content expressed in the Statement was first generated by an agent.  Information about when a particular concrete encoding of this information was created (e.g. as a row in a table, or an object in a json document) would live in a RecordMetadata object attached to the Information Entity.<br/>
-* Use the most precise known value: datetime for a date and time, date for a complete calendar date, or PartialDate for a known year or year and month. Do not invent missing date or time components.<br/>
+* Refers to when the original textual content was authored, if known, rather than when a curator or software agent extracted it.<br/>
 </details>
 <p><a href="../../slots/specified_by/">specified_by</a> --&gt; <a href="../Method/">Method</a> [*] <br/></p>
 <blockquote>
@@ -584,9 +581,8 @@
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
 <summary>Implementation Guidance</summary>
-* This attribute identifies where information is reported, regardless of whether information from that source was retrieved or curated and used in creating or assessing the Information Entity. For example, a Statement may cite a publication that expresses the same claim, even if it was not used in generating the Statement.<br/>
-* For a Data Item, this might be a publication with a table or figure that reports its value. Use this attribute for sources known to report the information itself, rather than sources that only report evidence for it.<br/>
-* Unlike 'sources' and the more specific evidence source properties, reported_in does not assert that information from the identified source was actually used. A source that both reports the information and was used may be captured in both reported_in and the appropriate source property.<br/>
+* Identifies the source in which the passage occurs, irrespective of whether the passage was obtained from that source.<br/>
+* Where reported_in references more than one source, ensure that any text_location or source_version information unambiguously pertains to the intended source. Profiles may constrain reported_in to a single source where appropriate.<br/>
 </details>
 <p><a href="../../slots/sources/">sources</a> --&gt; <a href="../DataSource/">DataSource</a> [*] <br/></p>
 <blockquote>
@@ -595,9 +591,7 @@
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
 <summary>Implementation Guidance</summary>
-* This attribute may identify sources from which the information represented by the Information Entity was obtained, or sources from which evidence used to generate or assess that information was obtained.<br/>
-* Use sources when information from the source was actually used to obtain, generate, or assess the Information Entity, including when it is not known whether the retrieved information was the information itself or evidence supporting it. Use reported_in for sources known to report the information, without implying that they were used.<br/>
-* For a Statement, use evidence_sources when it is known that a source provided information used as evidence in generating or assessing the Statement.<br/>
+* Identifies sources actually used to obtain the passage through curation or retrieval, rather than sources in which the passage is merely known to occur.<br/>
 </details>
 <p><a href="../../slots/information_quality/">information_quality</a> --&gt; <a href="../Coding/">Coding</a> [0..1] <br/></p>
 <blockquote>
@@ -618,7 +612,7 @@
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
 <summary>Implementation Guidance</summary>
-* This attribute holds a structured RecordMetadata object, which can be used to capture when, how, and by whom a record serialization was generated or modified; what upstream resources it was derived or retrieved from; and record-level administrative information such as versioning and lifecycle status.<br/>
+* Captures provenance specific to the data record encoding the TextPassage, rather than the authorship of the original textual content.<br/>
 </details>
 <p><a href="../../slots/id/">id</a> --&gt; <a href="../../types/String/">String</a> [1] <br/></p>
 <blockquote>
@@ -721,24 +715,44 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Evidence direction and strength are assessed in the context of the EvidenceLine</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or Statement that uses the passage as evidence, rather than being intrinsic properties</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">of the passage.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The inherited reported_in slot identifies the DataSource containing the passage;</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">sources can identify a DataSource actually used to obtain it. The inherited contributions</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and associated Activity properties can capture the agents, methods, and dates involved</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">in extracting, selecting, or verifying the passage.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The inherited date_authored slot refers to when the original textual content was</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">authored, if known, rather than when a curator or software agent extracted it. Use</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">record_metadata for provenance specific to the data record encoding the TextPassage.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Implementers should generally identify a particular occurrence of text in a particular</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">DataSource and version as a TextPassage. Identical text occurring in different DataSources</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">source and version as a TextPassage. Identical text occurring in different sources</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">may be represented by distinct TextPassage objects to preserve their provenance.</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Where reported_in references more than one DataSource, ensure that any text_location</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or source_version information unambiguously pertains to the intended DataSource;</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">profiles may constrain reported_in to a single DataSource where appropriate.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationEntity</span>
 <span class="nt">mixins</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EvidenceItem</span>
+<span class="nt">slot_usage</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">reported_in</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reported_in</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Identifies the source in which the passage occurs, irrespective of whether the</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">passage was obtained from that source.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Where reported_in references more than one source, ensure that any text_location</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or source_version information unambiguously pertains to the intended source.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Profiles may constrain reported_in to a single source where appropriate.</span>
+<span class="w">  </span><span class="nt">sources</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sources</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Identifies sources actually used to obtain the passage through curation or retrieval,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">rather than sources in which the passage is merely known to occur.</span>
+<span class="w">  </span><span class="nt">contributions</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">contributions</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use Contribution objects and their inherited Activity properties to capture</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the agents, methods, and dates involved in extracting, selecting, or verifying</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the passage.</span>
+<span class="w">  </span><span class="nt">date_authored</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">date_authored</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Refers to when the original textual content was authored, if known, rather than</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">when a curator or software agent extracted it.</span>
+<span class="w">  </span><span class="nt">record_metadata</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_metadata</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Captures provenance specific to the data record encoding the TextPassage, rather</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">than the authorship of the original textual content.</span>
 <span class="nt">attributes</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">text</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">text</span>
@@ -760,7 +774,7 @@
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">text_location</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Information identifying where the passage occurs within its source.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use the TextLocation structure to provide the location in the DataSource identified</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use the TextLocation structure to provide the location in the source identified</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">by reported_in. Profiles may require particular kinds of location information,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">such as section names or character offsets, to facilitate retrieval and verification</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of a passage.</span>
@@ -774,10 +788,10 @@
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">  </span><span class="nt">source_version</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">source_version</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The version of the DataSource identified in the reported_in slot</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in which the passage occurs.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The version of the source identified in the reported_in slot in which</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the passage occurs.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use this slot when the DataSource identifier or object does not itself identify</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use this slot when the source identifier or object does not itself identify</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the version or revision in which the passage occurs. Where the source is already</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">represented as a version-specific object, this information may be redundant</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and can be omitted.</span>
@@ -813,24 +827,44 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Evidence direction and strength are assessed in the context of the EvidenceLine</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or Statement that uses the passage as evidence, rather than being intrinsic properties</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">of the passage.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The inherited reported_in slot identifies the DataSource containing the passage;</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">sources can identify a DataSource actually used to obtain it. The inherited contributions</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and associated Activity properties can capture the agents, methods, and dates involved</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">in extracting, selecting, or verifying the passage.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The inherited date_authored slot refers to when the original textual content was</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">authored, if known, rather than when a curator or software agent extracted it. Use</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">record_metadata for provenance specific to the data record encoding the TextPassage.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Implementers should generally identify a particular occurrence of text in a particular</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">DataSource and version as a TextPassage. Identical text occurring in different DataSources</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">source and version as a TextPassage. Identical text occurring in different sources</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">may be represented by distinct TextPassage objects to preserve their provenance.</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Where reported_in references more than one DataSource, ensure that any text_location</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or source_version information unambiguously pertains to the intended DataSource;</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">profiles may constrain reported_in to a single DataSource where appropriate.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationEntity</span>
 <span class="nt">mixins</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EvidenceItem</span>
+<span class="nt">slot_usage</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">reported_in</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reported_in</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Identifies the source in which the passage occurs, irrespective of whether the</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">passage was obtained from that source.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Where reported_in references more than one source, ensure that any text_location</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or source_version information unambiguously pertains to the intended source.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Profiles may constrain reported_in to a single source where appropriate.</span>
+<span class="w">  </span><span class="nt">sources</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sources</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Identifies sources actually used to obtain the passage through curation or retrieval,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">rather than sources in which the passage is merely known to occur.</span>
+<span class="w">  </span><span class="nt">contributions</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">contributions</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use Contribution objects and their inherited Activity properties to capture</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the agents, methods, and dates involved in extracting, selecting, or verifying</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the passage.</span>
+<span class="w">  </span><span class="nt">date_authored</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">date_authored</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Refers to when the original textual content was authored, if known, rather than</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">when a curator or software agent extracted it.</span>
+<span class="w">  </span><span class="nt">record_metadata</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_metadata</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Captures provenance specific to the data record encoding the TextPassage, rather</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">than the authorship of the original textual content.</span>
 <span class="nt">attributes</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">text</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">text</span>
@@ -853,7 +887,7 @@
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">text_location</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Information identifying where the passage occurs within its source.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use the TextLocation structure to provide the location in the DataSource identified</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use the TextLocation structure to provide the location in the source identified</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">by reported_in. Profiles may require particular kinds of location information,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">such as section names or character offsets, to facilitate retrieval and verification</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of a passage.</span>
@@ -868,10 +902,10 @@
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">  </span><span class="nt">source_version</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">source_version</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The version of the DataSource identified in the reported_in slot</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in which the passage occurs.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The version of the source identified in the reported_in slot in which</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the passage occurs.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use this slot when the DataSource identifier or object does not itself identify</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use this slot when the source identifier or object does not itself identify</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the version or revision in which the passage occurs. Where the source is already</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">represented as a version-specific object, this information may be redundant</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and can be omitted.</span>
@@ -914,10 +948,10 @@
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Specific actions taken by an Agent toward the creation, modification,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">validation, or deprecation of an Information Entity.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute holds one or more Contribution objects, which provide structured</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">descriptions of a contribution made to the Information Entity by a particular</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">agent.</span>
-<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use Contribution objects and their inherited Activity properties to capture</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the agents, methods, and dates involved in extracting, selecting, or verifying</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the passage.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TextPassage</span>
@@ -932,17 +966,9 @@
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Indicates when the information content expressed in the Information</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Entity was generated.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The term 'authored' as used in the model refers to the generation of 'information</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">content' in the abstract  sense, as opposed to a concrete encoding of this information</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in a specific language or format. e.g. for a Statement, this attribute captures</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">when the information content expressed in the Statement was first generated</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">by an agent.  Information about when a particular concrete encoding of this</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">information was created (e.g. as a row in a table, or an object in a json document)</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">would live in a RecordMetadata object attached to the Information Entity.</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Use</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">most</span><span class="nv"> </span><span class="s">precise</span><span class="nv"> </span><span class="s">known</span><span class="nv"> </span><span class="s">value:</span><span class="nv"> </span><span class="s">datetime</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">date</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">time,</span><span class="nv"> </span><span class="s">date</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span>
-<span class="w">      </span><span class="s">complete</span><span class="nv"> </span><span class="s">calendar</span><span class="nv"> </span><span class="s">date,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">PartialDate</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">known</span><span class="nv"> </span><span class="s">year</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">year</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">month.</span><span class="nv"> </span><span class="s">Do</span>
-<span class="w">      </span><span class="s">not</span><span class="nv"> </span><span class="s">invent</span><span class="nv"> </span><span class="s">missing</span><span class="nv"> </span><span class="s">date</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">time</span><span class="nv"> </span><span class="s">components.'</span>
-<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Refers to when the original textual content was authored, if known, rather than</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">when a curator or software agent extracted it.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TextPassage</span>
@@ -989,7 +1015,7 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">methods used (supporting_method_types) or the actual executions of methods (Activity</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">objects).</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
-<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TextPassage</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
@@ -1010,7 +1036,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Implementers should define a relevant source or set of method type codes/terms</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to use here, based on the needs of the domain or application.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
-<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TextPassage</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
@@ -1036,18 +1062,12 @@
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A DataSource (e.g. a Document, DataSet, or InformationResource) in</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">which the information represented by the Information Entity is reported.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute identifies where information is reported, regardless of whether</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">information from that source was retrieved or curated and used in creating or</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">assessing the Information Entity. For example, a Statement may cite a publication</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">that expresses the same claim, even if it was not used in generating the Statement.</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">For a Data Item, this might be a publication with a table or figure that reports</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">its value. Use this attribute for sources known to report the information itself,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">rather than sources that only report evidence for it.</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Unlike 'sources' and the more specific evidence source properties, reported_in</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">does not assert that information from the identified source was actually used.</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">A source that both reports the information and was used may be captured in both</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">reported_in and the appropriate source property.</span>
-<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Identifies the source in which the passage occurs, irrespective of whether the</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">passage was obtained from that source.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Where reported_in references more than one source, ensure that any text_location</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or source_version information unambiguously pertains to the intended source.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Profiles may constrain reported_in to a single source where appropriate.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TextPassage</span>
@@ -1061,17 +1081,9 @@
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A DataSource from which information was curated or retrieved and</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">used to obtain, generate, or assess the Information Entity.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute may identify sources from which the information represented by</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the Information Entity was obtained, or sources from which evidence used to</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">generate or assess that information was obtained.</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use sources when information from the source was actually used to obtain, generate,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or assess the Information Entity, including when it is not known whether the</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">retrieved information was the information itself or evidence supporting it.</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Use reported_in for sources known to report the information, without implying</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">that they were used.</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">For a Statement, use evidence_sources when it is known that a source provided</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">information used as evidence in generating or assessing the Statement.</span>
-<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Identifies sources actually used to obtain the passage through curation or retrieval,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">rather than sources in which the passage is merely known to occur.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TextPassage</span>
@@ -1115,11 +1127,9 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">as encoded/serialized in a particular data set or object (as opposed to provenance</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">about the abstract information content the encoding carries).</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute holds a structured RecordMetadata object, which can be used to</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">capture when, how, and by whom a record serialization was generated or modified;</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">what upstream resources it was derived or retrieved from; and record-level administrative</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">information such as versioning and lifecycle status.</span>
-<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Captures provenance specific to the data record encoding the TextPassage, rather</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">than the authorship of the original textual content.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TextPassage</span>
@@ -1167,7 +1177,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Unprefixed accessions are also permitted. Profiles may require URIs or CURIEs</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">where appropriate.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
-<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TextPassage</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>

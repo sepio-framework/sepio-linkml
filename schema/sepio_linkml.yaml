@@ -316,6 +316,7 @@ slots:
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:id
+    identifier: true
     alias: id
     owner: Entity
     domain_of:
@@ -461,8 +462,6 @@ slots:
     range: Contribution
     required: false
     multivalued: true
-    inlined: true
-    inlined_as_list: true
   informationEntity__date_authored:
     name: informationEntity__date_authored
     description: Indicates when the information content expressed in the Information
@@ -566,8 +565,6 @@ slots:
     range: InformationEntity
     required: false
     multivalued: true
-    inlined: true
-    inlined_as_list: true
   informationEntity__reported_in:
     name: informationEntity__reported_in
     description: A document in which the Information Entity is reported.
@@ -863,8 +860,6 @@ slots:
     range: DataItem
     required: false
     multivalued: true
-    inlined: true
-    inlined_as_list: true
   dataItem__confidence_interval:
     name: dataItem__confidence_interval
     description: A measure of the probability that a parameter of interest will fall
@@ -888,8 +883,6 @@ slots:
     range: DataItem
     required: false
     multivalued: false
-    inlined: true
-    inlined_as_list: true
   dataItem__component_data_item:
     name: dataItem__component_data_item
     description: A more foundational data item that is a logical component of a compound
@@ -909,8 +902,6 @@ slots:
     range: DataItem
     required: false
     multivalued: true
-    inlined: true
-    inlined_as_list: true
   dataSet__subtype:
     name: dataSet__subtype
     description: A specific type of data set the DataSet instance represents (e.g.
@@ -1038,8 +1029,6 @@ slots:
     range: Agent
     required: false
     multivalued: true
-    inlined: true
-    inlined_as_list: true
   activity__specified_by:
     name: activity__specified_by
     description: A method that was followed in performing an Activity, that describes
@@ -1054,8 +1043,6 @@ slots:
     range: Method
     required: false
     multivalued: true
-    inlined: true
-    inlined_as_list: true
   activity__input:
     name: activity__input
     description: An entity that was input into the Activity (could be material or
@@ -1070,8 +1057,6 @@ slots:
     range: Entity
     required: false
     multivalued: true
-    inlined: true
-    inlined_as_list: true
   activity__output:
     name: activity__output
     description: An entity that was output from the Activity (could be material or
@@ -1086,8 +1071,6 @@ slots:
     range: Entity
     required: false
     multivalued: true
-    inlined: true
-    inlined_as_list: true
   contribution__contributor:
     name: contribution__contributor
     description: The Agent that made the contribution.
@@ -1105,8 +1088,6 @@ slots:
     range: Agent
     required: false
     multivalued: false
-    inlined: true
-    inlined_as_list: true
   contribution__activity_type:
     name: contribution__activity_type
     description: The specific type of activity performed or role played by an agent
@@ -1146,8 +1127,6 @@ slots:
     range: InformationEntity
     required: false
     multivalued: false
-    inlined: true
-    inlined_as_list: true
   agent__subtype:
     name: agent__subtype
     description: A specific type of agent the Agent object represents. Must be one
@@ -1219,8 +1198,6 @@ slots:
     range: Proposition
     required: false
     multivalued: false
-    inlined: true
-    inlined_as_list: true
   statement__subject:
     name: statement__subject
     description: The Entity or concept about which the Statement is made.
@@ -1498,8 +1475,6 @@ slots:
     range: EvidenceLine
     required: false
     multivalued: true
-    inlined: true
-    inlined_as_list: true
   statement__has_evidence:
     name: statement__has_evidence
     description: A piece of information that represents or contributes to an argument
@@ -1528,8 +1503,6 @@ slots:
     range: InformationEntity
     required: false
     multivalued: true
-    inlined: true
-    inlined_as_list: true
   statement__has_evidence_from_sources:
     name: statement__has_evidence_from_sources
     description: An Information Entity (typically a publication, dataset, or database)
@@ -1548,8 +1521,6 @@ slots:
     range: InformationEntity
     required: false
     multivalued: true
-    inlined: true
-    inlined_as_list: true
   studyResult__focus:
     name: studyResult__focus
     description: A specific subject or experimental unit in a Study, that data in
@@ -1607,8 +1578,6 @@ slots:
     range: DataItem
     required: false
     multivalued: true
-    inlined: true
-    inlined_as_list: true
   studyResult__interpretation:
     name: studyResult__interpretation
     description: The outcome of an interpretation of lower-level data item(s) in a
@@ -1647,8 +1616,6 @@ slots:
     range: DataSet
     required: false
     multivalued: true
-    inlined: true
-    inlined_as_list: true
   studyResult__component_result:
     name: studyResult__component_result
     description: Another StudyResult comprised of data items about the same focus
@@ -1672,8 +1639,6 @@ slots:
     range: StudyResult
     required: false
     multivalued: true
-    inlined: true
-    inlined_as_list: true
   studyResult__study_group:
     name: studyResult__study_group
     description: A description of a specific group or population of subjects interrogated
@@ -1691,8 +1656,6 @@ slots:
     range: StudyGroup
     required: false
     multivalued: false
-    inlined: true
-    inlined_as_list: true
   evidenceLine__subtype:
     name: evidenceLine__subtype
     description: A specific type of evidence the EvidenceLine instance represents
@@ -1745,8 +1708,6 @@ slots:
     range: Proposition
     required: false
     multivalued: false
-    inlined: true
-    inlined_as_list: true
   evidenceLine__has_evidence_items:
     name: evidenceLine__has_evidence_items
     description: An individual piece of information that was evaluated as evidence
@@ -1773,8 +1734,6 @@ slots:
     range: InformationEntity
     required: false
     multivalued: true
-    inlined: true
-    inlined_as_list: true
   evidenceLine__direction_of_evidence_provided:
     name: evidenceLine__direction_of_evidence_provided
     description: The direction of support that the Evidence Line is determined to
@@ -2008,8 +1967,6 @@ slots:
     range: StudyGroup
     required: false
     multivalued: true
-    inlined: true
-    inlined_as_list: true
   studyGroup__characteristics:
     name: studyGroup__characteristics
     description: A feature or role shared by all members of the StudyGroup, representing
@@ -2269,8 +2226,6 @@ slots:
     range: Contribution
     required: false
     multivalued: true
-    inlined: true
-    inlined_as_list: true
   characteristic__name:
     name: characteristic__name
     description: The type of the trait or role described by the trait (e.g. 'ethnicity',
@@ -2354,6 +2309,7 @@ classes:
           as it is unique within the implementing system, and can be used to reference
           the identified object in this context.
         status: Draft
+        identifier: true
         range: string
         required: true
         multivalued: false
@@ -4400,6 +4356,6 @@ classes:
     class_uri: sepio-model:Characteristic
 metamodel_version: 1.12.0
 source_file: sepio_linkml.yaml
-source_file_date: '2026-12-21T02:12:13'
+source_file_date: '2026-12-21T03:02:53'
 source_file_size: 616
 

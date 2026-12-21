@@ -41,6 +41,7 @@ classes:
             and can be used to reference the identified object in this context.
         status: Draft
         range: string
+        identifier: true
         required: true
         multivalued: false
       identifiers:

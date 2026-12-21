@@ -392,6 +392,89 @@ classes:
         required: false
         multivalued: false
 
+  TextPassage:
+    description: >-
+      An Information Entity representing a bounded sequence of characters reproduced from a textual
+      information source.
+    title: Text Passage
+    comments:
+      - >-
+        A TextPassage represents the textual expression of information as a sequence of characters,
+        rather than a structured semantic representation of the information those characters convey.
+        It is distinct from the physical or digital artifact that carries the text, and from the
+        particular data record in which the passage is encoded.
+      - >-
+        A TextPassage may express one or more Statements, report DataItems or StudyResults, describe
+        methods, or convey other types of information. It need not express a Statement or assert the
+        validity of a Proposition. When a structured representation of the information conveyed by a
+        passage is desired, separate InformationEntity objects of the appropriate type can be
+        created to represent that information.
+      - >-
+        TextPassages can be obtained through manual curation or automated extraction methods and
+        evaluated as evidence in assessing the validity of a Proposition, without first translating
+        the information the text conveys into structured data or Statements. Evidence direction and
+        strength are assessed in the context of the EvidenceLine or Statement that uses the passage
+        as evidence, rather than being intrinsic properties of the passage.
+      - >-
+        Where possible, preserve the wording of the source text and provide sufficient provenance to
+        locate and verify it in the source. The inherited reported_in slot identifies the
+        information source containing the passage; derived_from may capture the information entity
+        from which it was extracted and establish derivational dependence.
+      - >-
+        The inherited contributions and associated Activity properties can capture the agents,
+        methods, and dates involved in extracting, selecting, or verifying the passage. The
+        date_authored slot refers to when the original textual content was authored, if known,
+        rather than when a curator or software agent extracted it. Use record_metadata for
+        provenance specific to the data record encoding the TextPassage.
+      - >-
+        Implementers should generally identify a particular occurrence of text in a particular
+        source and version as a TextPassage. Identical text occurring in different sources may be
+        represented by distinct TextPassage objects to preserve their provenance. Where more than
+        one source is reported, ensure that any text_location or source_version information
+        unambiguously pertains to the intended source; profiles may constrain this to a single
+        source where appropriate.
+    status: Draft
+    is_a: InformationEntity
+    attributes:
+      text:
+        description: >-
+          The sequence of characters that constitutes the TextPassage.
+        comments:
+          - >-
+            The text should reproduce the wording of the identified source rather than provide a
+            paraphrase or generated summary. Document any normalization of whitespace, line breaks,
+            character encoding, or other processing that affects the representation of the source
+            text.
+        status: Draft
+        range: string
+        required: true
+        multivalued: false
+      text_location:
+        description: >-
+          Information identifying where the passage occurs within its source.
+        comments:
+          - >-
+            Use the TextLocation structure to provide the location in the source identified by
+            reported_in. Profiles may require particular kinds of location information, such as
+            section names or character offsets, to facilitate retrieval and verification of a
+            passage.
+        status: Draft
+        range: TextLocation
+        required: false
+        multivalued: false
+      source_version:
+        description: >-
+          The version of the information source from which the passage was obtained.
+        comments:
+          - >-
+            Use this slot when the source identifier does not itself identify the version or
+            revision from which the passage was obtained. Where the source is already represented as
+            a version-specific object, this information may be redundant and can be omitted.
+        status: Draft
+        range: string
+        required: false
+        multivalued: false
+
   DataItem:
     description: >-
       An Information Entity representing an individual piece of data, generated or acquired through
@@ -1626,6 +1709,107 @@ classes:
           The value of the Extension - can be any primitive or structured object
         range: string
         required: true
+        multivalued: false
+
+  TextLocation:
+    description: >-
+      A structure specifying the position or location of a passage of text within an information
+      source.
+    title: Text Location
+    comments:
+      - >-
+        TextLocation describes where a TextPassage occurs, rather than capturing the passage itself.
+        It provides human-readable or machine-actionable location information to support retrieval,
+        verification, and disambiguation of text within an information source.
+      - >-
+        Character offsets follow the convention of the W3C Web Annotation Data Model
+        (https://www.w3.org/TR/annotation-model/): offsets are zero-based, the start position is
+        inclusive, and the end position is exclusive. When both are supplied, the end position must
+        be greater than the start position for a non-empty passage.
+      - >-
+        Offsets must be interpreted relative to a defined textual representation of the source.
+        PDF-extracted text, HTML, and normalized plain text may have different character positions.
+        Implementers should document the representation, text normalization, offset scope, and
+        counting convention used; counting Unicode code points rather than bytes is recommended.
+      - >-
+        The prefix and suffix slots capture text immediately adjacent to the passage, helping
+        distinguish repeated occurrences of the same character sequence. They are intended to align
+        with the contextual matching approach of the W3C Text Quote Selector.
+      - >-
+        Profiles may require one or more particular location properties according to the needs of
+        the application and the kinds of sources being used. Use location_description for additional
+        location details that cannot be expressed by the other properties.
+    status: Draft
+    is_a: Utility
+    attributes:
+      section:
+        description: >-
+          The named or numbered section of the information source containing the passage.
+        status: Draft
+        range: string
+        required: false
+        multivalued: false
+      page:
+        description: >-
+          The page number or page label associated with the passage.
+        comments:
+          - >-
+            A string range accommodates numeric page labels as well as Roman numerals, supplementary
+            page labels, and other pagination conventions. Document the pagination convention when
+            source representations differ.
+        status: Draft
+        range: string
+        required: false
+        multivalued: false
+      paragraph:
+        description: >-
+          The position of the relevant paragraph within a specified source or section.
+        comments:
+          - >-
+            Use a one-based paragraph index and identify the scope of the index when needed (e.g.
+            within a section rather than the entire source).
+        status: Draft
+        range: integer
+        minimum_value: 1
+        required: false
+        multivalued: false
+      start_offset:
+        description: >-
+          The zero-based character position at which the passage begins, inclusive.
+        status: Draft
+        range: integer
+        minimum_value: 0
+        required: false
+        multivalued: false
+      end_offset:
+        description: >-
+          The zero-based character position immediately following the last character of the passage,
+          exclusive.
+        status: Draft
+        range: integer
+        minimum_value: 0
+        required: false
+        multivalued: false
+      location_description:
+        description: >-
+          Additional free-text information describing the location of the passage within the source.
+        status: Draft
+        range: string
+        required: false
+        multivalued: false
+      prefix:
+        description: >-
+          Text occurring immediately before the passage in the source, which may help locate it.
+        status: Draft
+        range: string
+        required: false
+        multivalued: false
+      suffix:
+        description: >-
+          Text occurring immediately after the passage in the source, which may help locate it.
+        status: Draft
+        range: string
+        required: false
         multivalued: false
 
   RecordMetadata:

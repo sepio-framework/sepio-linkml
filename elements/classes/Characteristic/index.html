@@ -336,6 +336,13 @@
 
       Characteristic : value_operator
 
+
+
+
+    Characteristic --&gt; "0..1" LogicalOperatorEnum : value_operator
+    click LogicalOperatorEnum href "../LogicalOperatorEnum"
+
+
       Characteristic : values
 
 </code></pre>
@@ -355,16 +362,17 @@
 <hr/>
 <p><a href="../../slots/values/">values</a> --&gt; <a href="../../types/String/">String</a> [1..*] <br/></p>
 <blockquote>
-<p>The specific value(s) that the indicated trait or role  holds in all population members (e.g. 'east asian', 'female', 'adolescent', 'cancer').</p>
+<p>The specific value or values of the indicated trait or role that define a criterion for group membership (e.g. east Asian, female, adolescent, cancer). The value_operator specifies how the values are interpreted, including values that must be absent.</p>
 </blockquote>
 <hr/>
-<p><a href="../../slots/value_operator/">value_operator</a> --&gt; <a href="../../types/String/">String</a> [0..1] <br/></p>
+<p><a href="../../slots/value_operator/">value_operator</a> --&gt; <a href="../../enums/LogicalOperatorEnum/">LogicalOperatorEnum</a> [0..1] <br/></p>
 <blockquote>
-<p>An operation that defines how to logically interpret a set of more than one Characteristic value ('AND', 'OR', 'NOT').</p>
+<p>A logical operator defining how the listed Characteristic values are interpreted as a criterion for StudyGroup membership.</p>
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* An 'AND' operator indicates that an individual exhibits all of the characteristic values listed.  An 'OR' operator indicates the individual exhibits one or more of the characteristic values listed. A 'NOT' indicates that the individual does not exhibit the characteristic value or values listed.<br/>
+* AND requires all listed values to be present among the characteristics of a group member. OR requires at least one listed value to be present. NOT excludes the listed value or values: none of them is permitted among the characteristics of a group member.<br/>
+* If value_operator is omitted, SEPIO Core does not prescribe an implicit operator; a profile or application may document its convention.<br/>
 </details>
 <hr/>
 <h2 id="usages">Usages</h2>
@@ -444,8 +452,10 @@
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">  </span><span class="nt">values</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">values</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The specific value(s) that the indicated trait or role  holds in</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">all population members (e.g. 'east asian', 'female', 'adolescent', 'cancer').</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The specific value or values of the indicated trait or role that</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">define a criterion for group membership (e.g. east Asian, female, adolescent,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">cancer). The value_operator specifies how the values are interpreted, including</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">values that must be absent.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -456,19 +466,21 @@
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">value_operator</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">value_operator</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An operation that defines how to logically interpret a set of more</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">than one Characteristic value ('AND', 'OR', 'NOT').</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A logical operator defining how the listed Characteristic values</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">are interpreted as a criterion for StudyGroup membership.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An 'AND' operator indicates that an individual exhibits all of the characteristic</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">values listed.  An 'OR' operator indicates the individual exhibits one or more</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of the characteristic values listed. A 'NOT' indicates that the individual does</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">not exhibit the characteristic value or values listed.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'AND</span><span class="nv"> </span><span class="s">requires</span><span class="nv"> </span><span class="s">all</span><span class="nv"> </span><span class="s">listed</span><span class="nv"> </span><span class="s">values</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">present</span><span class="nv"> </span><span class="s">among</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">characteristics</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">a</span>
+<span class="w">      </span><span class="s">group</span><span class="nv"> </span><span class="s">member.</span><span class="nv"> </span><span class="s">OR</span><span class="nv"> </span><span class="s">requires</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">least</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">listed</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">present.</span><span class="nv"> </span><span class="s">NOT</span><span class="nv"> </span><span class="s">excludes</span>
+<span class="w">      </span><span class="s">the</span><span class="nv"> </span><span class="s">listed</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">values:</span><span class="nv"> </span><span class="s">none</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">them</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">permitted</span><span class="nv"> </span><span class="s">among</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">characteristics</span>
+<span class="w">      </span><span class="s">of</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">group</span><span class="nv"> </span><span class="s">member.'</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">If value_operator is omitted, SEPIO Core does not prescribe an implicit operator;</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a profile or application may document its convention.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Characteristic</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">LogicalOperatorEnum</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 </code></pre></div>
@@ -506,8 +518,10 @@
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">  </span><span class="nt">values</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">values</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The specific value(s) that the indicated trait or role  holds in</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">all population members (e.g. 'east asian', 'female', 'adolescent', 'cancer').</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The specific value or values of the indicated trait or role that</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">define a criterion for group membership (e.g. east Asian, female, adolescent,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">cancer). The value_operator specifies how the values are interpreted, including</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">values that must be absent.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -519,20 +533,22 @@
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">value_operator</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">value_operator</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An operation that defines how to logically interpret a set of more</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">than one Characteristic value ('AND', 'OR', 'NOT').</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A logical operator defining how the listed Characteristic values</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">are interpreted as a criterion for StudyGroup membership.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An 'AND' operator indicates that an individual exhibits all of the characteristic</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">values listed.  An 'OR' operator indicates the individual exhibits one or more</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of the characteristic values listed. A 'NOT' indicates that the individual does</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">not exhibit the characteristic value or values listed.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'AND</span><span class="nv"> </span><span class="s">requires</span><span class="nv"> </span><span class="s">all</span><span class="nv"> </span><span class="s">listed</span><span class="nv"> </span><span class="s">values</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">present</span><span class="nv"> </span><span class="s">among</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">characteristics</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">a</span>
+<span class="w">      </span><span class="s">group</span><span class="nv"> </span><span class="s">member.</span><span class="nv"> </span><span class="s">OR</span><span class="nv"> </span><span class="s">requires</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">least</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">listed</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">present.</span><span class="nv"> </span><span class="s">NOT</span><span class="nv"> </span><span class="s">excludes</span>
+<span class="w">      </span><span class="s">the</span><span class="nv"> </span><span class="s">listed</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">values:</span><span class="nv"> </span><span class="s">none</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">them</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">permitted</span><span class="nv"> </span><span class="s">among</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">characteristics</span>
+<span class="w">      </span><span class="s">of</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">group</span><span class="nv"> </span><span class="s">member.'</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">If value_operator is omitted, SEPIO Core does not prescribe an implicit operator;</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a profile or application may document its convention.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Characteristic</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Characteristic</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">LogicalOperatorEnum</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 </code></pre></div>

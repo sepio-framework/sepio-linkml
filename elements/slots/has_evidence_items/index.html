@@ -496,11 +496,12 @@
 
 
 <h1 id="slot-has_evidence_items">Slot: has_evidence_items</h1>
-<p><em>An individual piece of information that was evaluated as evidence in building the argument represented by an Evidence Line.</em></p>
+<p><em>An EvidenceItem that was evaluated as evidence in building the argument represented by the Evidence Line.</em></p>
 <h2 id="comments">Comments</h2>
 <ul>
-<li>A given Evidence Line may be supported by one or many individual evidence items. What matters is that all evidence items in a given Evidence Line get collectively assessed and assigned direction and strength  as a single argument for or against a target proposition.</li>
-<li>Different types and scales of information entity can serve as evidence (experimental measurements or observations, data tables or figures, images, prior assertions, etc.). Only when assessed as evidence do we consider the information to be an 'Evidence Item'.  For example, a piece of population frequency data about BRCA2 c.8023A&gt;G  becomes an Evidence Item when it is assessed for the support it may offer for a target proposition (e.g. the prospect of the variant’s pathogenicity).</li>
+<li>A given Evidence Line may include one or many EvidenceItems. These are collectively assessed and assigned direction and, where applicable, strength as a single argument with respect to a target Proposition.</li>
+<li>Examples include a DataItem representing an experimental measurement or population frequency, a StudyResult, a TextPassage, or a prior Statement. For example, a DataItem containing population frequency data about a variant becomes evidence when assessed for the support it may offer for the Proposition that the variant is pathogenic.</li>
+<li>Use evidence_item_sources for DataSources from which relevant EvidenceItems were obtained when individual items are not represented.</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/slot/has_evidence_items">sepio_linkml:slot/has_evidence_items</a></p>
 <!-- no inheritance hierarchy -->
@@ -525,7 +526,7 @@
 <h2 id="properties">Properties</h2>
 <ul>
 <li>
-<p>Range: <a href="../../classes/InformationEntity/">InformationEntity</a></p>
+<p>Range: <a href="../../classes/EvidenceItem/">EvidenceItem</a></p>
 </li>
 <li>
 <p>Multivalued: True</p>
@@ -558,26 +559,25 @@
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">has_evidence_items</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An individual piece of information that was evaluated as evidence in</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">building the argument represented by an Evidence Line.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An EvidenceItem that was evaluated as evidence in building the argument</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">represented by the Evidence Line.</span>
 <span class="nt">comments</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A given Evidence Line may be supported by one or many individual evidence items.</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">What matters is that all evidence items in a given Evidence Line get collectively</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">assessed and assigned direction and strength  as a single argument for or against</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">a target proposition.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Different types and scales of information entity can serve as evidence (experimental</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">measurements or observations, data tables or figures, images, prior assertions,</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">etc.). Only when assessed as evidence do we consider the information to be an 'Evidence</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Item'.  For example, a piece of population frequency data about BRCA2 c.8023A&gt;G  becomes</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">an Evidence Item when it is assessed for the support it may offer for a target proposition</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">(e.g. the prospect of the variant’s pathogenicity).</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A given Evidence Line may include one or many EvidenceItems. These are collectively</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">assessed and assigned direction and, where applicable, strength as a single argument</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">with respect to a target Proposition.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Examples include a DataItem representing an experimental measurement or population</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">frequency, a StudyResult, a TextPassage, or a prior Statement. For example, a DataItem</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">containing population frequency data about a variant becomes evidence when assessed</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">for the support it may offer for the Proposition that the variant is pathogenic.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use evidence_item_sources for DataSources from which relevant EvidenceItems were</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">obtained when individual items are not represented.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EvidenceLine</span>
 <span class="nt">domain_of</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EvidenceLine</span>
-<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationEntity</span>
+<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EvidenceItem</span>
 <span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>

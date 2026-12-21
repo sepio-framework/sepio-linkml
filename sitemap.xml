@@ -33,6 +33,10 @@
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/classes/Any/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
          <loc>https://sepio-framework.github.io/sepio-linkml/elements/classes/Characteristic/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
@@ -53,11 +57,19 @@
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/classes/DataSource/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
          <loc>https://sepio-framework.github.io/sepio-linkml/elements/classes/Document/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
          <loc>https://sepio-framework.github.io/sepio-linkml/elements/classes/Entity/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/classes/EvidenceItem/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
@@ -118,6 +130,18 @@
     </url>
     <url>
          <loc>https://sepio-framework.github.io/sepio-linkml/elements/classes/Utility/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/enums/AgentTypeEnum/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/enums/DirectionEnum/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/enums/LogicalOperatorEnum/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
@@ -566,6 +590,10 @@
     </url>
     <url>
          <loc>https://sepio-framework.github.io/sepio-linkml/elements/types/Objectidentifier/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/types/PartialDate/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>

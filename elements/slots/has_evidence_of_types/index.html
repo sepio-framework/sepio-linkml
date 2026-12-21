@@ -499,7 +499,7 @@
 <p><em>A term describing a type of evidence used to assess the validity of the Statement's proposition (e.g. 'sequence similarity evidence', 'in vitro assay evidence').</em></p>
 <h2 id="comments">Comments</h2>
 <ul>
-<li>This contrasts with has_evidence and hasEvidenceLine attributes that describe specific instances of evidence information, such as a particular data item, study result, or prior assertions, etc. Where possible, data creators should use terms from ontologies such as the Evidence and Conclusion Ontology (ECO) to describe specific types of evidence (e.g. ECO:0000044 'sequence similarity evidence').</li>
+<li>This contrasts with has_evidence and has_evidence_lines, which describe specific instances of evidence or arguments. Where possible, use Coding objects to capture terms from ontologies such as the Evidence and Conclusion Ontology (ECO), e.g. ECO:0000044 for sequence similarity evidence.</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/slot/has_evidence_of_types">sepio_linkml:slot/has_evidence_of_types</a></p>
 <!-- no inheritance hierarchy -->
@@ -524,7 +524,7 @@
 <h2 id="properties">Properties</h2>
 <ul>
 <li>
-<p>Range: <a href="../../types/String/">String</a></p>
+<p>Range: <a href="../../classes/Coding/">Coding</a></p>
 </li>
 <li>
 <p>Multivalued: True</p>
@@ -560,18 +560,17 @@
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A term describing a type of evidence used to assess the validity of the</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Statement's proposition (e.g. 'sequence similarity evidence', 'in vitro assay evidence').</span>
 <span class="nt">comments</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This contrasts with has_evidence and hasEvidenceLine attributes that describe specific</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">instances of evidence information, such as a particular data item, study result,</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or prior assertions, etc. Where possible, data creators should use terms from ontologies</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">such as the Evidence and Conclusion Ontology (ECO) to describe specific types of</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">evidence (e.g. ECO:0000044 'sequence similarity evidence').</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This contrasts with has_evidence and has_evidence_lines, which describe specific</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">instances of evidence or arguments. Where possible, use Coding objects to capture</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">terms from ontologies such as the Evidence and Conclusion Ontology (ECO), e.g. ECO:0000044</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">for sequence similarity evidence.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
 <span class="nt">domain_of</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
-<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Coding</span>
 <span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>

@@ -496,11 +496,11 @@
 
 
 <h1 id="slot-evidence_item_sources">Slot: evidence_item_sources</h1>
-<p><em>A source from which information was curated or retrieved and evaluated as evidence in building the Evidence Line.</em></p>
+<p><em>A DataSource from which information was curated or retrieved and evaluated as evidence in building the Evidence Line.</em></p>
 <h2 id="comments">Comments</h2>
 <ul>
-<li>This is a shortcut relation that directly links an Evidence Line to sources of its Evidence Items, without having to represent those Evidence Items directly. Populate with the name or URI or CURIE of a source of information. Future work will define a more formal framework for referencing information sources.</li>
-<li>A source referenced here provided information actually evaluated in constructing the Evidence Line. Merely reporting an Evidence Item, without being used as a source of that item for this Evidence Line, does not warrant a reference in this property.</li>
+<li>This is a shortcut relation that directly links an Evidence Line to DataSources of its EvidenceItems, without having to represent those EvidenceItems directly.</li>
+<li>A DataSource referenced here provided information actually evaluated in constructing the Evidence Line. Merely reporting an EvidenceItem, without being used as a source of that item for this Evidence Line, does not warrant a reference in this property.</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/slot/evidence_item_sources">sepio_linkml:slot/evidence_item_sources</a></p>
 <!-- no inheritance hierarchy -->
@@ -525,7 +525,7 @@
 <h2 id="properties">Properties</h2>
 <ul>
 <li>
-<p>Range: <a href="../../types/String/">String</a></p>
+<p>Range: <a href="../../classes/DataSource/">DataSource</a></p>
 </li>
 <li>
 <p>Multivalued: True</p>
@@ -558,15 +558,13 @@
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">evidence_item_sources</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A source from which information was curated or retrieved and evaluated</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A DataSource from which information was curated or retrieved and evaluated</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">as evidence in building the Evidence Line.</span>
 <span class="nt">comments</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This is a shortcut relation that directly links an Evidence Line to sources of its</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Evidence Items, without having to represent those Evidence Items directly. Populate</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">with the name or URI or CURIE of a source of information. Future work will define</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">a more formal framework for referencing information sources.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A source referenced here provided information actually evaluated in constructing</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the Evidence Line. Merely reporting an Evidence Item, without being used as a source</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This is a shortcut relation that directly links an Evidence Line to DataSources</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">of its EvidenceItems, without having to represent those EvidenceItems directly.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A DataSource referenced here provided information actually evaluated in constructing</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the Evidence Line. Merely reporting an EvidenceItem, without being used as a source</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">of that item for this Evidence Line, does not warrant a reference in this property.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
@@ -574,7 +572,7 @@
 <span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EvidenceLine</span>
 <span class="nt">domain_of</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EvidenceLine</span>
-<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataSource</span>
 <span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>

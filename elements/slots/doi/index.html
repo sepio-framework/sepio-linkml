@@ -392,6 +392,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#comments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#applicable-classes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -486,6 +497,10 @@
 
 <h1 id="slot-doi">Slot: doi</h1>
 <p><em>A <code>Digital Object Identifier &lt;https://www.doi.org/the-identifier/what-is-a-doi/&gt;_</code> for the document.</em></p>
+<h2 id="comments">Comments</h2>
+<ul>
+<li>Provide the bare DOI, without a doi: prefix or resolver URL. The pattern constrains DOI syntax but does not establish that the DOI is registered or resolves.</li>
+</ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/slot/doi">sepio_linkml:slot/doi</a></p>
 <!-- no inheritance hierarchy -->
 
@@ -508,7 +523,12 @@
 </table>
 <h2 id="properties">Properties</h2>
 <ul>
-<li>Range: <a href="../../types/String/">String</a></li>
+<li>
+<p>Range: <a href="../../types/String/">String</a></p>
+</li>
+<li>
+<p>Regex pattern: <code>^10\.[0-9]+(\.[0-9]+)*/\S+$</code></p>
+</li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
@@ -539,6 +559,9 @@
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">doi</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A `Digital Object Identifier &lt;https://www.doi.org/the-identifier/what-is-a-doi/&gt;_`</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">for the document.</span>
+<span class="nt">comments</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Provide</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">bare</span><span class="nv"> </span><span class="s">DOI,</span><span class="nv"> </span><span class="s">without</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">doi:</span><span class="nv"> </span><span class="s">prefix</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">resolver</span><span class="nv"> </span><span class="s">URL.</span><span class="nv"> </span><span class="s">The</span><span class="nv"> </span><span class="s">pattern</span><span class="nv"> </span><span class="s">constrains</span>
+<span class="w">  </span><span class="s">DOI</span><span class="nv"> </span><span class="s">syntax</span><span class="nv"> </span><span class="s">but</span><span class="nv"> </span><span class="s">does</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">establish</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">DOI</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">registered</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">resolves.'</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -548,6 +571,7 @@
 <span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="nt">pattern</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">^10\.[0-9]+(\.[0-9]+)*/\S+$</span>
 </code></pre></div>
 </details>
 

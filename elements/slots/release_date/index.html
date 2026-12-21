@@ -500,6 +500,7 @@
 <h2 id="comments">Comments</h2>
 <ul>
 <li>This attribute may apply to version and distribution-level DataSet representations. It refers to when the data set was released, which may be different than when the data set was generated.</li>
+<li>Use the most precise known value: datetime for a date and time, date for a complete calendar date, or PartialDate for a known year or year and month. Do not invent missing date or time components.</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/slot/release_date">sepio_linkml:slot/release_date</a></p>
 <!-- no inheritance hierarchy -->
@@ -523,7 +524,7 @@
 </table>
 <h2 id="properties">Properties</h2>
 <ul>
-<li>Range: <a href="../../types/String/">String</a></li>
+<li>Range: <a href="../../classes/Any/">Any</a>&nbsp;or&nbsp;<br /><a href="../../types/Datetime/">Datetime</a>&nbsp;or&nbsp;<br /><a href="../date/">date</a>&nbsp;or&nbsp;<br /><a href="../../types/PartialDate/">PartialDate</a></li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
@@ -557,15 +558,22 @@
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute may apply to version and distribution-level DataSet representations.</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">It refers to when the data set was released, which may be different than when the</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">data set was generated.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Use</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">most</span><span class="nv"> </span><span class="s">precise</span><span class="nv"> </span><span class="s">known</span><span class="nv"> </span><span class="s">value:</span><span class="nv"> </span><span class="s">datetime</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">date</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">time,</span><span class="nv"> </span><span class="s">date</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">complete</span>
+<span class="w">  </span><span class="s">calendar</span><span class="nv"> </span><span class="s">date,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">PartialDate</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">known</span><span class="nv"> </span><span class="s">year</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">year</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">month.</span><span class="nv"> </span><span class="s">Do</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">invent</span>
+<span class="w">  </span><span class="s">missing</span><span class="nv"> </span><span class="s">date</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">time</span><span class="nv"> </span><span class="s">components.'</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataSet</span>
 <span class="nt">domain_of</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataSet</span>
-<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Any</span>
 <span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="nt">any_of</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">datetime</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">date</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PartialDate</span>
 </code></pre></div>
 </details>
 

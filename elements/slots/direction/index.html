@@ -499,7 +499,7 @@
 <p><em>A term indicating whether the Statement supports, disputes, or remains neutral w.r.t. the validity of the Proposition it evaluates.</em></p>
 <h2 id="comments">Comments</h2>
 <ul>
-<li>Statements put forth a Proposition that expresses some possible fact about the world, and may provide an assessment of this proposition's validity (i.e. how likely it is to be true or false based on evaluated evidence). The semantics of the Proposition are captured in the 'subject',  'predicate', 'object', and optional 'qualifier' attributes. An assessment of the Proposition's validity can be captured using 'direction', 'strength', and 'score' attributes. The 'direction'  attribute is used to indicate whether the Statement's Proposition is <em>supported</em> by the agent's assessment (when evidence favors its validity), is <em>disputed</em> by the agent's assessment (when evidence argues against its validity), or remains <em>neutral</em> (when conflicting or insufficient evidence exists to assert one direction or the other).  (Enumerated values = 'supports', 'disputes', 'neutral').</li>
+<li>Statements may assess the validity of their Proposition using direction, strength, and score. The direction indicates whether the assessment supports or disputes the Proposition, or explicitly yields neither support nor dispute. A neutral assessment may result from conflicting or insufficient evidence after evaluation. Omission of direction means that the direction of the assessment has not been reported.</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/slot/direction">sepio_linkml:slot/direction</a></p>
 <!-- no inheritance hierarchy -->
@@ -523,7 +523,7 @@
 </table>
 <h2 id="properties">Properties</h2>
 <ul>
-<li>Range: <a href="../../types/String/">String</a></li>
+<li>Range: <a href="../../enums/DirectionEnum/">DirectionEnum</a></li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
@@ -555,24 +555,18 @@
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A term indicating whether the Statement supports, disputes, or remains</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">neutral w.r.t. the validity of the Proposition it evaluates.</span>
 <span class="nt">comments</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statements put forth a Proposition that expresses some possible fact about the world,</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and may provide an assessment of this proposition's validity (i.e. how likely it</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">is to be true or false based on evaluated evidence). The semantics of the Proposition</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">are captured in the 'subject',  'predicate', 'object', and optional 'qualifier'</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">attributes. An assessment of the Proposition's validity can be captured using 'direction',</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">'strength', and 'score' attributes. The 'direction'  attribute is used to indicate</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">whether the Statement's Proposition is *supported* by the agent's assessment (when</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">evidence favors its validity), is *disputed* by the agent's assessment (when evidence</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">argues against its validity), or remains *neutral* (when conflicting or insufficient</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">evidence exists to assert one direction or the other).  (Enumerated values = 'supports',</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">'disputes', 'neutral').</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statements may assess the validity of their Proposition using direction, strength,</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and score. The direction indicates whether the assessment supports or disputes the</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Proposition, or explicitly yields neither support nor dispute. A neutral assessment</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">may result from conflicting or insufficient evidence after evaluation. Omission</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">of direction means that the direction of the assessment has not been reported.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
 <span class="nt">domain_of</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
-<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DirectionEnum</span>
 <span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 </code></pre></div>

@@ -332,6 +332,8 @@
 <pre class="mermaid"><code> classDiagram
     class Statement
     click Statement href "../Statement"
+      EvidenceItem &lt;|-- Statement
+        click EvidenceItem href "../EvidenceItem"
       InformationEntity &lt;|-- Statement
         click InformationEntity href "../InformationEntity"
 
@@ -348,6 +350,13 @@
 
       Statement : date_authored
 
+
+
+
+    Statement --&gt; "0..1" Any : date_authored
+    click Any href "../Any"
+
+
       Statement : derived_from
 
 
@@ -361,13 +370,20 @@
 
       Statement : direction
 
+
+
+
+    Statement --&gt; "0..1" DirectionEnum : direction
+    click DirectionEnum href "../DirectionEnum"
+
+
       Statement : evidence_sources
 
 
 
 
-    Statement --&gt; "*" InformationEntity : evidence_sources
-    click InformationEntity href "../InformationEntity"
+    Statement --&gt; "*" DataSource : evidence_sources
+    click DataSource href "../DataSource"
 
 
       Statement : extensions
@@ -384,8 +400,8 @@
 
 
 
-    Statement --&gt; "*" InformationEntity : has_evidence
-    click InformationEntity href "../InformationEntity"
+    Statement --&gt; "*" EvidenceItem : has_evidence
+    click EvidenceItem href "../EvidenceItem"
 
 
       Statement : has_evidence_lines
@@ -398,6 +414,13 @@
 
 
       Statement : has_evidence_of_types
+
+
+
+
+    Statement --&gt; "*" Coding : has_evidence_of_types
+    click Coding href "../Coding"
+
 
       Statement : id
 
@@ -458,11 +481,32 @@
 
       Statement : reported_in
 
+
+
+
+    Statement --&gt; "*" DataSource : reported_in
+    click DataSource href "../DataSource"
+
+
       Statement : score
 
       Statement : sources
 
+
+
+
+    Statement --&gt; "*" DataSource : sources
+    click DataSource href "../DataSource"
+
+
       Statement : specified_by
+
+
+
+
+    Statement --&gt; "*" Method : specified_by
+    click Method href "../Method"
+
 
       Statement : statement_text
 
@@ -490,6 +534,13 @@
 
       Statement : supporting_methods
 
+
+
+
+    Statement --&gt; "*" Method : supporting_methods
+    click Method href "../Method"
+
+
       Statement : type
 
 </code></pre>
@@ -497,7 +548,7 @@
 <ul>
 <li><a href="../Entity/">Entity</a><ul>
 <li><a href="../InformationEntity/">InformationEntity</a><ul>
-<li><strong>Statement</strong></li>
+<li><strong>Statement</strong> [ <a href="../EvidenceItem/">EvidenceItem</a>]</li>
 </ul>
 </li>
 </ul>
@@ -566,13 +617,13 @@
 * When proposition semantics are captured in a separate Proposition object, use its negated attribute instead of this attribute on the Statement.<br/>
 </details>
 <hr/>
-<p><a href="../../slots/direction/">direction</a> --&gt; <a href="../../types/String/">String</a> [0..1] <br/></p>
+<p><a href="../../slots/direction/">direction</a> --&gt; <a href="../../enums/DirectionEnum/">DirectionEnum</a> [0..1] <br/></p>
 <blockquote>
 <p>A term indicating whether the Statement supports, disputes, or remains neutral w.r.t. the validity of the Proposition it evaluates.</p>
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* Statements put forth a Proposition that expresses some possible fact about the world, and may provide an assessment of this proposition's validity (i.e. how likely it is to be true or false based on evaluated evidence). The semantics of the Proposition are captured in the 'subject',  'predicate', 'object', and optional 'qualifier' attributes. An assessment of the Proposition's validity can be captured using 'direction', 'strength', and 'score' attributes. The 'direction'  attribute is used to indicate whether the Statement's Proposition is *supported* by the agent's assessment (when evidence favors its validity), is *disputed* by the agent's assessment (when evidence argues against its validity), or remains *neutral* (when conflicting or insufficient evidence exists to assert one direction or the other).  (Enumerated values = 'supports', 'disputes', 'neutral').<br/>
+* Statements may assess the validity of their Proposition using direction, strength, and score. The direction indicates whether the assessment supports or disputes the Proposition, or explicitly yields neither support nor dispute. A neutral assessment may result from conflicting or insufficient evidence after evaluation. Omission of direction means that the direction of the assessment has not been reported.<br/>
 </details>
 <hr/>
 <p><a href="../../slots/strength/">strength</a> --&gt; <a href="../../types/String/">String</a> [0..1] <br/></p>
@@ -602,38 +653,38 @@
 * Permissible values for this attribute are  typically selected to be succinct and familiar in the target community of practice - and can be provided to report a statement's conclusion in user-friendly terms. For example, in a Statement assessing the proposition that "BRCA2 c.8023A&gt;G is pathogenic for Breast Cancer", and reporting a direction of 'supports' and strength of 'likely', the term  'likely pathogenic' from the ACMG Variant Interpretation Guidelines would be used as a subject classification.<br/>
 </details>
 <hr/>
-<p><a href="../../slots/has_evidence_of_types/">has_evidence_of_types</a> --&gt; <a href="../../types/String/">String</a> [*] <br/></p>
+<p><a href="../../slots/has_evidence_of_types/">has_evidence_of_types</a> --&gt; <a href="../Coding/">Coding</a> [*] <br/></p>
 <blockquote>
 <p>A term describing a type of evidence used to assess the validity of the Statement's proposition (e.g. 'sequence similarity evidence', 'in vitro assay evidence').</p>
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* This contrasts with has_evidence and hasEvidenceLine attributes that describe specific instances of evidence information, such as a particular data item, study result, or prior assertions, etc. Where possible, data creators should use terms from ontologies such as the Evidence and Conclusion Ontology (ECO) to describe specific types of evidence (e.g. ECO:0000044 'sequence similarity evidence').<br/>
+* This contrasts with has_evidence and has_evidence_lines, which describe specific instances of evidence or arguments. Where possible, use Coding objects to capture terms from ontologies such as the Evidence and Conclusion Ontology (ECO), e.g. ECO:0000044 for sequence similarity evidence.<br/>
 </details>
 <hr/>
 <p><a href="../../slots/has_evidence_lines/">has_evidence_lines</a> --&gt; <a href="../EvidenceLine/">EvidenceLine</a> [*] <br/></p>
 <blockquote>
-<p>An evidence-based argument that supports or disputes the validity of the proposition that a Statement assesses or puts forth as true. The strength and direction of this argument (whether it supports or disputes  the proposition, and how strongly) is based on an interpretation of one or more pieces of information as evidence (i.e. 'Evidence Items').</p>
+<p>An evidence-based argument that contributes to assessing the validity of the Proposition that a Statement assesses or puts forth as true. Its direction and strength, where applicable, are based on interpreting one or more EvidenceItems.</p>
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* Evidence Lines result from the interpretation of one or more pieces of information to build an argument for or against a particular Proposition. These arguments have direction (supporting / disputing) and strength (e.g. strong, moderate, weak) relative to the Proposition they are evaluated against. For example, ExAC allele counts and frequency calculations for the BRCA2 c.8023A&gt;G variant in different populations may be collectively assessed to provide an argument of 'moderate' strength in 'support of' a proposition that the variant is pathogenic for breast cancer.<br/>
+* Evidence Lines result from the interpretation of one or more pieces of information to build an argument for or against a particular Proposition. These arguments have direction (supports, disputes, or neutral) and strength (e.g. strong, moderate, weak) relative to the Proposition they are evaluated against. For example, ExAC allele counts and frequency calculations for the BRCA2 c.8023A&gt;G variant in different populations may be collectively assessed to provide an argument of 'moderate' strength in 'support of' a proposition that the variant is pathogenic for breast cancer.<br/>
 * Evidence Lines are useful in cases where a data provider wants to describe in detail how information was  assessed as evidence to generate and score different arguments for or against a Statement's proposition. Evidence Lines can be omitted if such information is not available or needed.<br/>
 </details>
 <hr/>
-<p><a href="../../slots/has_evidence/">has_evidence</a> --&gt; <a href="../InformationEntity/">InformationEntity</a> [*] <br/></p>
+<p><a href="../../slots/has_evidence/">has_evidence</a> --&gt; <a href="../EvidenceItem/">EvidenceItem</a> [*] <br/></p>
 <blockquote>
-<p>A piece of information that represents or contributes to an argument for or against the validity of the Proposition put forth in a Statement. This is a shortcut relation that links a Statement directly to a piece of evidence supporting it, bypassing the Evidence Line class when data creators do not utilize an Evidence Line object.</p>
+<p>An EvidenceItem that was evaluated in assessing the validity of the Proposition put forth in a Statement. This is a shortcut relation that links a Statement directly to evidence, bypassing the EvidenceLine class.</p>
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* Evidence is any information that is interpreted in assessing the truth of  the proposition a Statement puts forth as true or false.  A piece of information only becomes evidence when it is interpreted in this way. Different types of information entities can be used and cited as evidence, including direct observation or measurement data, derived statistical calculations, data tables or figures in a publication, conclusions/findings from a particular study, or prior assertions of knowledge  that themselves are based on their own set of evidence.<br/>
-* This is a shortcut relation that links a Statement directly to a piece of evidence supporting it, bypassing the Evidence Line class - to be used when data creators cannot or do not wish to create an Evidence Line object.<br/>
+* EvidenceItems can represent different types of information, including measurements, derived statistical values, study results, textual passages, and prior Statements. A piece of information serves as evidence here only when it is interpreted in assessing the validity of the Proposition, regardless of the direction of that assessment.<br/>
+* Use this shortcut when the implementing system does not represent EvidenceLine objects. If only the DataSources from which evidence was obtained are known or represented, use evidence_sources instead.<br/>
 </details>
 <hr/>
-<p><a href="../../slots/evidence_sources/">evidence_sources</a> --&gt; <a href="../InformationEntity/">InformationEntity</a> [*] <br/></p>
+<p><a href="../../slots/evidence_sources/">evidence_sources</a> --&gt; <a href="../DataSource/">DataSource</a> [*] <br/></p>
 <blockquote>
-<p>A source from which information was curated or retrieved and used as evidence in generating or assessing the Statement.</p>
+<p>A DataSource from which information was curated or retrieved and used as evidence in generating or assessing the Statement.</p>
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
@@ -660,7 +711,7 @@
 <summary>Implementation Guidance</summary>
 * This attribute holds one or more Contribution objects, which provide structured descriptions of a contribution made to the Information Entity by a particular agent.<br/>
 </details>
-<p><a href="../../slots/date_authored/">date_authored</a> --&gt; <a href="../../types/String/">String</a> [0..1] <br/></p>
+<p><a href="../../slots/date_authored/">date_authored</a> --&gt; <a href="../Any/">Any</a> or <br/><a href="../../types/Datetime/">Datetime</a> or <br/><a href="../../slots/date/">date</a> or <br/><a href="../../types/PartialDate/">PartialDate</a> [0..1] <br/></p>
 <blockquote>
 <p>Indicates when the information content expressed in the Information Entity was generated. <br/></p>
 </blockquote>
@@ -668,10 +719,11 @@
 <details>
 <summary>Implementation Guidance</summary>
 * The term 'authored' as used in the model refers to the generation of 'information content' in the abstract  sense, as opposed to a concrete encoding of this information in a specific language or format. e.g. for a Statement, this attribute captures when the information content expressed in the Statement was first generated by an agent.  Information about when a particular concrete encoding of this information was created (e.g. as a row in a table, or an object in a json document) would live in a RecordMetadata object attached to the Information Entity.<br/>
+* Use the most precise known value: datetime for a date and time, date for a complete calendar date, or PartialDate for a known year or year and month. Do not invent missing date or time components.<br/>
 </details>
-<p><a href="../../slots/specified_by/">specified_by</a> --&gt; <a href="../../types/String/">String</a> [*] <br/></p>
+<p><a href="../../slots/specified_by/">specified_by</a> --&gt; <a href="../Method/">Method</a> [*] <br/></p>
 <blockquote>
-<p>A specification that describes all or part of the process that led to creation of the Information Entity. <br/></p>
+<p>A Method specifying all or part of the process that led to creation of the Information Entity. <br/></p>
 </blockquote>
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
@@ -679,15 +731,15 @@
 * Examples - an experimental protocol or data analysis specification that describe how data were generated, or an evidence interpretation guideline that describes steps taken to interpret data in making a variant pathogenicity classification.<br/>
 * Note that this attribute captures specific *instances* of specifications/methods (e.g. the specific electron microscopy method described in https://doi.org/10.1002/ cpz1.1045) - as opposed to reporting a *type* of method applied (e.g. "Transmission Electron Microscopy").<br/>
 </details>
-<p><a href="../../slots/supporting_methods/">supporting_methods</a> --&gt; <a href="../../types/String/">String</a> [*] <br/></p>
+<p><a href="../../slots/supporting_methods/">supporting_methods</a> --&gt; <a href="../Method/">Method</a> [*] <br/></p>
 <blockquote>
-<p>Specific methods that were executed to directly or indirectly support creation of the Information Entity. <br/></p>
+<p>A Method specifying a procedure that was executed to directly or indirectly support creation of the Information Entity. <br/></p>
 </blockquote>
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
 <summary>Implementation Guidance</summary>
-* These may include methods that directly produced the Information Entity, or upstream/accessory methods that indirectly support creation of the Information Entity - e.g. methods used to produce data that was interpreted as evidence to generate a Statement of knowledge.<br/>
-* This field captures terms representing specific INSTANCES of methods applied, vs the 'supporting_method_types' attribute which captures TYPES of methods used.<br/>
+* These may include methods that directly produced the Information Entity, or upstream/accessory methods that indirectly support its creation, such as methods used to produce data interpreted as evidence to generate a Statement.<br/>
+* This attribute references specific Method objects, rather than the types of methods used (supporting_method_types) or the actual executions of methods (Activity objects).<br/>
 </details>
 <p><a href="../../slots/supporting_method_types/">supporting_method_types</a> --&gt; <a href="../Coding/">Coding</a> [*] <br/></p>
 <blockquote>
@@ -696,7 +748,7 @@
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
 <summary>Implementation Guidance</summary>
-* This field captures terms representing TYPES of methods applied, vs the 'specified_by' or 'supporting_methods' attributes which capture specific INSTANCES of methods used. These may include types of methods that directly produced the Information Entity, or upstream/accessory methods that indirectly support creation of the Information Entity.<br/>
+* This field captures terms representing TYPES of methods applied, vs the 'specified_by' or 'supporting_methods' attributes which reference specific Method objects. These may include types of methods that directly produced the Information Entity, or upstream/accessory methods that indirectly support creation of the Information Entity.<br/>
 * Implementers should define a relevant source or set of method type codes/terms to use here, based on the needs of the domain or application.<br/>
 </details>
 <p><a href="../../slots/derived_from/">derived_from</a> --&gt; <a href="../InformationEntity/">InformationEntity</a> [*] <br/></p>
@@ -704,9 +756,9 @@
 <p>Another Information Entity from which this Information Entity is derived, in whole or in part. <br/></p>
 </blockquote>
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
-<p><a href="../../slots/reported_in/">reported_in</a> --&gt; <a href="../../types/String/">String</a> [*] <br/></p>
+<p><a href="../../slots/reported_in/">reported_in</a> --&gt; <a href="../DataSource/">DataSource</a> [*] <br/></p>
 <blockquote>
-<p>A document, dataset, or other resource in which the information represented by the Information Entity is reported. <br/></p>
+<p>A DataSource (e.g. a Document, DataSet, or InformationResource) in which the information represented by the Information Entity is reported. <br/></p>
 </blockquote>
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
@@ -715,9 +767,9 @@
 * For a Data Item, this might be a publication with a table or figure that reports its value. Use this attribute for sources known to report the information itself, rather than sources that only report evidence for it.<br/>
 * Unlike 'sources' and the more specific evidence source properties, reported_in does not assert that information from the identified source was actually used. A source that both reports the information and was used may be captured in both reported_in and the appropriate source property.<br/>
 </details>
-<p><a href="../../slots/sources/">sources</a> --&gt; <a href="../../types/String/">String</a> [*] <br/></p>
+<p><a href="../../slots/sources/">sources</a> --&gt; <a href="../DataSource/">DataSource</a> [*] <br/></p>
 <blockquote>
-<p>A source from which information was curated or retrieved and used to obtain, generate, or assess the Information Entity. <br/></p>
+<p>A DataSource from which information was curated or retrieved and used to obtain, generate, or assess the Information Entity. <br/></p>
 </blockquote>
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
@@ -765,6 +817,7 @@
 <summary>Implementation Guidance</summary>
 * Preferred values for this attribute are CURIEs or URIs - so the system that provisioned the identifier is clear.<br/>
 * A given real world entity - e.g. a genetic variant - may have many business identifiers defined by different systems, which can be captured in the "identifiers" property to indicate that they represent the same thing.<br/>
+* Unprefixed accessions are also permitted. Profiles may require URIs or CURIEs where appropriate.<br/>
 </details>
 <p><a href="../../slots/type/">type</a> --&gt; <a href="../../types/String/">String</a> [1] <br/></p>
 <blockquote>
@@ -859,6 +912,8 @@
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationEntity</span>
+<span class="nt">mixins</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EvidenceItem</span>
 <span class="nt">attributes</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">statement_text</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">statement_text</span>
@@ -1006,23 +1061,18 @@
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A term indicating whether the Statement supports, disputes, or remains</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">neutral w.r.t. the validity of the Proposition it evaluates.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statements put forth a Proposition that expresses some possible fact about the</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">world, and may provide an assessment of this proposition's validity (i.e. how</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">likely it is to be true or false based on evaluated evidence). The semantics</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of the Proposition are captured in the 'subject',  'predicate', 'object', and</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">optional 'qualifier' attributes. An assessment of the Proposition's validity</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">can be captured using 'direction', 'strength', and 'score' attributes. The 'direction'  attribute</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">is used to indicate whether the Statement's Proposition is *supported* by the</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">agent's assessment (when evidence favors its validity), is *disputed* by the</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">agent's assessment (when evidence argues against its validity), or remains *neutral*</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">(when conflicting or insufficient evidence exists to assert one direction or</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the other).  (Enumerated values = 'supports', 'disputes', 'neutral').</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statements may assess the validity of their Proposition using direction, strength,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and score. The direction indicates whether the assessment supports or disputes</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the Proposition, or explicitly yields neither support nor dispute. A neutral</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">assessment may result from conflicting or insufficient evidence after evaluation.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Omission of direction means that the direction of the assessment has not been</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">reported.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DirectionEnum</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">  </span><span class="nt">strength</span><span class="p">:</span>
@@ -1107,31 +1157,27 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of the Statement's proposition (e.g. 'sequence similarity evidence', 'in vitro</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">assay evidence').</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This contrasts with has_evidence and hasEvidenceLine attributes that describe</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">specific instances of evidence information, such as a particular data item,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">study result, or prior assertions, etc. Where possible, data creators should</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">use terms from ontologies such as the Evidence and Conclusion Ontology (ECO)</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to describe specific types of evidence (e.g. ECO:0000044 'sequence similarity</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">evidence').</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This contrasts with has_evidence and has_evidence_lines, which describe specific</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">instances of evidence or arguments. Where possible, use Coding objects to capture</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">terms from ontologies such as the Evidence and Conclusion Ontology (ECO), e.g.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">ECO:0000044 for sequence similarity evidence.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Coding</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">has_evidence_lines</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">has_evidence_lines</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An evidence-based argument that supports or disputes the validity</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of the proposition that a Statement assesses or puts forth as true. The strength</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and direction of this argument (whether it supports or disputes  the proposition,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and how strongly) is based on an interpretation of one or more pieces of information</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">as evidence (i.e. 'Evidence Items').</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An evidence-based argument that contributes to assessing the validity</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of the Proposition that a Statement assesses or puts forth as true. Its direction</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and strength, where applicable, are based on interpreting one or more EvidenceItems.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Evidence Lines result from the interpretation of one or more pieces of information</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to build an argument for or against a particular Proposition. These arguments</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">have direction (supporting / disputing) and strength (e.g. strong, moderate,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">have direction (supports, disputes, or neutral) and strength (e.g. strong, moderate,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">weak) relative to the Proposition they are evaluated against. For example, ExAC</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">allele counts and frequency calculations for the BRCA2 c.8023A&gt;G variant in</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">different populations may be collectively assessed to provide an argument of</span>
@@ -1151,34 +1197,30 @@
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">has_evidence</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">has_evidence</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A piece of information that represents or contributes to an argument</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">for or against the validity of the Proposition put forth in a Statement. This</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">is a shortcut relation that links a Statement directly to a piece of evidence</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">supporting it, bypassing the Evidence Line class when data creators do not utilize</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">an Evidence Line object.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An EvidenceItem that was evaluated in assessing the validity of the</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Proposition put forth in a Statement. This is a shortcut relation that links</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a Statement directly to evidence, bypassing the EvidenceLine class.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Evidence is any information that is interpreted in assessing the truth of  the</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">proposition a Statement puts forth as true or false.  A piece of information</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">only becomes evidence when it is interpreted in this way. Different types of</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">information entities can be used and cited as evidence, including direct observation</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or measurement data, derived statistical calculations, data tables or figures</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in a publication, conclusions/findings from a particular study, or prior assertions</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of knowledge  that themselves are based on their own set of evidence.</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This is a shortcut relation that links a Statement directly to a piece of evidence</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">supporting it, bypassing the Evidence Line class - to be used when data creators</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">cannot or do not wish to create an Evidence Line object.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EvidenceItems can represent different types of information, including measurements,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">derived statistical values, study results, textual passages, and prior Statements.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">A piece of information serves as evidence here only when it is interpreted in</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">assessing the validity of the Proposition, regardless of the direction of that</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">assessment.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use this shortcut when the implementing system does not represent EvidenceLine</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">objects. If only the DataSources from which evidence was obtained are known</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or represented, use evidence_sources instead.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationEntity</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EvidenceItem</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">evidence_sources</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">evidence_sources</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A source from which information was curated or retrieved and used</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">as evidence in generating or assessing the Statement.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A DataSource from which information was curated or retrieved and</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">used as evidence in generating or assessing the Statement.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This is a shortcut property that directly links a Statement to sources of information</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">actually used as evidence in assessing its Proposition, without requiring Evidence</span>
@@ -1191,7 +1233,7 @@
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationEntity</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataSource</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
@@ -1230,6 +1272,8 @@
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationEntity</span>
+<span class="nt">mixins</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EvidenceItem</span>
 <span class="nt">attributes</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">statement_text</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">statement_text</span>
@@ -1384,24 +1428,19 @@
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A term indicating whether the Statement supports, disputes, or remains</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">neutral w.r.t. the validity of the Proposition it evaluates.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statements put forth a Proposition that expresses some possible fact about the</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">world, and may provide an assessment of this proposition's validity (i.e. how</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">likely it is to be true or false based on evaluated evidence). The semantics</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of the Proposition are captured in the 'subject',  'predicate', 'object', and</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">optional 'qualifier' attributes. An assessment of the Proposition's validity</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">can be captured using 'direction', 'strength', and 'score' attributes. The 'direction'  attribute</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">is used to indicate whether the Statement's Proposition is *supported* by the</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">agent's assessment (when evidence favors its validity), is *disputed* by the</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">agent's assessment (when evidence argues against its validity), or remains *neutral*</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">(when conflicting or insufficient evidence exists to assert one direction or</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the other).  (Enumerated values = 'supports', 'disputes', 'neutral').</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statements may assess the validity of their Proposition using direction, strength,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and score. The direction indicates whether the assessment supports or disputes</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the Proposition, or explicitly yields neither support nor dispute. A neutral</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">assessment may result from conflicting or insufficient evidence after evaluation.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Omission of direction means that the direction of the assessment has not been</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">reported.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DirectionEnum</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">  </span><span class="nt">strength</span><span class="p">:</span>
@@ -1489,32 +1528,28 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of the Statement's proposition (e.g. 'sequence similarity evidence', 'in vitro</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">assay evidence').</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This contrasts with has_evidence and hasEvidenceLine attributes that describe</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">specific instances of evidence information, such as a particular data item,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">study result, or prior assertions, etc. Where possible, data creators should</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">use terms from ontologies such as the Evidence and Conclusion Ontology (ECO)</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to describe specific types of evidence (e.g. ECO:0000044 'sequence similarity</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">evidence').</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This contrasts with has_evidence and has_evidence_lines, which describe specific</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">instances of evidence or arguments. Where possible, use Coding objects to capture</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">terms from ontologies such as the Evidence and Conclusion Ontology (ECO), e.g.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">ECO:0000044 for sequence similarity evidence.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Coding</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">has_evidence_lines</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">has_evidence_lines</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An evidence-based argument that supports or disputes the validity</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of the proposition that a Statement assesses or puts forth as true. The strength</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and direction of this argument (whether it supports or disputes  the proposition,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and how strongly) is based on an interpretation of one or more pieces of information</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">as evidence (i.e. 'Evidence Items').</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An evidence-based argument that contributes to assessing the validity</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of the Proposition that a Statement assesses or puts forth as true. Its direction</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and strength, where applicable, are based on interpreting one or more EvidenceItems.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Evidence Lines result from the interpretation of one or more pieces of information</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to build an argument for or against a particular Proposition. These arguments</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">have direction (supporting / disputing) and strength (e.g. strong, moderate,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">have direction (supports, disputes, or neutral) and strength (e.g. strong, moderate,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">weak) relative to the Proposition they are evaluated against. For example, ExAC</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">allele counts and frequency calculations for the BRCA2 c.8023A&gt;G variant in</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">different populations may be collectively assessed to provide an argument of</span>
@@ -1535,35 +1570,31 @@
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">has_evidence</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">has_evidence</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A piece of information that represents or contributes to an argument</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">for or against the validity of the Proposition put forth in a Statement. This</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">is a shortcut relation that links a Statement directly to a piece of evidence</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">supporting it, bypassing the Evidence Line class when data creators do not utilize</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">an Evidence Line object.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An EvidenceItem that was evaluated in assessing the validity of the</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Proposition put forth in a Statement. This is a shortcut relation that links</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a Statement directly to evidence, bypassing the EvidenceLine class.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Evidence is any information that is interpreted in assessing the truth of  the</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">proposition a Statement puts forth as true or false.  A piece of information</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">only becomes evidence when it is interpreted in this way. Different types of</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">information entities can be used and cited as evidence, including direct observation</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or measurement data, derived statistical calculations, data tables or figures</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in a publication, conclusions/findings from a particular study, or prior assertions</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of knowledge  that themselves are based on their own set of evidence.</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This is a shortcut relation that links a Statement directly to a piece of evidence</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">supporting it, bypassing the Evidence Line class - to be used when data creators</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">cannot or do not wish to create an Evidence Line object.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EvidenceItems can represent different types of information, including measurements,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">derived statistical values, study results, textual passages, and prior Statements.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">A piece of information serves as evidence here only when it is interpreted in</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">assessing the validity of the Proposition, regardless of the direction of that</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">assessment.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use this shortcut when the implementing system does not represent EvidenceLine</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">objects. If only the DataSources from which evidence was obtained are known</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or represented, use evidence_sources instead.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationEntity</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EvidenceItem</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">evidence_sources</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">evidence_sources</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A source from which information was curated or retrieved and used</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">as evidence in generating or assessing the Statement.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A DataSource from which information was curated or retrieved and</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">used as evidence in generating or assessing the Statement.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This is a shortcut property that directly links a Statement to sources of information</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">actually used as evidence in assessing its Proposition, without requiring Evidence</span>
@@ -1577,7 +1608,7 @@
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationEntity</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataSource</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">is_about</span><span class="p">:</span>
@@ -1630,19 +1661,26 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">by an agent.  Information about when a particular concrete encoding of this</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">information was created (e.g. as a row in a table, or an object in a json document)</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">would live in a RecordMetadata object attached to the Information Entity.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Use</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">most</span><span class="nv"> </span><span class="s">precise</span><span class="nv"> </span><span class="s">known</span><span class="nv"> </span><span class="s">value:</span><span class="nv"> </span><span class="s">datetime</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">date</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">time,</span><span class="nv"> </span><span class="s">date</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span>
+<span class="w">      </span><span class="s">complete</span><span class="nv"> </span><span class="s">calendar</span><span class="nv"> </span><span class="s">date,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">PartialDate</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">known</span><span class="nv"> </span><span class="s">year</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">year</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">month.</span><span class="nv"> </span><span class="s">Do</span>
+<span class="w">      </span><span class="s">not</span><span class="nv"> </span><span class="s">invent</span><span class="nv"> </span><span class="s">missing</span><span class="nv"> </span><span class="s">date</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">time</span><span class="nv"> </span><span class="s">components.'</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationEntity</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Any</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">any_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">datetime</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">date</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PartialDate</span>
 <span class="w">  </span><span class="nt">specified_by</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">specified_by</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A specification that describes all or part of the process that led</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to creation of the Information Entity.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A Method specifying all or part of the process that led to creation</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of the Information Entity.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Examples - an experimental protocol or data analysis specification that describe</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">how data were generated, or an evidence interpretation guideline that describes</span>
@@ -1658,27 +1696,27 @@
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationEntity</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Activity</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Method</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">supporting_methods</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">supporting_methods</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Specific methods that were executed to directly or indirectly support</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">creation of the Information Entity.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A Method specifying a procedure that was executed to directly or</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">indirectly support creation of the Information Entity.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">These may include methods that directly produced the Information Entity, or</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">upstream/accessory methods that indirectly support creation of the Information</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Entity - e.g. methods used to produce data that was interpreted as evidence</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to generate a Statement of knowledge.</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This field captures terms representing specific INSTANCES of methods applied,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">vs the 'supporting_method_types' attribute which captures TYPES of methods used.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">upstream/accessory methods that indirectly support its creation, such as methods</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">used to produce data interpreted as evidence to generate a Statement.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute references specific Method objects, rather than the types of</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">methods used (supporting_method_types) or the actual executions of methods (Activity</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">objects).</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationEntity</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Method</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">supporting_method_types</span><span class="p">:</span>
@@ -1687,10 +1725,10 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or indirectly support creation of the Information Entity.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This field captures terms representing TYPES of methods applied, vs the 'specified_by'</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or 'supporting_methods' attributes which capture specific INSTANCES of methods</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">used. These may include types of methods that directly produced the Information</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Entity, or upstream/accessory methods that indirectly support creation of the</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Information Entity.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or 'supporting_methods' attributes which reference specific Method objects.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">These may include types of methods that directly produced the Information Entity,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or upstream/accessory methods that indirectly support creation of the Information</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Entity.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Implementers should define a relevant source or set of method type codes/terms</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to use here, based on the needs of the domain or application.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
@@ -1717,8 +1755,8 @@
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">reported_in</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reported_in</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A document, dataset, or other resource in which the information represented</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">by the Information Entity is reported.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A DataSource (e.g. a Document, DataSet, or InformationResource) in</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">which the information represented by the Information Entity is reported.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute identifies where information is reported, regardless of whether</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">information from that source was retrieved or curated and used in creating or</span>
@@ -1737,13 +1775,13 @@
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationEntity</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataSource</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">sources</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sources</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A source from which information was curated or retrieved and used</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to obtain, generate, or assess the Information Entity.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A DataSource from which information was curated or retrieved and</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">used to obtain, generate, or assess the Information Entity.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute may identify sources from which the information represented by</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the Information Entity was obtained, or sources from which evidence used to</span>
@@ -1761,7 +1799,7 @@
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationEntity</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataSource</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">information_quality</span><span class="p">:</span>
@@ -1785,7 +1823,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Implementers should define a relevant source of codes or terms to use here,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">based on the needs of the domain or application.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
-<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
@@ -1848,6 +1886,8 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A given real world entity - e.g. a genetic variant - may have many business</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">identifiers defined by different systems, which can be captured in the "identifiers"</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">property to indicate that they represent the same thing.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Unprefixed accessions are also permitted. Profiles may require URIs or CURIEs</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">where appropriate.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>

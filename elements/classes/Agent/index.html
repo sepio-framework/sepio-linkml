@@ -365,6 +365,13 @@
 
       Agent : subtype
 
+
+
+
+    Agent --&gt; "0..1" AgentTypeEnum : subtype
+    click AgentTypeEnum href "../AgentTypeEnum"
+
+
       Agent : type
 
 </code></pre>
@@ -377,13 +384,13 @@
 </ul>
 <h2 id="slots">Slots</h2>
 <h3 id="direct-slots">Direct slots</h3>
-<p><a href="../../slots/subtype/">subtype</a> --&gt; <a href="../../types/String/">String</a> [0..1] <br/></p>
+<p><a href="../../slots/subtype/">subtype</a> --&gt; <a href="../../enums/AgentTypeEnum/">AgentTypeEnum</a> [0..1] <br/></p>
 <blockquote>
-<p>A specific type of agent the Agent object represents. Must be one of {person, organization, software}</p>
+<p>The type of Agent represented by the Agent object.</p>
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* At present, there are no subclasses in the model representing the three high level types of Agent (person, organization, or software). If it is determined that there are enough unique properties that need to be defined for these subtypes, separate classes may be defined in a future release.<br/>
+* At present, there are no subclasses in the model representing the three high-level types of Agent (person, organization, or software agent). If sufficiently distinct properties need to be defined for these types, separate classes may be defined in a future release.<br/>
 </details>
 <hr/>
 <p><a href="../../slots/name/">name</a> --&gt; <a href="../../types/String/">String</a> [0..1] <br/></p>
@@ -410,6 +417,7 @@
 <summary>Implementation Guidance</summary>
 * Preferred values for this attribute are CURIEs or URIs - so the system that provisioned the identifier is clear.<br/>
 * A given real world entity - e.g. a genetic variant - may have many business identifiers defined by different systems, which can be captured in the "identifiers" property to indicate that they represent the same thing.<br/>
+* Unprefixed accessions are also permitted. Profiles may require URIs or CURIEs where appropriate.<br/>
 </details>
 <p><a href="../../slots/type/">type</a> --&gt; <a href="../../types/String/">String</a> [1] <br/></p>
 <blockquote>
@@ -529,13 +537,12 @@
 <span class="nt">attributes</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">subtype</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">subtype</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A specific type of agent the Agent object represents. Must be one</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of {person, organization, software}</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The type of Agent represented by the Agent object.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">At present, there are no subclasses in the model representing the three high</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">level types of Agent (person, organization, or software). If it is determined</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">that there are enough unique properties that need to be defined for these subtypes,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">separate classes may be defined in a future release.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">At present, there are no subclasses in the model representing the three high-level</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">types of Agent (person, organization, or software agent). If sufficiently distinct</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">properties need to be defined for these types, separate classes may be defined</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in a future release.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
@@ -546,7 +553,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Activity</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Agent</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EvidenceLine</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AgentTypeEnum</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span>
@@ -587,13 +594,12 @@
 <span class="nt">attributes</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">subtype</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">subtype</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A specific type of agent the Agent object represents. Must be one</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of {person, organization, software}</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The type of Agent represented by the Agent object.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">At present, there are no subclasses in the model representing the three high</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">level types of Agent (person, organization, or software). If it is determined</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">that there are enough unique properties that need to be defined for these subtypes,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">separate classes may be defined in a future release.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">At present, there are no subclasses in the model representing the three high-level</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">types of Agent (person, organization, or software agent). If sufficiently distinct</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">properties need to be defined for these types, separate classes may be defined</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in a future release.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Agent</span>
@@ -605,7 +611,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Activity</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Agent</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EvidenceLine</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AgentTypeEnum</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span>
@@ -659,6 +665,8 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A given real world entity - e.g. a genetic variant - may have many business</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">identifiers defined by different systems, which can be captured in the "identifiers"</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">property to indicate that they represent the same thing.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Unprefixed accessions are also permitted. Profiles may require URIs or CURIEs</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">where appropriate.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>

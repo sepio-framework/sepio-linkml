@@ -329,6 +329,10 @@
 <pre class="mermaid"><code> classDiagram
     class Entity
     click Entity href "../Entity"
+      Entity &lt;|-- EvidenceItem
+        click EvidenceItem href "../EvidenceItem"
+      Entity &lt;|-- DataSource
+        click DataSource href "../DataSource"
       Entity &lt;|-- InformationEntity
         click InformationEntity href "../InformationEntity"
       Entity &lt;|-- InformationResource
@@ -367,8 +371,10 @@
 <h2 id="inheritance">Inheritance</h2>
 <ul>
 <li><strong>Entity</strong><ul>
+<li><a href="../EvidenceItem/">EvidenceItem</a></li>
+<li><a href="../DataSource/">DataSource</a></li>
 <li><a href="../InformationEntity/">InformationEntity</a></li>
-<li><a href="../InformationResource/">InformationResource</a></li>
+<li><a href="../InformationResource/">InformationResource</a> [ <a href="../DataSource/">DataSource</a>]</li>
 <li><a href="../Activity/">Activity</a></li>
 <li><a href="../Agent/">Agent</a></li>
 <li><a href="../Proposition/">Proposition</a></li>
@@ -395,6 +401,7 @@
 <summary>Implementation Guidance</summary>
 * Preferred values for this attribute are CURIEs or URIs - so the system that provisioned the identifier is clear.<br/>
 * A given real world entity - e.g. a genetic variant - may have many business identifiers defined by different systems, which can be captured in the "identifiers" property to indicate that they represent the same thing.<br/>
+* Unprefixed accessions are also permitted. Profiles may require URIs or CURIEs where appropriate.<br/>
 </details>
 <hr/>
 <p><a href="../../slots/type/">type</a> --&gt; <a href="../../types/String/">String</a> [1] <br/></p>
@@ -540,6 +547,8 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A given real world entity - e.g. a genetic variant - may have many business</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">identifiers defined by different systems, which can be captured in the "identifiers"</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">property to indicate that they represent the same thing.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Unprefixed accessions are also permitted. Profiles may require URIs or CURIEs</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">where appropriate.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -664,6 +673,8 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A given real world entity - e.g. a genetic variant - may have many business</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">identifiers defined by different systems, which can be captured in the "identifiers"</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">property to indicate that they represent the same thing.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Unprefixed accessions are also permitted. Profiles may require URIs or CURIEs</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">where appropriate.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>

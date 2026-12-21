@@ -334,12 +334,14 @@
 <ul>
 <li>An InformationResource may encompass multiple databases and datasets, including multiple versions of each dataset, and provide access to its content through APIs, query endpoints, streaming services, data downloads, web portals, or other interfaces.</li>
 <li>An InformationResource is distinct from the DataSets or other InformationEntities whose content it makes available, and from the Agents responsible for its maintenance and operation.</li>
-<li>InformationResources may serve as sources from which evidence items are obtained through manual curation or automated retrieval and ingest activities, but are generally too expansive to serve as discrete evidence items themselves.</li>
+<li>InformationResources may serve as DataSources from which EvidenceItems are obtained through manual curation or automated retrieval and ingest activities, but are generally too expansive to serve as discrete EvidenceItems themselves.</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/class/InformationResource">sepio_linkml:class/InformationResource</a></p>
 <pre class="mermaid"><code> classDiagram
     class InformationResource
     click InformationResource href "../InformationResource"
+      DataSource &lt;|-- InformationResource
+        click DataSource href "../DataSource"
       Entity &lt;|-- InformationResource
         click Entity href "../Entity"
 
@@ -394,7 +396,7 @@
 <h2 id="inheritance">Inheritance</h2>
 <ul>
 <li><a href="../Entity/">Entity</a><ul>
-<li><strong>InformationResource</strong></li>
+<li><strong>InformationResource</strong> [ <a href="../DataSource/">DataSource</a>]</li>
 </ul>
 </li>
 </ul>
@@ -474,6 +476,7 @@
 <summary>Implementation Guidance</summary>
 * Preferred values for this attribute are CURIEs or URIs - so the system that provisioned the identifier is clear.<br/>
 * A given real world entity - e.g. a genetic variant - may have many business identifiers defined by different systems, which can be captured in the "identifiers" property to indicate that they represent the same thing.<br/>
+* Unprefixed accessions are also permitted. Profiles may require URIs or CURIEs where appropriate.<br/>
 </details>
 <p><a href="../../slots/type/">type</a> --&gt; <a href="../../types/String/">String</a> [1] <br/></p>
 <blockquote>
@@ -567,12 +570,14 @@
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An InformationResource is distinct from the DataSets or other InformationEntities</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">whose content it makes available, and from the Agents responsible for its maintenance</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and operation.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationResources may serve as sources from which evidence items are obtained</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationResources may serve as DataSources from which EvidenceItems are obtained</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">through manual curation or automated retrieval and ingest activities, but are generally</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">too expansive to serve as discrete evidence items themselves.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">too expansive to serve as discrete EvidenceItems themselves.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
+<span class="nt">mixins</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataSource</span>
 <span class="nt">slot_usage</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">id</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">id</span>
@@ -718,12 +723,14 @@
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An InformationResource is distinct from the DataSets or other InformationEntities</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">whose content it makes available, and from the Agents responsible for its maintenance</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and operation.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationResources may serve as sources from which evidence items are obtained</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationResources may serve as DataSources from which EvidenceItems are obtained</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">through manual curation or automated retrieval and ingest activities, but are generally</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">too expansive to serve as discrete evidence items themselves.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">too expansive to serve as discrete EvidenceItems themselves.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
+<span class="nt">mixins</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataSource</span>
 <span class="nt">slot_usage</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">id</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">id</span>
@@ -893,6 +900,8 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A given real world entity - e.g. a genetic variant - may have many business</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">identifiers defined by different systems, which can be captured in the "identifiers"</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">property to indicate that they represent the same thing.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Unprefixed accessions are also permitted. Profiles may require URIs or CURIEs</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">where appropriate.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>

@@ -501,6 +501,7 @@
 <ul>
 <li>Preferred values for this attribute are CURIEs or URIs - so the system that provisioned the identifier is clear.</li>
 <li>A given real world entity - e.g. a genetic variant - may have many business identifiers defined by different systems, which can be captured in the "identifiers" property to indicate that they represent the same thing.</li>
+<li>Unprefixed accessions are also permitted. Profiles may require URIs or CURIEs where appropriate.</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/slot/identifiers">sepio_linkml:slot/identifiers</a></p>
 <!-- no inheritance hierarchy -->
@@ -518,6 +519,16 @@
 <tr>
 <td><a href="../../classes/Entity/">Entity</a></td>
 <td>Anything that exists, has existed, or will exist</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../../classes/EvidenceItem/">EvidenceItem</a></td>
+<td>A discrete piece of information that can be interpreted as evidence in assess...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../../classes/DataSource/">DataSource</a></td>
+<td>An entity from which information can be retrieved, extracted, or curated for ...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -643,6 +654,8 @@
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A given real world entity - e.g. a genetic variant - may have many business identifiers</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">defined by different systems, which can be captured in the "identifiers" property</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">to indicate that they represent the same thing.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Unprefixed accessions are also permitted. Profiles may require URIs or CURIEs where</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">appropriate.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>

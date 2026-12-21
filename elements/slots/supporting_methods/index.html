@@ -496,11 +496,11 @@
 
 
 <h1 id="slot-supporting_methods">Slot: supporting_methods</h1>
-<p><em>Specific methods that were executed to directly or indirectly support creation of the Information Entity.</em></p>
+<p><em>A Method specifying a procedure that was executed to directly or indirectly support creation of the Information Entity.</em></p>
 <h2 id="comments">Comments</h2>
 <ul>
-<li>These may include methods that directly produced the Information Entity, or upstream/accessory methods that indirectly support creation of the Information Entity - e.g. methods used to produce data that was interpreted as evidence to generate a Statement of knowledge.</li>
-<li>This field captures terms representing specific INSTANCES of methods applied, vs the 'supporting_method_types' attribute which captures TYPES of methods used.</li>
+<li>These may include methods that directly produced the Information Entity, or upstream/accessory methods that indirectly support its creation, such as methods used to produce data interpreted as evidence to generate a Statement.</li>
+<li>This attribute references specific Method objects, rather than the types of methods used (supporting_method_types) or the actual executions of methods (Activity objects).</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/slot/supporting_methods">sepio_linkml:slot/supporting_methods</a></p>
 <!-- no inheritance hierarchy -->
@@ -565,7 +565,7 @@
 <h2 id="properties">Properties</h2>
 <ul>
 <li>
-<p>Range: <a href="../../types/String/">String</a></p>
+<p>Range: <a href="../../classes/Method/">Method</a></p>
 </li>
 <li>
 <p>Multivalued: True</p>
@@ -598,22 +598,21 @@
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">supporting_methods</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Specific methods that were executed to directly or indirectly support</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">creation of the Information Entity.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A Method specifying a procedure that was executed to directly or indirectly</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">support creation of the Information Entity.</span>
 <span class="nt">comments</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">These may include methods that directly produced the Information Entity, or upstream/accessory</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">methods that indirectly support creation of the Information Entity - e.g. methods</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">used to produce data that was interpreted as evidence to generate a Statement of</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">knowledge.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This field captures terms representing specific INSTANCES of methods applied, vs</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the 'supporting_method_types' attribute which captures TYPES of methods used.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">methods that indirectly support its creation, such as methods used to produce data</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">interpreted as evidence to generate a Statement.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute references specific Method objects, rather than the types of methods</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">used (supporting_method_types) or the actual executions of methods (Activity objects).</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationEntity</span>
 <span class="nt">domain_of</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationEntity</span>
-<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Method</span>
 <span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>

@@ -507,10 +507,11 @@
 
 
 <h1 id="slot-date">Slot: date</h1>
-<p><em>The date that the Activity was completed.</em></p>
+<p><em>The date or date and time at which the Activity was completed.</em></p>
 <h2 id="comments">Comments</h2>
 <ul>
-<li>By convention, populate this attribute with the date the activity was completed (e.g.  in cases where the activity spans multiple days). The date SHOULD be formatted as a date string in ISO format "YYYY-MM-DD".</li>
+<li>By convention, populate this attribute with the date or date and time at which the Activity was completed (e.g. in cases where the activity spans multiple days).</li>
+<li>Use the most precise known value: datetime for a date and time, date for a complete calendar date, or PartialDate for a known year or year and month. Do not invent missing date or time components.</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/slot/date">sepio_linkml:slot/date</a></p>
 <!-- no inheritance hierarchy -->
@@ -539,7 +540,7 @@
 </table>
 <h2 id="properties">Properties</h2>
 <ul>
-<li>Range: <a href="./">date</a></li>
+<li>Range: <a href="../../classes/Any/">Any</a>&nbsp;or&nbsp;<br /><a href="../../types/Datetime/">Datetime</a>&nbsp;or&nbsp;<br /><a href="./">date</a>&nbsp;or&nbsp;<br /><a href="../../types/PartialDate/">PartialDate</a></li>
 </ul>
 <h2 id="usages">Usages</h2>
 <table>
@@ -553,15 +554,81 @@
 </thead>
 <tbody>
 <tr>
+<td><a href="../../classes/InformationEntity/">InformationEntity</a></td>
+<td><a href="../date_authored/">date_authored</a></td>
+<td>any_of[range]</td>
+<td><a href="./">date</a></td>
+</tr>
+<tr>
+<td><a href="../../classes/Method/">Method</a></td>
+<td><a href="../date_authored/">date_authored</a></td>
+<td>any_of[range]</td>
+<td><a href="./">date</a></td>
+</tr>
+<tr>
+<td><a href="../../classes/Document/">Document</a></td>
+<td><a href="../date_authored/">date_authored</a></td>
+<td>any_of[range]</td>
+<td><a href="./">date</a></td>
+</tr>
+<tr>
+<td><a href="../../classes/TextPassage/">TextPassage</a></td>
+<td><a href="../date_authored/">date_authored</a></td>
+<td>any_of[range]</td>
+<td><a href="./">date</a></td>
+</tr>
+<tr>
+<td><a href="../../classes/DataItem/">DataItem</a></td>
+<td><a href="../date_authored/">date_authored</a></td>
+<td>any_of[range]</td>
+<td><a href="./">date</a></td>
+</tr>
+<tr>
+<td><a href="../../classes/DataSet/">DataSet</a></td>
+<td><a href="../release_date/">release_date</a></td>
+<td>any_of[range]</td>
+<td><a href="./">date</a></td>
+</tr>
+<tr>
+<td><a href="../../classes/DataSet/">DataSet</a></td>
+<td><a href="../date_authored/">date_authored</a></td>
+<td>any_of[range]</td>
+<td><a href="./">date</a></td>
+</tr>
+<tr>
 <td><a href="../../classes/Activity/">Activity</a></td>
 <td><a href="./">date</a></td>
-<td>range</td>
+<td>any_of[range]</td>
 <td><a href="./">date</a></td>
 </tr>
 <tr>
 <td><a href="../../classes/Contribution/">Contribution</a></td>
 <td><a href="./">date</a></td>
-<td>range</td>
+<td>any_of[range]</td>
+<td><a href="./">date</a></td>
+</tr>
+<tr>
+<td><a href="../../classes/Statement/">Statement</a></td>
+<td><a href="../date_authored/">date_authored</a></td>
+<td>any_of[range]</td>
+<td><a href="./">date</a></td>
+</tr>
+<tr>
+<td><a href="../../classes/StudyResult/">StudyResult</a></td>
+<td><a href="../date_authored/">date_authored</a></td>
+<td>any_of[range]</td>
+<td><a href="./">date</a></td>
+</tr>
+<tr>
+<td><a href="../../classes/EvidenceLine/">EvidenceLine</a></td>
+<td><a href="../date_authored/">date_authored</a></td>
+<td>any_of[range]</td>
+<td><a href="./">date</a></td>
+</tr>
+<tr>
+<td><a href="../../classes/RecordMetadata/">RecordMetadata</a></td>
+<td><a href="../date_record_created/">date_record_created</a></td>
+<td>any_of[range]</td>
 <td><a href="./">date</a></td>
 </tr>
 </tbody>
@@ -593,20 +660,26 @@
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">date</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The date that the Activity was completed.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The date or date and time at which the Activity was completed.</span>
 <span class="nt">comments</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">By convention, populate this attribute with the date the activity was completed</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">(e.g.  in cases where the activity spans multiple days). The date SHOULD be formatted</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">as a date string in ISO format "YYYY-MM-DD".</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">By convention, populate this attribute with the date or date and time at which the</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Activity was completed (e.g. in cases where the activity spans multiple days).</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Use</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">most</span><span class="nv"> </span><span class="s">precise</span><span class="nv"> </span><span class="s">known</span><span class="nv"> </span><span class="s">value:</span><span class="nv"> </span><span class="s">datetime</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">date</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">time,</span><span class="nv"> </span><span class="s">date</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">complete</span>
+<span class="w">  </span><span class="s">calendar</span><span class="nv"> </span><span class="s">date,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">PartialDate</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">known</span><span class="nv"> </span><span class="s">year</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">year</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">month.</span><span class="nv"> </span><span class="s">Do</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">invent</span>
+<span class="w">  </span><span class="s">missing</span><span class="nv"> </span><span class="s">date</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">time</span><span class="nv"> </span><span class="s">components.'</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Activity</span>
 <span class="nt">domain_of</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Activity</span>
-<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">date</span>
+<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Any</span>
 <span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="nt">any_of</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">datetime</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">date</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PartialDate</span>
 </code></pre></div>
 </details>
 

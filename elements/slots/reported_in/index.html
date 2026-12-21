@@ -496,7 +496,7 @@
 
 
 <h1 id="slot-reported_in">Slot: reported_in</h1>
-<p><em>A document, dataset, or other resource in which the information represented by the Information Entity is reported.</em></p>
+<p><em>A DataSource (e.g. a Document, DataSet, or InformationResource) in which the information represented by the Information Entity is reported.</em></p>
 <h2 id="comments">Comments</h2>
 <ul>
 <li>This attribute identifies where information is reported, regardless of whether information from that source was retrieved or curated and used in creating or assessing the Information Entity. For example, a Statement may cite a publication that expresses the same claim, even if it was not used in generating the Statement.</li>
@@ -566,7 +566,7 @@
 <h2 id="properties">Properties</h2>
 <ul>
 <li>
-<p>Range: <a href="../../types/String/">String</a></p>
+<p>Range: <a href="../../classes/DataSource/">DataSource</a></p>
 </li>
 <li>
 <p>Multivalued: True</p>
@@ -599,8 +599,8 @@
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reported_in</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A document, dataset, or other resource in which the information represented</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">by the Information Entity is reported.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A DataSource (e.g. a Document, DataSet, or InformationResource) in which</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the information represented by the Information Entity is reported.</span>
 <span class="nt">comments</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute identifies where information is reported, regardless of whether information</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">from that source was retrieved or curated and used in creating or assessing the</span>
@@ -619,7 +619,7 @@
 <span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationEntity</span>
 <span class="nt">domain_of</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationEntity</span>
-<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataSource</span>
 <span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>

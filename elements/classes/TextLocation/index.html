@@ -320,10 +320,10 @@
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
 <h1 id="class-text-location-textlocation">Class: Text Location (TextLocation)</h1>
-<p><em>A structure specifying the position or location of a passage of text within an information source.</em></p>
+<p><em>A structure specifying the position or location of a passage of text within a DataSource.</em></p>
 <h2 id="comments">Comments</h2>
 <ul>
-<li>TextLocation describes where a TextPassage occurs, rather than capturing the passage itself. It provides human-readable or machine-actionable location information to support retrieval, verification, and disambiguation of text within an information source.</li>
+<li>TextLocation describes where a TextPassage occurs, rather than capturing the passage itself. It provides human-readable or machine-actionable location information to support retrieval, verification, and disambiguation of text within a DataSource.</li>
 <li>Profiles may require one or more particular location properties according to the needs of the application and the kinds of sources being used. Use location_description for additional location details that cannot be expressed by the other properties.</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/class/TextLocation">sepio_linkml:class/TextLocation</a></p>
@@ -361,7 +361,7 @@
 <h3 id="direct-slots">Direct slots</h3>
 <p><a href="../../slots/section/">section</a> --&gt; <a href="../../types/String/">String</a> [0..1] <br/></p>
 <blockquote>
-<p>The named or numbered section of the information source containing the passage.</p>
+<p>The named or numbered section of the DataSource containing the passage.</p>
 </blockquote>
 <hr/>
 <p><a href="../../slots/page/">page</a> --&gt; <a href="../../types/String/">String</a> [0..1] <br/></p>
@@ -465,13 +465,12 @@
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TextLocation</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A structure specifying the position or location of a passage of text</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">within an information source.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">within a DataSource.</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Text Location</span>
 <span class="nt">comments</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TextLocation describes where a TextPassage occurs, rather than capturing the passage</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">itself. It provides human-readable or machine-actionable location information to</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">support retrieval, verification, and disambiguation of text within an information</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">source.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">support retrieval, verification, and disambiguation of text within a DataSource.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Profiles may require one or more particular location properties according to the</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">needs of the application and the kinds of sources being used. Use location_description</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">for additional location details that cannot be expressed by the other properties.</span>
@@ -481,8 +480,7 @@
 <span class="nt">attributes</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">section</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">section</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The named or numbered section of the information source containing</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the passage.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The named or numbered section of the DataSource containing the passage.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -604,13 +602,12 @@
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TextLocation</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A structure specifying the position or location of a passage of text</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">within an information source.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">within a DataSource.</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Text Location</span>
 <span class="nt">comments</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TextLocation describes where a TextPassage occurs, rather than capturing the passage</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">itself. It provides human-readable or machine-actionable location information to</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">support retrieval, verification, and disambiguation of text within an information</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">source.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">support retrieval, verification, and disambiguation of text within a DataSource.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Profiles may require one or more particular location properties according to the</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">needs of the application and the kinds of sources being used. Use location_description</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">for additional location details that cannot be expressed by the other properties.</span>
@@ -620,8 +617,7 @@
 <span class="nt">attributes</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">section</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">section</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The named or numbered section of the information source containing</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the passage.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The named or numbered section of the DataSource containing the passage.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>

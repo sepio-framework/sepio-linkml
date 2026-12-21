@@ -298,6 +298,80 @@ types:
     base: str
     uri: xsd:string
     repr: str
+  PartialDate:
+    name: PartialDate
+    definition_uri: https://w3id.org/sepio-model/PartialDate
+    description: A calendar year or year and month when the complete date is not known.
+    from_schema: https://w3id.org/sepio-model
+    typeof: string
+    base: str
+    uri: xsd:string
+    pattern: ^[0-9]{4}(-(0[1-9]|1[0-2]))?$
+enums:
+  AgentTypeEnum:
+    name: AgentTypeEnum
+    definition_uri: https://w3id.org/sepio-model/AgentTypeEnum
+    description: The high-level categories of autonomous actors represented in SEPIO.
+    from_schema: https://w3id.org/sepio-model
+    permissible_values:
+      person:
+        text: person
+        description: A human individual who can bear responsibility for an entity
+          or activity.
+      organization:
+        text: organization
+        description: A group of people organized to act collectively and bear responsibility
+          as an agent, such as an institution, association, company, or consortium.
+      software agent:
+        text: software agent
+        description: A computational agent, such as a software program or automated
+          pipeline, that performs actions or makes contributions for which it is represented
+          as a responsible actor.
+  DirectionEnum:
+    name: DirectionEnum
+    definition_uri: https://w3id.org/sepio-model/DirectionEnum
+    description: The direction of an assessment of the validity of a Proposition,
+      as expressed in a Statement or provided by the evidence interpreted together
+      in an EvidenceLine.
+    comments:
+    - Neutral denotes an explicit assessment, not the absence of an assessment. An
+      omitted direction value does not imply a neutral assessment.
+    from_schema: https://w3id.org/sepio-model
+    permissible_values:
+      supports:
+        text: supports
+        description: The assessment expressed by the Statement or the argument made
+          by the EvidenceLine favors the validity of the Proposition.
+      disputes:
+        text: disputes
+        description: The assessment expressed by the Statement or the argument made
+          by the EvidenceLine favors the invalidity of the Proposition.
+      neutral:
+        text: neutral
+        description: The assessment expressed by the Statement or the argument made
+          by the EvidenceLine was evaluated and determined to provide neither support
+          for nor dispute of the Proposition, including cases where conflicting or
+          insufficient evidence yields no net directional assessment.
+  LogicalOperatorEnum:
+    name: LogicalOperatorEnum
+    definition_uri: https://w3id.org/sepio-model/LogicalOperatorEnum
+    description: An operator that defines how listed Characteristic values are interpreted
+      as a criterion for membership in a StudyGroup.
+    from_schema: https://w3id.org/sepio-model
+    permissible_values:
+      AND:
+        text: AND
+        description: All of the listed values must be present among the characteristics
+          of a group member.
+      OR:
+        text: OR
+        description: At least one of the listed values must be present among the characteristics
+          of a group member; multiple listed values may be present.
+      NOT:
+        text: NOT
+        description: None of the listed values is permitted among the characteristics
+          of a group member. An individual exhibiting any listed value does not satisfy
+          this criterion.
 slots:
   entity__id:
     name: entity__id
@@ -336,6 +410,8 @@ slots:
     - A given real world entity - e.g. a genetic variant - may have many business
       identifiers defined by different systems, which can be captured in the "identifiers"
       property to indicate that they represent the same thing.
+    - Unprefixed accessions are also permitted. Profiles may require URIs or CURIEs
+      where appropriate.
     from_schema: https://w3id.org/sepio-model
     status: Informative
     slot_uri: sepio-model:identifiers
@@ -474,6 +550,9 @@ slots:
       by an agent.  Information about when a particular concrete encoding of this
       information was created (e.g. as a row in a table, or an object in a json document)
       would live in a RecordMetadata object attached to the Information Entity.
+    - 'Use the most precise known value: datetime for a date and time, date for a
+      complete calendar date, or PartialDate for a known year or year and month. Do
+      not invent missing date or time components.'
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:date_authored
@@ -481,13 +560,19 @@ slots:
     owner: InformationEntity
     domain_of:
     - InformationEntity
-    range: string
+    range: Any
     required: false
     multivalued: false
+    inlined: true
+    inlined_as_list: true
+    any_of:
+    - range: datetime
+    - range: date
+    - range: PartialDate
   informationEntity__specified_by:
     name: informationEntity__specified_by
-    description: A specification that describes all or part of the process that led
-      to creation of the Information Entity.
+    description: A Method specifying all or part of the process that led to creation
+      of the Information Entity.
     comments:
     - Examples - an experimental protocol or data analysis specification that describe
       how data were generated, or an evidence interpretation guideline that describes
@@ -503,20 +588,20 @@ slots:
     owner: InformationEntity
     domain_of:
     - InformationEntity
-    range: string
+    range: Method
     required: false
     multivalued: true
   informationEntity__supporting_methods:
     name: informationEntity__supporting_methods
-    description: Specific methods that were executed to directly or indirectly support
-      creation of the Information Entity.
+    description: A Method specifying a procedure that was executed to directly or
+      indirectly support creation of the Information Entity.
     comments:
     - These may include methods that directly produced the Information Entity, or
-      upstream/accessory methods that indirectly support creation of the Information
-      Entity - e.g. methods used to produce data that was interpreted as evidence
-      to generate a Statement of knowledge.
-    - This field captures terms representing specific INSTANCES of methods applied,
-      vs the 'supporting_method_types' attribute which captures TYPES of methods used.
+      upstream/accessory methods that indirectly support its creation, such as methods
+      used to produce data interpreted as evidence to generate a Statement.
+    - This attribute references specific Method objects, rather than the types of
+      methods used (supporting_method_types) or the actual executions of methods (Activity
+      objects).
     from_schema: https://w3id.org/sepio-model
     status: Informative
     slot_uri: sepio-model:supporting_methods
@@ -524,7 +609,7 @@ slots:
     owner: InformationEntity
     domain_of:
     - InformationEntity
-    range: string
+    range: Method
     required: false
     multivalued: true
   informationEntity__supporting_method_types:
@@ -533,10 +618,10 @@ slots:
       or indirectly support creation of the Information Entity.
     comments:
     - This field captures terms representing TYPES of methods applied, vs the 'specified_by'
-      or 'supporting_methods' attributes which capture specific INSTANCES of methods
-      used. These may include types of methods that directly produced the Information
-      Entity, or upstream/accessory methods that indirectly support creation of the
-      Information Entity.
+      or 'supporting_methods' attributes which reference specific Method objects.
+      These may include types of methods that directly produced the Information Entity,
+      or upstream/accessory methods that indirectly support creation of the Information
+      Entity.
     - Implementers should define a relevant source or set of method type codes/terms
       to use here, based on the needs of the domain or application.
     from_schema: https://w3id.org/sepio-model
@@ -567,8 +652,8 @@ slots:
     multivalued: true
   informationEntity__reported_in:
     name: informationEntity__reported_in
-    description: A document, dataset, or other resource in which the information represented
-      by the Information Entity is reported.
+    description: A DataSource (e.g. a Document, DataSet, or InformationResource) in
+      which the information represented by the Information Entity is reported.
     comments:
     - This attribute identifies where information is reported, regardless of whether
       information from that source was retrieved or curated and used in creating or
@@ -588,13 +673,13 @@ slots:
     owner: InformationEntity
     domain_of:
     - InformationEntity
-    range: string
+    range: DataSource
     required: false
     multivalued: true
   informationEntity__sources:
     name: informationEntity__sources
-    description: A source from which information was curated or retrieved and used
-      to obtain, generate, or assess the Information Entity.
+    description: A DataSource from which information was curated or retrieved and
+      used to obtain, generate, or assess the Information Entity.
     comments:
     - This attribute may identify sources from which the information represented by
       the Information Entity was obtained, or sources from which evidence used to
@@ -613,7 +698,7 @@ slots:
     owner: InformationEntity
     domain_of:
     - InformationEntity
-    range: string
+    range: DataSource
     required: false
     multivalued: true
   informationEntity__information_quality:
@@ -637,7 +722,7 @@ slots:
     - Implementers should define a relevant source of codes or terms to use here,
       based on the needs of the domain or application.
     from_schema: https://w3id.org/sepio-model
-    status: Informative
+    status: Draft
     slot_uri: sepio-model:information_quality
     alias: information_quality
     owner: InformationEntity
@@ -695,13 +780,13 @@ slots:
     name: method__urls
     description: The URL/web address from which the Method can be retrieved.
     from_schema: https://w3id.org/sepio-model
-    status: Informative
+    status: Draft
     slot_uri: sepio-model:urls
     alias: urls
     owner: Method
     domain_of:
     - Method
-    range: string
+    range: uri
     required: false
     multivalued: true
   document__subtype:
@@ -747,13 +832,16 @@ slots:
     owner: Document
     domain_of:
     - Document
-    range: string
+    range: uri
     required: false
     multivalued: true
   document__pmid:
     name: document__pmid
     description: A `PubMed unique identifier <https://en.wikipedia.org/wiki/PubMed#PubMed_identifier>`_
       for the document.
+    comments:
+    - Provide the bare numeric PMID, without a PMID prefix or URL. The identifier
+      must consist of digits and must not begin with zero.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:pmid
@@ -764,10 +852,14 @@ slots:
     range: string
     required: false
     multivalued: false
+    pattern: ^[1-9][0-9]*$
   document__doi:
     name: document__doi
     description: A `Digital Object Identifier <https://www.doi.org/the-identifier/what-is-a-doi/>_`
       for the document.
+    comments:
+    - 'Provide the bare DOI, without a doi: prefix or resolver URL. The pattern constrains
+      DOI syntax but does not establish that the DOI is registered or resolves.'
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:doi
@@ -778,6 +870,7 @@ slots:
     range: string
     required: false
     multivalued: false
+    pattern: ^10\.[0-9]+(\.[0-9]+)*/\S+$
   document__license:
     name: document__license
     description: A specific license that dictates legal permissions for how a document
@@ -819,7 +912,7 @@ slots:
     name: textPassage__text_location
     description: Information identifying where the passage occurs within its source.
     comments:
-    - Use the TextLocation structure to provide the location in the source identified
+    - Use the TextLocation structure to provide the location in the DataSource identified
       by reported_in. Profiles may require particular kinds of location information,
       such as section names or character offsets, to facilitate retrieval and verification
       of a passage.
@@ -837,13 +930,13 @@ slots:
     inlined_as_list: true
   textPassage__source_version:
     name: textPassage__source_version
-    description: The version of the source identified in the reported_in slot in which
-      the passage occurs.
+    description: The version of the DataSource identified in the reported_in slot
+      in which the passage occurs.
     comments:
-    - Use this slot when the information source identifier or object does not itself
-      identify the version or revision in which the passage occurs. Where the source
-      is already represented as a version-specific object, this information may be
-      redundant and can be omitted.
+    - Use this slot when the DataSource identifier or object does not itself identify
+      the version or revision in which the passage occurs. Where the source is already
+      represented as a version-specific object, this information may be redundant
+      and can be omitted.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:source_version
@@ -999,6 +1092,9 @@ slots:
     - This attribute may apply to version and distribution-level DataSet representations.
       It refers to when the data set was released, which may be different than when
       the data set was generated.
+    - 'Use the most precise known value: datetime for a date and time, date for a
+      complete calendar date, or PartialDate for a known year or year and month. Do
+      not invent missing date or time components.'
     from_schema: https://w3id.org/sepio-model
     status: Informative
     slot_uri: sepio-model:release_date
@@ -1006,9 +1102,15 @@ slots:
     owner: DataSet
     domain_of:
     - DataSet
-    range: string
+    range: Any
     required: false
     multivalued: false
+    inlined: true
+    inlined_as_list: true
+    any_of:
+    - range: datetime
+    - range: date
+    - range: PartialDate
   dataSet__version:
     name: dataSet__version
     description: The version of the DataSet, as assigned by its creator.
@@ -1182,11 +1284,14 @@ slots:
     inlined_as_list: true
   activity__date:
     name: activity__date
-    description: The date that the Activity was completed.
+    description: The date or date and time at which the Activity was completed.
     comments:
-    - By convention, populate this attribute with the date the activity was completed
-      (e.g.  in cases where the activity spans multiple days). The date SHOULD be
-      formatted as a date string in ISO format "YYYY-MM-DD".
+    - By convention, populate this attribute with the date or date and time at which
+      the Activity was completed (e.g. in cases where the activity spans multiple
+      days).
+    - 'Use the most precise known value: datetime for a date and time, date for a
+      complete calendar date, or PartialDate for a known year or year and month. Do
+      not invent missing date or time components.'
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:date
@@ -1194,9 +1299,15 @@ slots:
     owner: Activity
     domain_of:
     - Activity
-    range: date
+    range: Any
     required: false
     multivalued: false
+    inlined: true
+    inlined_as_list: true
+    any_of:
+    - range: datetime
+    - range: date
+    - range: PartialDate
   activity__performed_by:
     name: activity__performed_by
     description: An Agent who participated in executing the Activity.
@@ -1310,13 +1421,12 @@ slots:
     multivalued: false
   agent__subtype:
     name: agent__subtype
-    description: A specific type of agent the Agent object represents. Must be one
-      of {person, organization, software}
+    description: The type of Agent represented by the Agent object.
     comments:
-    - At present, there are no subclasses in the model representing the three high
-      level types of Agent (person, organization, or software). If it is determined
-      that there are enough unique properties that need to be defined for these subtypes,
-      separate classes may be defined in a future release.
+    - At present, there are no subclasses in the model representing the three high-level
+      types of Agent (person, organization, or software agent). If sufficiently distinct
+      properties need to be defined for these types, separate classes may be defined
+      in a future release.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:subtype
@@ -1324,7 +1434,7 @@ slots:
     owner: Agent
     domain_of:
     - Agent
-    range: string
+    range: AgentTypeEnum
     required: false
     multivalued: false
   agent__name:
@@ -1499,17 +1609,12 @@ slots:
     description: A term indicating whether the Statement supports, disputes, or remains
       neutral w.r.t. the validity of the Proposition it evaluates.
     comments:
-    - Statements put forth a Proposition that expresses some possible fact about the
-      world, and may provide an assessment of this proposition's validity (i.e. how
-      likely it is to be true or false based on evaluated evidence). The semantics
-      of the Proposition are captured in the 'subject',  'predicate', 'object', and
-      optional 'qualifier' attributes. An assessment of the Proposition's validity
-      can be captured using 'direction', 'strength', and 'score' attributes. The 'direction'  attribute
-      is used to indicate whether the Statement's Proposition is *supported* by the
-      agent's assessment (when evidence favors its validity), is *disputed* by the
-      agent's assessment (when evidence argues against its validity), or remains *neutral*
-      (when conflicting or insufficient evidence exists to assert one direction or
-      the other).  (Enumerated values = 'supports', 'disputes', 'neutral').
+    - Statements may assess the validity of their Proposition using direction, strength,
+      and score. The direction indicates whether the assessment supports or disputes
+      the Proposition, or explicitly yields neither support nor dispute. A neutral
+      assessment may result from conflicting or insufficient evidence after evaluation.
+      Omission of direction means that the direction of the assessment has not been
+      reported.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:direction
@@ -1517,7 +1622,7 @@ slots:
     owner: Statement
     domain_of:
     - Statement
-    range: string
+    range: DirectionEnum
     required: false
     multivalued: false
   statement__strength:
@@ -1610,12 +1715,10 @@ slots:
       of the Statement's proposition (e.g. 'sequence similarity evidence', 'in vitro
       assay evidence').
     comments:
-    - This contrasts with has_evidence and hasEvidenceLine attributes that describe
-      specific instances of evidence information, such as a particular data item,
-      study result, or prior assertions, etc. Where possible, data creators should
-      use terms from ontologies such as the Evidence and Conclusion Ontology (ECO)
-      to describe specific types of evidence (e.g. ECO:0000044 'sequence similarity
-      evidence').
+    - This contrasts with has_evidence and has_evidence_lines, which describe specific
+      instances of evidence or arguments. Where possible, use Coding objects to capture
+      terms from ontologies such as the Evidence and Conclusion Ontology (ECO), e.g.
+      ECO:0000044 for sequence similarity evidence.
     from_schema: https://w3id.org/sepio-model
     status: Informative
     slot_uri: sepio-model:has_evidence_of_types
@@ -1623,20 +1726,20 @@ slots:
     owner: Statement
     domain_of:
     - Statement
-    range: string
+    range: Coding
     required: false
     multivalued: true
+    inlined: true
+    inlined_as_list: true
   statement__has_evidence_lines:
     name: statement__has_evidence_lines
-    description: An evidence-based argument that supports or disputes the validity
-      of the proposition that a Statement assesses or puts forth as true. The strength
-      and direction of this argument (whether it supports or disputes  the proposition,
-      and how strongly) is based on an interpretation of one or more pieces of information
-      as evidence (i.e. 'Evidence Items').
+    description: An evidence-based argument that contributes to assessing the validity
+      of the Proposition that a Statement assesses or puts forth as true. Its direction
+      and strength, where applicable, are based on interpreting one or more EvidenceItems.
     comments:
     - Evidence Lines result from the interpretation of one or more pieces of information
       to build an argument for or against a particular Proposition. These arguments
-      have direction (supporting / disputing) and strength (e.g. strong, moderate,
+      have direction (supports, disputes, or neutral) and strength (e.g. strong, moderate,
       weak) relative to the Proposition they are evaluated against. For example, ExAC
       allele counts and frequency calculations for the BRCA2 c.8023A>G variant in
       different populations may be collectively assessed to provide an argument of
@@ -1658,22 +1761,18 @@ slots:
     multivalued: true
   statement__has_evidence:
     name: statement__has_evidence
-    description: A piece of information that represents or contributes to an argument
-      for or against the validity of the Proposition put forth in a Statement. This
-      is a shortcut relation that links a Statement directly to a piece of evidence
-      supporting it, bypassing the Evidence Line class when data creators do not utilize
-      an Evidence Line object.
+    description: An EvidenceItem that was evaluated in assessing the validity of the
+      Proposition put forth in a Statement. This is a shortcut relation that links
+      a Statement directly to evidence, bypassing the EvidenceLine class.
     comments:
-    - Evidence is any information that is interpreted in assessing the truth of  the
-      proposition a Statement puts forth as true or false.  A piece of information
-      only becomes evidence when it is interpreted in this way. Different types of
-      information entities can be used and cited as evidence, including direct observation
-      or measurement data, derived statistical calculations, data tables or figures
-      in a publication, conclusions/findings from a particular study, or prior assertions
-      of knowledge  that themselves are based on their own set of evidence.
-    - This is a shortcut relation that links a Statement directly to a piece of evidence
-      supporting it, bypassing the Evidence Line class - to be used when data creators
-      cannot or do not wish to create an Evidence Line object.
+    - EvidenceItems can represent different types of information, including measurements,
+      derived statistical values, study results, textual passages, and prior Statements.
+      A piece of information serves as evidence here only when it is interpreted in
+      assessing the validity of the Proposition, regardless of the direction of that
+      assessment.
+    - Use this shortcut when the implementing system does not represent EvidenceLine
+      objects. If only the DataSources from which evidence was obtained are known
+      or represented, use evidence_sources instead.
     from_schema: https://w3id.org/sepio-model
     status: Informative
     slot_uri: sepio-model:has_evidence
@@ -1681,13 +1780,13 @@ slots:
     owner: Statement
     domain_of:
     - Statement
-    range: InformationEntity
+    range: EvidenceItem
     required: false
     multivalued: true
   statement__evidence_sources:
     name: statement__evidence_sources
-    description: A source from which information was curated or retrieved and used
-      as evidence in generating or assessing the Statement.
+    description: A DataSource from which information was curated or retrieved and
+      used as evidence in generating or assessing the Statement.
     comments:
     - This is a shortcut property that directly links a Statement to sources of information
       actually used as evidence in assessing its Proposition, without requiring Evidence
@@ -1702,7 +1801,7 @@ slots:
     owner: Statement
     domain_of:
     - Statement
-    range: InformationEntity
+    range: DataSource
     required: false
     multivalued: true
   studyResult__focus:
@@ -1894,20 +1993,19 @@ slots:
     multivalued: false
   evidenceLine__has_evidence_items:
     name: evidenceLine__has_evidence_items
-    description: An individual piece of information that was evaluated as evidence
-      in building the argument represented by an Evidence Line.
+    description: An EvidenceItem that was evaluated as evidence in building the argument
+      represented by the Evidence Line.
     comments:
-    - A given Evidence Line may be supported by one or many individual evidence items.
-      What matters is that all evidence items in a given Evidence Line get collectively
-      assessed and assigned direction and strength  as a single argument for or against
-      a target proposition.
-    - "Different types and scales of information entity can serve as evidence (experimental\
-      \ measurements or observations, data tables or figures, images, prior assertions,\
-      \ etc.). Only when assessed as evidence do we consider the information to be\
-      \ an 'Evidence Item'.  For example, a piece of population frequency data about\
-      \ BRCA2 c.8023A>G  becomes an Evidence Item when it is assessed for the support\
-      \ it may offer for a target proposition (e.g. the prospect of the variant\u2019\
-      s pathogenicity)."
+    - A given Evidence Line may include one or many EvidenceItems. These are collectively
+      assessed and assigned direction and, where applicable, strength as a single
+      argument with respect to a target Proposition.
+    - Examples include a DataItem representing an experimental measurement or population
+      frequency, a StudyResult, a TextPassage, or a prior Statement. For example,
+      a DataItem containing population frequency data about a variant becomes evidence
+      when assessed for the support it may offer for the Proposition that the variant
+      is pathogenic.
+    - Use evidence_item_sources for DataSources from which relevant EvidenceItems
+      were obtained when individual items are not represented.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:has_evidence_items
@@ -1915,13 +2013,14 @@ slots:
     owner: EvidenceLine
     domain_of:
     - EvidenceLine
-    range: InformationEntity
+    range: EvidenceItem
     required: false
     multivalued: true
   evidenceLine__direction_of_evidence_provided:
     name: evidenceLine__direction_of_evidence_provided
-    description: The direction of support that the Evidence Line is determined to
-      provide toward its target Proposition (supports, disputes, neutral).
+    description: The direction of the evidence-based assessment that the Evidence
+      Line provides with respect to its target Proposition (supports, disputes, or
+      neutral).
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:direction_of_evidence_provided
@@ -1929,7 +2028,7 @@ slots:
     owner: EvidenceLine
     domain_of:
     - EvidenceLine
-    range: string
+    range: DirectionEnum
     required: false
     multivalued: false
   evidenceLine__strength_of_evidence_provided:
@@ -1972,16 +2071,14 @@ slots:
     multivalued: false
   evidenceLine__evidence_item_sources:
     name: evidenceLine__evidence_item_sources
-    description: A source from which information was curated or retrieved and evaluated
-      as evidence in building the Evidence Line.
+    description: A DataSource from which information was curated or retrieved and
+      evaluated as evidence in building the Evidence Line.
     comments:
-    - This is a shortcut relation that directly links an Evidence Line to sources
-      of its Evidence Items, without having to represent those Evidence Items directly.
-      Populate with the name or URI or CURIE of a source of information. Future work
-      will define a more formal framework for referencing information sources.
-    - A source referenced here provided information actually evaluated in constructing
-      the Evidence Line. Merely reporting an Evidence Item, without being used as
-      a source of that item for this Evidence Line, does not warrant a reference in
+    - This is a shortcut relation that directly links an Evidence Line to DataSources
+      of its EvidenceItems, without having to represent those EvidenceItems directly.
+    - A DataSource referenced here provided information actually evaluated in constructing
+      the Evidence Line. Merely reporting an EvidenceItem, without being used as a
+      source of that item for this Evidence Line, does not warrant a reference in
       this property.
     from_schema: https://w3id.org/sepio-model
     status: Informative
@@ -1990,7 +2087,7 @@ slots:
     owner: EvidenceLine
     domain_of:
     - EvidenceLine
-    range: string
+    range: DataSource
     required: false
     multivalued: true
   proposition__proposition_text:
@@ -2140,6 +2237,7 @@ slots:
     range: integer
     required: false
     multivalued: false
+    minimum_value: 0
   studyGroup__is_subset_of:
     name: studyGroup__is_subset_of
     description: A larger StudyGroup of which this StudyGroup represents a subset.
@@ -2155,8 +2253,8 @@ slots:
     multivalued: true
   studyGroup__characteristics:
     name: studyGroup__characteristics
-    description: A feature or role shared by all members of the StudyGroup, representing
-      a criterion for membership in the group.
+    description: Criteria for membership in the StudyGroup, expressed as features
+      or roles of group members, including required or excluded values.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:characteristics
@@ -2280,7 +2378,7 @@ slots:
     owner: Expression
     domain_of:
     - Expression
-    range: uriorcurie
+    range: uri
     required: false
     multivalued: false
   expression__system_version:
@@ -2336,8 +2434,7 @@ slots:
     multivalued: false
   textLocation__section:
     name: textLocation__section
-    description: The named or numbered section of the information source containing
-      the passage.
+    description: The named or numbered section of the DataSource containing the passage.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:section
@@ -2521,7 +2618,11 @@ slots:
     multivalued: true
   recordMetadata__date_record_created:
     name: recordMetadata__date_record_created
-    description: The date the record was initially created.
+    description: The date or date and time at which the record was initially created.
+    comments:
+    - 'Use the most precise known value: datetime for a date and time, date for a
+      complete calendar date, or PartialDate for a known year or year and month. Do
+      not invent missing date or time components.'
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:date_record_created
@@ -2529,9 +2630,15 @@ slots:
     owner: RecordMetadata
     domain_of:
     - RecordMetadata
-    range: string
+    range: Any
     required: false
     multivalued: false
+    inlined: true
+    inlined_as_list: true
+    any_of:
+    - range: datetime
+    - range: date
+    - range: PartialDate
   recordMetadata__contributions:
     name: recordMetadata__contributions
     description: Describes specific contributions made by a human or software agent
@@ -2563,8 +2670,10 @@ slots:
     multivalued: false
   characteristic__values:
     name: characteristic__values
-    description: The specific value(s) that the indicated trait or role  holds in
-      all population members (e.g. 'east asian', 'female', 'adolescent', 'cancer').
+    description: The specific value or values of the indicated trait or role that
+      define a criterion for group membership (e.g. east Asian, female, adolescent,
+      cancer). The value_operator specifies how the values are interpreted, including
+      values that must be absent.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:values
@@ -2577,13 +2686,15 @@ slots:
     multivalued: true
   characteristic__value_operator:
     name: characteristic__value_operator
-    description: An operation that defines how to logically interpret a set of more
-      than one Characteristic value ('AND', 'OR', 'NOT').
+    description: A logical operator defining how the listed Characteristic values
+      are interpreted as a criterion for StudyGroup membership.
     comments:
-    - An 'AND' operator indicates that an individual exhibits all of the characteristic
-      values listed.  An 'OR' operator indicates the individual exhibits one or more
-      of the characteristic values listed. A 'NOT' indicates that the individual does
-      not exhibit the characteristic value or values listed.
+    - 'AND requires all listed values to be present among the characteristics of a
+      group member. OR requires at least one listed value to be present. NOT excludes
+      the listed value or values: none of them is permitted among the characteristics
+      of a group member.'
+    - If value_operator is omitted, SEPIO Core does not prescribe an implicit operator;
+      a profile or application may document its convention.
     from_schema: https://w3id.org/sepio-model
     status: Informative
     slot_uri: sepio-model:value_operator
@@ -2591,7 +2702,7 @@ slots:
     owner: Characteristic
     domain_of:
     - Characteristic
-    range: string
+    range: LogicalOperatorEnum
     required: false
     multivalued: false
   InformationResource_id:
@@ -2723,6 +2834,8 @@ classes:
         - A given real world entity - e.g. a genetic variant - may have many business
           identifiers defined by different systems, which can be captured in the "identifiers"
           property to indicate that they represent the same thing.
+        - Unprefixed accessions are also permitted. Profiles may require URIs or CURIEs
+          where appropriate.
         status: Informative
         range: string
         required: false
@@ -2773,6 +2886,74 @@ classes:
         required: false
         multivalued: true
     class_uri: sepio-model:Entity
+  EvidenceItem:
+    name: EvidenceItem
+    definition_uri: https://w3id.org/sepio-model/EvidenceItem
+    description: A discrete piece of information that can be interpreted as evidence
+      in assessing the validity of a Proposition.
+    title: Evidence Item
+    comments:
+    - Membership in this mixin indicates that instances of a class can be used as
+      evidence. A particular item serves as evidence when it is actually evaluated
+      in the context of an EvidenceLine or Statement; membership alone does not establish
+      its evidential role.
+    - Documents, DataSets, and InformationResources are generally too expansive to
+      serve as discrete EvidenceItems themselves. They may provide access to many
+      distinct information items, only one or a few of which are relevant evidence
+      for a particular Proposition. In SEPIO Core these entities are modeled as DataSources
+      from which specific EvidenceItems are curated or retrieved, rather than as EvidenceItems
+      in their entirety.
+    - Profiles may introduce additional classes that implement this mixin where their
+      instances represent appropriately scoped items of information that can be evaluated
+      as evidence.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    is_a: Entity
+    abstract: true
+    mixin: true
+    slots:
+    - entity__id
+    - entity__identifiers
+    - entity__type
+    - entity__label
+    - entity__alternative_labels
+    - entity__description
+    - entity__extensions
+    class_uri: sepio-model:EvidenceItem
+  DataSource:
+    name: DataSource
+    definition_uri: https://w3id.org/sepio-model/DataSource
+    description: An entity from which information can be retrieved, extracted, or
+      curated for use in another system or collection of information.
+    title: Data Source
+    comments:
+    - Data is used here in its informatic sense, encompassing textual content, structured
+      records, scientific Data, knowledge claims, and associated metadata.
+    - A DataSource may be an InformationEntity whose content is directly accessed
+      (e.g. a  Document, or DataSet), or a larger system such as an InformationResource
+      through which content is made available.
+    - DataSources may be used to obtain EvidenceItems, but they need not themselves
+      be evidence items. A DataSource often provides many items of information, only
+      a small subset of which is relevant to a particular evidence assessment.
+    - Membership in this mixin indicates that instances can serve as DataSources.
+      It does not establish that information from a particular instance was actually
+      used. The semantics of the slot referencing it distinguish where information
+      is reported from where it was actually curated or retrieved and used. Profiles
+      may add other suitable member classes.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    is_a: Entity
+    abstract: true
+    mixin: true
+    slots:
+    - entity__id
+    - entity__identifiers
+    - entity__type
+    - entity__label
+    - entity__alternative_labels
+    - entity__description
+    - entity__extensions
+    class_uri: sepio-model:DataSource
   InformationEntity:
     name: InformationEntity
     definition_uri: https://w3id.org/sepio-model/InformationEntity
@@ -2849,14 +3030,21 @@ classes:
           encoding of this information was created (e.g. as a row in a table, or an
           object in a json document) would live in a RecordMetadata object attached
           to the Information Entity.
+        - 'Use the most precise known value: datetime for a date and time, date for
+          a complete calendar date, or PartialDate for a known year or year and month.
+          Do not invent missing date or time components.'
         status: Draft
-        range: string
+        range: Any
         required: false
         multivalued: false
+        any_of:
+        - range: datetime
+        - range: date
+        - range: PartialDate
       specified_by:
         name: specified_by
-        description: A specification that describes all or part of the process that
-          led to creation of the Information Entity.
+        description: A Method specifying all or part of the process that led to creation
+          of the Information Entity.
         comments:
         - Examples - an experimental protocol or data analysis specification that
           describe how data were generated, or an evidence interpretation guideline
@@ -2867,23 +3055,22 @@ classes:
           cpz1.1045) - as opposed to reporting a *type* of method applied (e.g. "Transmission
           Electron Microscopy").
         status: Draft
-        range: string
+        range: Method
         required: false
         multivalued: true
       supporting_methods:
         name: supporting_methods
-        description: Specific methods that were executed to directly or indirectly
-          support creation of the Information Entity.
+        description: A Method specifying a procedure that was executed to directly
+          or indirectly support creation of the Information Entity.
         comments:
         - These may include methods that directly produced the Information Entity,
-          or upstream/accessory methods that indirectly support creation of the Information
-          Entity - e.g. methods used to produce data that was interpreted as evidence
-          to generate a Statement of knowledge.
-        - This field captures terms representing specific INSTANCES of methods applied,
-          vs the 'supporting_method_types' attribute which captures TYPES of methods
-          used.
+          or upstream/accessory methods that indirectly support its creation, such
+          as methods used to produce data interpreted as evidence to generate a Statement.
+        - This attribute references specific Method objects, rather than the types
+          of methods used (supporting_method_types) or the actual executions of methods
+          (Activity objects).
         status: Informative
-        range: string
+        range: Method
         required: false
         multivalued: true
       supporting_method_types:
@@ -2892,10 +3079,10 @@ classes:
           or indirectly support creation of the Information Entity.
         comments:
         - This field captures terms representing TYPES of methods applied, vs the
-          'specified_by' or 'supporting_methods' attributes which capture specific
-          INSTANCES of methods used. These may include types of methods that directly
-          produced the Information Entity, or upstream/accessory methods that indirectly
-          support creation of the Information Entity.
+          'specified_by' or 'supporting_methods' attributes which reference specific
+          Method objects. These may include types of methods that directly produced
+          the Information Entity, or upstream/accessory methods that indirectly support
+          creation of the Information Entity.
         - Implementers should define a relevant source or set of method type codes/terms
           to use here, based on the needs of the domain or application.
         status: Informative
@@ -2912,8 +3099,8 @@ classes:
         multivalued: true
       reported_in:
         name: reported_in
-        description: A document, dataset, or other resource in which the information
-          represented by the Information Entity is reported.
+        description: A DataSource (e.g. a Document, DataSet, or InformationResource)
+          in which the information represented by the Information Entity is reported.
         comments:
         - This attribute identifies where information is reported, regardless of whether
           information from that source was retrieved or curated and used in creating
@@ -2928,13 +3115,13 @@ classes:
           used. A source that both reports the information and was used may be captured
           in both reported_in and the appropriate source property.
         status: Draft
-        range: string
+        range: DataSource
         required: false
         multivalued: true
       sources:
         name: sources
-        description: A source from which information was curated or retrieved and
-          used to obtain, generate, or assess the Information Entity.
+        description: A DataSource from which information was curated or retrieved
+          and used to obtain, generate, or assess the Information Entity.
         comments:
         - This attribute may identify sources from which the information represented
           by the Information Entity was obtained, or sources from which evidence used
@@ -2947,7 +3134,7 @@ classes:
         - For a Statement, use evidence_sources when it is known that a source provided
           information used as evidence in generating or assessing the Statement.
         status: Draft
-        range: string
+        range: DataSource
         required: false
         multivalued: true
       information_quality:
@@ -2970,7 +3157,7 @@ classes:
           Assertions, the relevance and abundance of supporting evidence.
         - Implementers should define a relevant source of codes or terms to use here,
           based on the needs of the domain or application.
-        status: Informative
+        status: Draft
         range: Coding
         required: false
         multivalued: false
@@ -3039,8 +3226,8 @@ classes:
       urls:
         name: urls
         description: The URL/web address from which the Method can be retrieved.
-        status: Informative
-        range: string
+        status: Draft
+        range: uri
         required: false
         multivalued: true
     class_uri: sepio-model:Method
@@ -3058,6 +3245,8 @@ classes:
     from_schema: https://w3id.org/sepio-model
     status: Draft
     is_a: InformationEntity
+    mixins:
+    - DataSource
     slots:
     - entity__id
     - entity__identifiers
@@ -3108,25 +3297,34 @@ classes:
         description: One or more URLs from which the content of the Document can be
           retrieved.
         status: Draft
-        range: string
+        range: uri
         required: false
         multivalued: true
       pmid:
         name: pmid
         description: A `PubMed unique identifier <https://en.wikipedia.org/wiki/PubMed#PubMed_identifier>`_
           for the document.
+        comments:
+        - Provide the bare numeric PMID, without a PMID prefix or URL. The identifier
+          must consist of digits and must not begin with zero.
         status: Draft
         range: string
         required: false
         multivalued: false
+        pattern: ^[1-9][0-9]*$
       doi:
         name: doi
         description: A `Digital Object Identifier <https://www.doi.org/the-identifier/what-is-a-doi/>_`
           for the document.
+        comments:
+        - 'Provide the bare DOI, without a doi: prefix or resolver URL. The pattern
+          constrains DOI syntax but does not establish that the DOI is registered
+          or resolves.'
         status: Draft
         range: string
         required: false
         multivalued: false
+        pattern: ^10\.[0-9]+(\.[0-9]+)*/\S+$
       license:
         name: license
         description: A specific license that dictates legal permissions for how a
@@ -3145,7 +3343,7 @@ classes:
     name: TextPassage
     definition_uri: https://w3id.org/sepio-model/TextPassage
     description: An Information Entity representing a bounded sequence of characters
-      reproduced from a textual information source.
+      reproduced from the source text.
     title: Text Passage
     comments:
     - A TextPassage represents the textual expression of information as a sequence
@@ -3164,23 +3362,26 @@ classes:
       or Statements. Evidence direction and strength are assessed in the context of
       the EvidenceLine or Statement that uses the passage as evidence, rather than
       being intrinsic properties of the passage.
-    - The inherited reported_in slot identifies the information source containing
-      the passage. The  inherited contributions and associated Activity properties
-      can capture the agents, methods, and dates involved in extracting, selecting,
-      or verifying the passage.
+    - The inherited reported_in slot identifies the DataSource containing the passage;
+      sources can identify a DataSource actually used to obtain it. The inherited
+      contributions and associated Activity properties can capture the agents, methods,
+      and dates involved in extracting, selecting, or verifying the passage.
     - The inherited date_authored slot refers to when the original textual content
       was authored, if known, rather than when a curator or software agent extracted
       it. Use record_metadata for provenance specific to the data record encoding
       the TextPassage.
     - Implementers should generally identify a particular occurrence of text in a
-      particular source and version as a TextPassage. Identical text occurring in
-      different sources may be represented by distinct TextPassage objects to preserve
-      their provenance. Where more than one source is reported, ensure that any text_location
-      or source_version information unambiguously pertains to the intended source;
-      profiles may constrain this to a single source where appropriate.
+      particular DataSource and version as a TextPassage. Identical text occurring
+      in different DataSources may be represented by distinct TextPassage objects
+      to preserve their provenance. Where reported_in references more than one DataSource,
+      ensure that any text_location or source_version information unambiguously pertains
+      to the intended DataSource; profiles may constrain reported_in to a single DataSource
+      where appropriate.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     is_a: InformationEntity
+    mixins:
+    - EvidenceItem
     slots:
     - entity__id
     - entity__identifiers
@@ -3220,23 +3421,23 @@ classes:
         name: text_location
         description: Information identifying where the passage occurs within its source.
         comments:
-        - Use the TextLocation structure to provide the location in the source identified
-          by reported_in. Profiles may require particular kinds of location information,
-          such as section names or character offsets, to facilitate retrieval and
-          verification of a passage.
+        - Use the TextLocation structure to provide the location in the DataSource
+          identified by reported_in. Profiles may require particular kinds of location
+          information, such as section names or character offsets, to facilitate retrieval
+          and verification of a passage.
         status: Draft
         range: TextLocation
         required: false
         multivalued: false
       source_version:
         name: source_version
-        description: The version of the source identified in the reported_in slot
+        description: The version of the DataSource identified in the reported_in slot
           in which the passage occurs.
         comments:
-        - Use this slot when the information source identifier or object does not
-          itself identify the version or revision in which the passage occurs. Where
-          the source is already represented as a version-specific object, this information
-          may be redundant and can be omitted.
+        - Use this slot when the DataSource identifier or object does not itself identify
+          the version or revision in which the passage occurs. Where the source is
+          already represented as a version-specific object, this information may be
+          redundant and can be omitted.
         status: Draft
         range: string
         required: false
@@ -3256,6 +3457,8 @@ classes:
     from_schema: https://w3id.org/sepio-model
     status: Informative
     is_a: InformationEntity
+    mixins:
+    - EvidenceItem
     slots:
     - entity__id
     - entity__identifiers
@@ -3378,6 +3581,8 @@ classes:
     from_schema: https://w3id.org/sepio-model
     status: Draft
     is_a: InformationEntity
+    mixins:
+    - DataSource
     slots:
     - entity__id
     - entity__identifiers
@@ -3423,10 +3628,17 @@ classes:
         - This attribute may apply to version and distribution-level DataSet representations.
           It refers to when the data set was released, which may be different than
           when the data set was generated.
+        - 'Use the most precise known value: datetime for a date and time, date for
+          a complete calendar date, or PartialDate for a known year or year and month.
+          Do not invent missing date or time components.'
         status: Informative
-        range: string
+        range: Any
         required: false
         multivalued: false
+        any_of:
+        - range: datetime
+        - range: date
+        - range: PartialDate
       version:
         name: version
         description: The version of the DataSet, as assigned by its creator.
@@ -3470,12 +3682,14 @@ classes:
     - An InformationResource is distinct from the DataSets or other InformationEntities
       whose content it makes available, and from the Agents responsible for its maintenance
       and operation.
-    - InformationResources may serve as sources from which evidence items are obtained
+    - InformationResources may serve as DataSources from which EvidenceItems are obtained
       through manual curation or automated retrieval and ingest activities, but are
-      generally too expansive to serve as discrete evidence items themselves.
+      generally too expansive to serve as discrete EvidenceItems themselves.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     is_a: Entity
+    mixins:
+    - DataSource
     slots:
     - entity__identifiers
     - entity__type
@@ -3647,15 +3861,22 @@ classes:
         multivalued: false
       date:
         name: date
-        description: The date that the Activity was completed.
+        description: The date or date and time at which the Activity was completed.
         comments:
-        - By convention, populate this attribute with the date the activity was completed
-          (e.g.  in cases where the activity spans multiple days). The date SHOULD
-          be formatted as a date string in ISO format "YYYY-MM-DD".
+        - By convention, populate this attribute with the date or date and time at
+          which the Activity was completed (e.g. in cases where the activity spans
+          multiple days).
+        - 'Use the most precise known value: datetime for a date and time, date for
+          a complete calendar date, or PartialDate for a known year or year and month.
+          Do not invent missing date or time components.'
         status: Draft
-        range: date
+        range: Any
         required: false
         multivalued: false
+        any_of:
+        - range: datetime
+        - range: date
+        - range: PartialDate
       performed_by:
         name: performed_by
         description: An Agent who participated in executing the Activity.
@@ -3793,15 +4014,14 @@ classes:
     attributes:
       subtype:
         name: subtype
-        description: A specific type of agent the Agent object represents. Must be
-          one of {person, organization, software}
+        description: The type of Agent represented by the Agent object.
         comments:
         - At present, there are no subclasses in the model representing the three
-          high level types of Agent (person, organization, or software). If it is
-          determined that there are enough unique properties that need to be defined
-          for these subtypes, separate classes may be defined in a future release.
+          high-level types of Agent (person, organization, or software agent). If
+          sufficiently distinct properties need to be defined for these types, separate
+          classes may be defined in a future release.
         status: Draft
-        range: string
+        range: AgentTypeEnum
         required: false
         multivalued: false
       name:
@@ -3846,6 +4066,8 @@ classes:
     from_schema: https://w3id.org/sepio-model
     status: Draft
     is_a: InformationEntity
+    mixins:
+    - EvidenceItem
     slots:
     - entity__id
     - entity__identifiers
@@ -4000,20 +4222,14 @@ classes:
         description: A term indicating whether the Statement supports, disputes, or
           remains neutral w.r.t. the validity of the Proposition it evaluates.
         comments:
-        - Statements put forth a Proposition that expresses some possible fact about
-          the world, and may provide an assessment of this proposition's validity
-          (i.e. how likely it is to be true or false based on evaluated evidence).
-          The semantics of the Proposition are captured in the 'subject',  'predicate',
-          'object', and optional 'qualifier' attributes. An assessment of the Proposition's
-          validity can be captured using 'direction', 'strength', and 'score' attributes.
-          The 'direction'  attribute is used to indicate whether the Statement's Proposition
-          is *supported* by the agent's assessment (when evidence favors its validity),
-          is *disputed* by the agent's assessment (when evidence argues against its
-          validity), or remains *neutral* (when conflicting or insufficient evidence
-          exists to assert one direction or the other).  (Enumerated values = 'supports',
-          'disputes', 'neutral').
+        - Statements may assess the validity of their Proposition using direction,
+          strength, and score. The direction indicates whether the assessment supports
+          or disputes the Proposition, or explicitly yields neither support nor dispute.
+          A neutral assessment may result from conflicting or insufficient evidence
+          after evaluation. Omission of direction means that the direction of the
+          assessment has not been reported.
         status: Draft
-        range: string
+        range: DirectionEnum
         required: false
         multivalued: false
       strength:
@@ -4088,32 +4304,29 @@ classes:
           of the Statement's proposition (e.g. 'sequence similarity evidence', 'in
           vitro assay evidence').
         comments:
-        - This contrasts with has_evidence and hasEvidenceLine attributes that describe
-          specific instances of evidence information, such as a particular data item,
-          study result, or prior assertions, etc. Where possible, data creators should
-          use terms from ontologies such as the Evidence and Conclusion Ontology (ECO)
-          to describe specific types of evidence (e.g. ECO:0000044 'sequence similarity
-          evidence').
+        - This contrasts with has_evidence and has_evidence_lines, which describe
+          specific instances of evidence or arguments. Where possible, use Coding
+          objects to capture terms from ontologies such as the Evidence and Conclusion
+          Ontology (ECO), e.g. ECO:0000044 for sequence similarity evidence.
         status: Informative
-        range: string
+        range: Coding
         required: false
         multivalued: true
       has_evidence_lines:
         name: has_evidence_lines
-        description: An evidence-based argument that supports or disputes the validity
-          of the proposition that a Statement assesses or puts forth as true. The
-          strength and direction of this argument (whether it supports or disputes  the
-          proposition, and how strongly) is based on an interpretation of one or more
-          pieces of information as evidence (i.e. 'Evidence Items').
+        description: An evidence-based argument that contributes to assessing the
+          validity of the Proposition that a Statement assesses or puts forth as true.
+          Its direction and strength, where applicable, are based on interpreting
+          one or more EvidenceItems.
         comments:
         - Evidence Lines result from the interpretation of one or more pieces of information
           to build an argument for or against a particular Proposition. These arguments
-          have direction (supporting / disputing) and strength (e.g. strong, moderate,
-          weak) relative to the Proposition they are evaluated against. For example,
-          ExAC allele counts and frequency calculations for the BRCA2 c.8023A>G variant
-          in different populations may be collectively assessed to provide an argument
-          of 'moderate' strength in 'support of' a proposition that the variant is
-          pathogenic for breast cancer.
+          have direction (supports, disputes, or neutral) and strength (e.g. strong,
+          moderate, weak) relative to the Proposition they are evaluated against.
+          For example, ExAC allele counts and frequency calculations for the BRCA2
+          c.8023A>G variant in different populations may be collectively assessed
+          to provide an argument of 'moderate' strength in 'support of' a proposition
+          that the variant is pathogenic for breast cancer.
         - Evidence Lines are useful in cases where a data provider wants to describe
           in detail how information was  assessed as evidence to generate and score
           different arguments for or against a Statement's proposition. Evidence Lines
@@ -4124,31 +4337,27 @@ classes:
         multivalued: true
       has_evidence:
         name: has_evidence
-        description: A piece of information that represents or contributes to an argument
-          for or against the validity of the Proposition put forth in a Statement.
-          This is a shortcut relation that links a Statement directly to a piece of
-          evidence supporting it, bypassing the Evidence Line class when data creators
-          do not utilize an Evidence Line object.
+        description: An EvidenceItem that was evaluated in assessing the validity
+          of the Proposition put forth in a Statement. This is a shortcut relation
+          that links a Statement directly to evidence, bypassing the EvidenceLine
+          class.
         comments:
-        - Evidence is any information that is interpreted in assessing the truth of  the
-          proposition a Statement puts forth as true or false.  A piece of information
-          only becomes evidence when it is interpreted in this way. Different types
-          of information entities can be used and cited as evidence, including direct
-          observation or measurement data, derived statistical calculations, data
-          tables or figures in a publication, conclusions/findings from a particular
-          study, or prior assertions of knowledge  that themselves are based on their
-          own set of evidence.
-        - This is a shortcut relation that links a Statement directly to a piece of
-          evidence supporting it, bypassing the Evidence Line class - to be used when
-          data creators cannot or do not wish to create an Evidence Line object.
+        - EvidenceItems can represent different types of information, including measurements,
+          derived statistical values, study results, textual passages, and prior Statements.
+          A piece of information serves as evidence here only when it is interpreted
+          in assessing the validity of the Proposition, regardless of the direction
+          of that assessment.
+        - Use this shortcut when the implementing system does not represent EvidenceLine
+          objects. If only the DataSources from which evidence was obtained are known
+          or represented, use evidence_sources instead.
         status: Informative
-        range: InformationEntity
+        range: EvidenceItem
         required: false
         multivalued: true
       evidence_sources:
         name: evidence_sources
-        description: A source from which information was curated or retrieved and
-          used as evidence in generating or assessing the Statement.
+        description: A DataSource from which information was curated or retrieved
+          and used as evidence in generating or assessing the Statement.
         comments:
         - This is a shortcut property that directly links a Statement to sources of
           information actually used as evidence in assessing its Proposition, without
@@ -4157,7 +4366,7 @@ classes:
           evidence evaluated as providing neither support nor dispute. Use reported_in
           for a source that merely reports the information expressed by the Statement.
           A source may be captured in both properties if it fulfills both roles.
-        range: InformationEntity
+        range: DataSource
         required: false
         multivalued: true
     class_uri: sepio-model:Statement
@@ -4193,6 +4402,8 @@ classes:
     from_schema: https://w3id.org/sepio-model
     status: Draft
     is_a: InformationEntity
+    mixins:
+    - EvidenceItem
     slots:
     - entity__id
     - entity__identifiers
@@ -4331,13 +4542,13 @@ classes:
     comments:
     - Evidence Lines are used to capture various pieces of information (i.e. 'evidence
       items') that are assessed together as an argument for or against some 'target
-      proposition' - and to report the direction (supports or disputes) and strength
-      (e.g. strong, moderate, weak) that the argument is determined to make. For example,
-      the various allele counts and population frequency calculations for the BRCA2
-      c.8023A>G variant in the ExAC database are evidence items that may be collectively
-      assessed to build an EvidenceLine making an argument of 'moderate' strength
-      that 'supports' a target proposition that the variant is pathogenic for Breast
-      Cancer.
+      proposition' - and to report the direction (supports, disputes, or neutral)
+      and strength (e.g. strong, moderate, weak) of the resulting assessment. For
+      example, the various allele counts and population frequency calculations for
+      the BRCA2 c.8023A>G variant in the ExAC database are evidence items that may
+      be collectively assessed to build an EvidenceLine making an argument of 'moderate'
+      strength that 'supports' a target proposition that the variant is pathogenic
+      for Breast Cancer.
     - Evidence Lines are flexible with respect to the granularity of arguments they
       support, and the scope of evidence items they can collectively assess. Narrow
       scoping will bucket available evidence into many, fine-grained Evidence Lines
@@ -4436,30 +4647,30 @@ classes:
         multivalued: false
       has_evidence_items:
         name: has_evidence_items
-        description: An individual piece of information that was evaluated as evidence
-          in building the argument represented by an Evidence Line.
+        description: An EvidenceItem that was evaluated as evidence in building the
+          argument represented by the Evidence Line.
         comments:
-        - A given Evidence Line may be supported by one or many individual evidence
-          items. What matters is that all evidence items in a given Evidence Line
-          get collectively assessed and assigned direction and strength  as a single
-          argument for or against a target proposition.
-        - "Different types and scales of information entity can serve as evidence\
-          \ (experimental measurements or observations, data tables or figures, images,\
-          \ prior assertions, etc.). Only when assessed as evidence do we consider\
-          \ the information to be an 'Evidence Item'.  For example, a piece of population\
-          \ frequency data about BRCA2 c.8023A>G  becomes an Evidence Item when it\
-          \ is assessed for the support it may offer for a target proposition (e.g.\
-          \ the prospect of the variant\u2019s pathogenicity)."
+        - A given Evidence Line may include one or many EvidenceItems. These are collectively
+          assessed and assigned direction and, where applicable, strength as a single
+          argument with respect to a target Proposition.
+        - Examples include a DataItem representing an experimental measurement or
+          population frequency, a StudyResult, a TextPassage, or a prior Statement.
+          For example, a DataItem containing population frequency data about a variant
+          becomes evidence when assessed for the support it may offer for the Proposition
+          that the variant is pathogenic.
+        - Use evidence_item_sources for DataSources from which relevant EvidenceItems
+          were obtained when individual items are not represented.
         status: Draft
-        range: InformationEntity
+        range: EvidenceItem
         required: false
         multivalued: true
       direction_of_evidence_provided:
         name: direction_of_evidence_provided
-        description: The direction of support that the Evidence Line is determined
-          to provide toward its target Proposition (supports, disputes, neutral).
+        description: The direction of the evidence-based assessment that the Evidence
+          Line provides with respect to its target Proposition (supports, disputes,
+          or neutral).
         status: Draft
-        range: string
+        range: DirectionEnum
         required: false
         multivalued: false
       strength_of_evidence_provided:
@@ -4491,20 +4702,17 @@ classes:
         multivalued: false
       evidence_item_sources:
         name: evidence_item_sources
-        description: A source from which information was curated or retrieved and
-          evaluated as evidence in building the Evidence Line.
+        description: A DataSource from which information was curated or retrieved
+          and evaluated as evidence in building the Evidence Line.
         comments:
-        - This is a shortcut relation that directly links an Evidence Line to sources
-          of its Evidence Items, without having to represent those Evidence Items
-          directly. Populate with the name or URI or CURIE of a source of information.
-          Future work will define a more formal framework for referencing information
-          sources.
-        - A source referenced here provided information actually evaluated in constructing
-          the Evidence Line. Merely reporting an Evidence Item, without being used
-          as a source of that item for this Evidence Line, does not warrant a reference
-          in this property.
+        - This is a shortcut relation that directly links an Evidence Line to DataSources
+          of its EvidenceItems, without having to represent those EvidenceItems directly.
+        - A DataSource referenced here provided information actually evaluated in
+          constructing the Evidence Line. Merely reporting an EvidenceItem, without
+          being used as a source of that item for this Evidence Line, does not warrant
+          a reference in this property.
         status: Informative
-        range: string
+        range: DataSource
         required: false
         multivalued: true
     class_uri: sepio-model:EvidenceLine
@@ -4678,6 +4886,7 @@ classes:
         range: integer
         required: false
         multivalued: false
+        minimum_value: 0
       is_subset_of:
         name: is_subset_of
         description: A larger StudyGroup of which this StudyGroup represents a subset.
@@ -4687,8 +4896,8 @@ classes:
         multivalued: true
       characteristics:
         name: characteristics
-        description: A feature or role shared by all members of the StudyGroup, representing
-          a criterion for membership in the group.
+        description: Criteria for membership in the StudyGroup, expressed as features
+          or roles of group members, including required or excluded values.
         status: Draft
         range: Characteristic
         required: false
@@ -4839,7 +5048,7 @@ classes:
       system_url:
         name: system_url
         description: A URL for the nomenclature system
-        range: uriorcurie
+        range: uri
         required: false
         multivalued: false
       system_version:
@@ -4895,13 +5104,12 @@ classes:
     name: TextLocation
     definition_uri: https://w3id.org/sepio-model/TextLocation
     description: A structure specifying the position or location of a passage of text
-      within an information source.
+      within a DataSource.
     title: Text Location
     comments:
     - TextLocation describes where a TextPassage occurs, rather than capturing the
       passage itself. It provides human-readable or machine-actionable location information
-      to support retrieval, verification, and disambiguation of text within an information
-      source.
+      to support retrieval, verification, and disambiguation of text within a DataSource.
     - Profiles may require one or more particular location properties according to
       the needs of the application and the kinds of sources being used. Use location_description
       for additional location details that cannot be expressed by the other properties.
@@ -4920,8 +5128,8 @@ classes:
     attributes:
       section:
         name: section
-        description: The named or numbered section of the information source containing
-          the passage.
+        description: The named or numbered section of the DataSource containing the
+          passage.
         status: Draft
         range: string
         required: false
@@ -5068,11 +5276,19 @@ classes:
         multivalued: true
       date_record_created:
         name: date_record_created
-        description: The date the record was initially created.
+        description: The date or date and time at which the record was initially created.
+        comments:
+        - 'Use the most precise known value: datetime for a date and time, date for
+          a complete calendar date, or PartialDate for a known year or year and month.
+          Do not invent missing date or time components.'
         status: Draft
-        range: string
+        range: Any
         required: false
         multivalued: false
+        any_of:
+        - range: datetime
+        - range: date
+        - range: PartialDate
       contributions:
         name: contributions
         description: Describes specific contributions made by a human or software
@@ -5113,28 +5329,42 @@ classes:
         multivalued: false
       values:
         name: values
-        description: The specific value(s) that the indicated trait or role  holds
-          in all population members (e.g. 'east asian', 'female', 'adolescent', 'cancer').
+        description: The specific value or values of the indicated trait or role that
+          define a criterion for group membership (e.g. east Asian, female, adolescent,
+          cancer). The value_operator specifies how the values are interpreted, including
+          values that must be absent.
         status: Draft
         range: string
         required: true
         multivalued: true
       value_operator:
         name: value_operator
-        description: An operation that defines how to logically interpret a set of
-          more than one Characteristic value ('AND', 'OR', 'NOT').
+        description: A logical operator defining how the listed Characteristic values
+          are interpreted as a criterion for StudyGroup membership.
         comments:
-        - An 'AND' operator indicates that an individual exhibits all of the characteristic
-          values listed.  An 'OR' operator indicates the individual exhibits one or
-          more of the characteristic values listed. A 'NOT' indicates that the individual
-          does not exhibit the characteristic value or values listed.
+        - 'AND requires all listed values to be present among the characteristics
+          of a group member. OR requires at least one listed value to be present.
+          NOT excludes the listed value or values: none of them is permitted among
+          the characteristics of a group member.'
+        - If value_operator is omitted, SEPIO Core does not prescribe an implicit
+          operator; a profile or application may document its convention.
         status: Informative
-        range: string
+        range: LogicalOperatorEnum
         required: false
         multivalued: false
     class_uri: sepio-model:Characteristic
+  Any:
+    name: Any
+    definition_uri: https://w3id.org/sepio-model/Any
+    description: A LinkML special class that permits arbitrary value types, optionally
+      constrained by expressions such as any_of.
+    title: Any
+    from_schema: https://w3id.org/sepio-model
+    exact_mappings:
+    - linkml:Any
+    class_uri: linkml:Any
 metamodel_version: 1.12.0
 source_file: sepio_linkml.yaml
-source_file_date: '2026-12-21T21:37:04'
+source_file_date: '2026-12-21T22:18:09'
 source_file_size: 616
 

@@ -392,6 +392,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#comments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#applicable-classes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -486,6 +497,10 @@
 
 <h1 id="slot-pmid">Slot: pmid</h1>
 <p><em>A <code>PubMed unique identifier &lt;https://en.wikipedia.org/wiki/PubMed#PubMed_identifier&gt;</code></em> for the document._</p>
+<h2 id="comments">Comments</h2>
+<ul>
+<li>Provide the bare numeric PMID, without a PMID prefix or URL. The identifier must consist of digits and must not begin with zero.</li>
+</ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/slot/pmid">sepio_linkml:slot/pmid</a></p>
 <!-- no inheritance hierarchy -->
 
@@ -508,7 +523,12 @@
 </table>
 <h2 id="properties">Properties</h2>
 <ul>
-<li>Range: <a href="../../types/String/">String</a></li>
+<li>
+<p>Range: <a href="../../types/String/">String</a></p>
+</li>
+<li>
+<p>Regex pattern: <code>^[1-9][0-9]*$</code></p>
+</li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
@@ -539,6 +559,9 @@
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pmid</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A `PubMed unique identifier &lt;https://en.wikipedia.org/wiki/PubMed#PubMed_identifier&gt;`_</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">for the document.</span>
+<span class="nt">comments</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Provide the bare numeric PMID, without a PMID prefix or URL. The identifier must</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">consist of digits and must not begin with zero.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -548,6 +571,7 @@
 <span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="nt">pattern</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">^[1-9][0-9]*$</span>
 </code></pre></div>
 </details>
 

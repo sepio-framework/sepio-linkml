@@ -60,7 +60,7 @@ classes:
           - >-
             Unprefixed accessions are also permitted. Profiles may require URIs or CURIEs where
             appropriate.
-        status: Informative
+        status: Draft
         range: string
         required: false
         multivalued: true
@@ -260,7 +260,7 @@ classes:
           - >-
             This attribute references specific Method objects, rather than the types of methods used
             (supporting_method_types) or the actual executions of methods (Activity objects).
-        status: Informative
+        status: Draft
         range: Method
         required: false
         multivalued: true
@@ -277,7 +277,7 @@ classes:
           - >-
             Implementers should define a relevant source or set of method type codes/terms to use
             here, based on the needs of the domain or application.
-        status: Informative
+        status: Draft
         range: Coding
         required: false
         multivalued: true
@@ -511,25 +511,43 @@ classes:
         strength are assessed in the context of the EvidenceLine or Statement that uses the passage
         as evidence, rather than being intrinsic properties of the passage.
       - >-
-        The inherited reported_in slot identifies the DataSource containing the passage; sources
-        can identify a DataSource actually used to obtain it. The inherited contributions and
-        associated Activity properties can capture the agents, methods, and dates involved in
-        extracting, selecting, or verifying the passage.
-      - >-
-        The inherited date_authored slot refers to when the original textual content was authored, if known,
-        rather than when a curator or software agent extracted it. Use record_metadata for
-        provenance specific to the data record encoding the TextPassage.
-      - >-
         Implementers should generally identify a particular occurrence of text in a particular
-        DataSource and version as a TextPassage. Identical text occurring in different DataSources
-        may be represented by distinct TextPassage objects to preserve their provenance. Where
-        reported_in references more than one DataSource, ensure that any text_location or
-        source_version information unambiguously pertains to the intended DataSource; profiles
-        may constrain reported_in to a single DataSource where appropriate.
+        source and version as a TextPassage. Identical text occurring in different sources may be
+        represented by distinct TextPassage objects to preserve their provenance.
     status: Draft
     is_a: InformationEntity
     mixins:
       - EvidenceItem
+    slot_usage:
+      reported_in:
+        comments:
+          - >-
+            Identifies the source in which the passage occurs, irrespective of whether the passage
+            was obtained from that source.
+          - >-
+            Where reported_in references more than one source, ensure that any text_location or
+            source_version information unambiguously pertains to the intended source. Profiles
+            may constrain reported_in to a single source where appropriate.
+      sources:
+        comments:
+          - >-
+            Identifies sources actually used to obtain the passage through curation or retrieval,
+            rather than sources in which the passage is merely known to occur.
+      contributions:
+        comments:
+          - >-
+            Use Contribution objects and their inherited Activity properties to capture the
+            agents, methods, and dates involved in extracting, selecting, or verifying the passage.
+      date_authored:
+        comments:
+          - >-
+            Refers to when the original textual content was authored, if known, rather than when
+            a curator or software agent extracted it.
+      record_metadata:
+        comments:
+          - >-
+            Captures provenance specific to the data record encoding the TextPassage, rather than
+            the authorship of the original textual content.
     attributes:
       text:
         description: >-
@@ -549,7 +567,7 @@ classes:
           Information identifying where the passage occurs within its source.
         comments:
           - >-
-            Use the TextLocation structure to provide the location in the DataSource identified by
+            Use the TextLocation structure to provide the location in the source identified by
             reported_in. Profiles may require particular kinds of location information, such as
             section names or character offsets, to facilitate retrieval and verification of a
             passage.
@@ -559,11 +577,10 @@ classes:
         multivalued: false
       source_version:
         description: >-
-          The version of the DataSource identified in the reported_in slot in which the passage
-          occurs.
+          The version of the source identified in the reported_in slot in which the passage occurs.
         comments:
           - >-
-            Use this slot when the DataSource identifier or object does not itself identify
+            Use this slot when the source identifier or object does not itself identify
             the version or revision in which the passage occurs. Where the source is already
             represented as a version-specific object, this information may be redundant and can be
             omitted.
@@ -582,7 +599,7 @@ classes:
         Examples include raw observations or measurements such as an allele count, or a patient's
         weight, derived calculations such as frequency or mean, and computed statistical
         scores/metrics such as p-values and z-scores.
-    status: Informative
+    status: Draft
     is_a: InformationEntity
     mixins:
       - EvidenceItem
@@ -611,7 +628,7 @@ classes:
             Coding for coded categories, date or datetime for temporal values, and strings for
             textual values. Profiles should constrain the range and any applicable value set
             according to the type of Data being represented.
-        status: Informative
+        status: Draft
         range: Any
         any_of:
           - range: string
@@ -723,7 +740,7 @@ classes:
             Use the most precise known value: datetime for a date and time, date for a complete
             calendar date, or PartialDate for a known year or year and month. Do not invent missing
             date or time components.
-        status: Informative
+        status: Draft
         range: Any
         any_of:
           - range: datetime
@@ -1321,7 +1338,7 @@ classes:
             instances of evidence or arguments. Where possible, use Coding objects to capture terms
             from ontologies such as the Evidence and Conclusion Ontology (ECO), e.g. ECO:0000044 for
             sequence similarity evidence.
-        status: Informative
+        status: Draft
         range: Coding
         required: false
         multivalued: true
@@ -1329,7 +1346,7 @@ classes:
         description: >-
           An evidence-based argument that contributes to assessing the validity of the Proposition
           that a Statement assesses or puts forth as true. Its direction and strength, where
-          applicable, are based on interpreting one or more EvidenceItems.
+          applicable, are based on interpreting one or more evidence items.
         comments:
           - >-
             Evidence Lines result from the interpretation of one or more pieces of information to
@@ -1356,15 +1373,15 @@ classes:
           bypassing the EvidenceLine class.
         comments:
           - >-
-            EvidenceItems can represent different types of information, including measurements,
+            Evidence items can represent different types of information, including measurements,
             derived statistical values, study results, textual passages, and prior Statements. A
             piece of information serves as evidence here only when it is interpreted in assessing
             the validity of the Proposition, regardless of the direction of that assessment.
           - >-
             Use this shortcut when the implementing system does not represent EvidenceLine objects.
-            If only the DataSources from which evidence was obtained are known or represented, use
+            If only the sources from which evidence was obtained are known or represented, use
             evidence_sources instead.
-        status: Informative
+        status: Draft
         range: EvidenceItem
         required: false
         multivalued: true
@@ -1382,6 +1399,7 @@ classes:
             evaluated as providing neither support nor dispute. Use reported_in for a source
             that merely reports the information expressed by the Statement. A source may be
             captured in both properties if it fulfills both roles.
+        status: Draft
         range: DataSource
         required: false
         multivalued: true
@@ -1439,6 +1457,7 @@ classes:
             Use an Entity for a particular study subject, experimental unit, or other modeled focus,
             or a Coding when the focus is a concept or variable represented by a terminology or code
             system.
+        status: Draft
         range: Any
         any_of:
           - range: Entity
@@ -1619,7 +1638,7 @@ classes:
           Evidence Line.
         comments:
           - >-
-            A given Evidence Line may include one or many EvidenceItems. These are collectively
+            A given Evidence Line may include one or many evidence items. These are collectively
             assessed and assigned direction and, where applicable, strength as a single argument
             with respect to a target Proposition.
           - >-
@@ -1628,7 +1647,7 @@ classes:
             containing population frequency data about a variant becomes evidence when assessed for
             the support it may offer for the Proposition that the variant is pathogenic.
           - >-
-            Use evidence_item_sources for DataSources from which relevant EvidenceItems were
+            Use evidence_item_sources for sources from which relevant evidence items were
             obtained when individual items are not represented.
         status: Draft
         range: EvidenceItem
@@ -1689,13 +1708,13 @@ classes:
           building the Evidence Line.
         comments:
           - >-
-            This is a shortcut relation that directly links an Evidence Line to DataSources of its
-            EvidenceItems, without having to represent those EvidenceItems directly.
+            This is a shortcut relation that directly links an Evidence Line to sources of its
+            evidence items, without having to represent those evidence items directly.
           - >-
-            A DataSource referenced here provided information actually evaluated in constructing the
-            Evidence Line. Merely reporting an EvidenceItem, without being used as a source of that
-            item for this Evidence Line, does not warrant a reference in this property.
-        status: Informative
+            A source referenced here provided information actually evaluated in constructing the
+            Evidence Line. Merely reporting an evidence item, without being used as a source of
+            that item for this Evidence Line, does not warrant a reference in this property.
+        status: Draft
         range: DataSource
         required: false
         multivalued: true
@@ -1846,7 +1865,7 @@ classes:
     attributes:
       member_count:
         description: The total number of individual members in the StudyGroup.
-        status: Informative
+        status: Draft
         range: integer
         minimum_value: 0
         required: false
@@ -1877,6 +1896,7 @@ classes:
         The Utility class itself is abstract and has no direct attributes. Implementers would always
         use one of its concrete subtypes with specifically defined fields (e.g. Coding, Expression,
         Extension).
+    status: Draft
     abstract: true
 
   Coding:
@@ -1939,7 +1959,7 @@ classes:
         asserting that a 'Variant X'- causes - 'Phenotype Y', a qualifier can be used to add
         frequency/penetrance information that quantifies the percentage of carriers in which the
         phenotype is observed to manifest.
-    status: Informative
+    status: Draft
     is_a: Utility
     attributes:
       name:
@@ -1969,7 +1989,7 @@ classes:
             string, but the string range alone does not enforce membership in that enumeration.
             Profiles may define explicitly typed qualifier slots with a named enumeration as their
             range.
-        status: Informative
+        status: Draft
         range: Any
         any_of:
           - range: string
@@ -2004,6 +2024,7 @@ classes:
         multivalued: false
       system_url:
         description: A URL for the nomenclature system
+        status: Draft
         range: uri
         required: false
         multivalued: false
@@ -2051,19 +2072,20 @@ classes:
             The unrestricted Any range permits extension-specific value types, including primitive
             values and structured objects. An extension specification or application profile should
             document its expected value type and structure.
+        status: Draft
         range: Any
         required: true
         multivalued: false
 
   TextLocation:
     description: >-
-      A structure specifying the position or location of a passage of text within a DataSource.
+      A structure specifying the position or location of a passage of text within a source.
     title: Text Location
     comments:
       - >-
         TextLocation describes where a TextPassage occurs, rather than capturing the passage itself.
         It provides human-readable or machine-actionable location information to support retrieval,
-        verification, and disambiguation of text within a DataSource.
+        verification, and disambiguation of text within a source.
       - >-
         Profiles may require one or more particular location properties according to the needs of
         the application and the kinds of sources being used. Use location_description for additional
@@ -2073,7 +2095,7 @@ classes:
     attributes:
       section:
         description: >-
-          The named or numbered section of the DataSource containing the passage.
+          The named or numbered section of the source containing the passage.
         status: Draft
         range: string
         required: false
@@ -2287,7 +2309,7 @@ classes:
           - >-
             If value_operator is omitted, SEPIO Core does not prescribe an implicit operator; a
             profile or application may document its convention.
-        status: Informative
+        status: Draft
         range: LogicalOperatorEnum
         required: false
         multivalued: false
@@ -2297,6 +2319,7 @@ classes:
       A LinkML special class that permits arbitrary value types, optionally constrained by
       expressions such as any_of.
     title: Any
+    status: Draft
     class_uri: linkml:Any
 
 types:

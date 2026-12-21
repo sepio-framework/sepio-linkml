@@ -779,7 +779,11 @@
 </tr>
 <tr>
 <td><a href="slots/evidence_item_sources/">evidence_item_sources</a></td>
-<td>An information resource (e.g. document, dataset, digital resource such as a database or  knowledgebase) that provides information interpreted as evidence in building an Evidence Line.</td>
+<td>A source from which information was curated or retrieved and evaluated as evidence in building the Evidence Line.</td>
+</tr>
+<tr>
+<td><a href="slots/evidence_sources/">evidence_sources</a></td>
+<td>A source from which information was curated or retrieved and used as evidence in generating or assessing the Statement.</td>
 </tr>
 <tr>
 <td><a href="slots/extension_description/">extension_description</a></td>
@@ -800,10 +804,6 @@
 <tr>
 <td><a href="slots/has_evidence/">has_evidence</a></td>
 <td>A piece of information that represents or contributes to an argument for or against the validity of the Proposition put forth in a Statement. This is a shortcut relation that links a Statement directly to a piece of evidence supporting it, bypassing the Evidence Line class when data creators do not utilize an Evidence Line object.</td>
-</tr>
-<tr>
-<td><a href="slots/has_evidence_from_sources/">has_evidence_from_sources</a></td>
-<td>An Information Entity (typically a publication, dataset, or database) that provided information used as evidence to generate the knowledge expressed in a Statement.</td>
 </tr>
 <tr>
 <td><a href="slots/has_evidence_items/">has_evidence_items</a></td>
@@ -935,7 +935,7 @@
 </tr>
 <tr>
 <td><a href="slots/reported_in/">reported_in</a></td>
-<td>A document in which the Information Entity is reported.</td>
+<td>A document, dataset, or other resource in which the information represented by the Information Entity is reported.</td>
 </tr>
 <tr>
 <td><a href="slots/resource_id/">resource_id</a></td>
@@ -963,11 +963,11 @@
 </tr>
 <tr>
 <td><a href="slots/source_version/">source_version</a></td>
-<td>The version of the information source captured in the reported_in slot, from which the passage was obtained.</td>
+<td>The version of the source identified in the reported_in slot in which the passage occurs.</td>
 </tr>
 <tr>
 <td><a href="slots/sources/">sources</a></td>
-<td>A document or other information resource in which the information entity, or evidence supporting it, is reported.</td>
+<td>A source from which information was curated or retrieved and used to obtain, generate, or assess the Information Entity.</td>
 </tr>
 <tr>
 <td><a href="slots/specified_by/">specified_by</a></td>

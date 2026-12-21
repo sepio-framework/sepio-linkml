@@ -522,21 +522,25 @@
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <p><a href="../../slots/reported_in/">reported_in</a> --&gt; <a href="../../types/String/">String</a> [*] <br/></p>
 <blockquote>
-<p>A document in which the Information Entity is reported. <br/></p>
+<p>A document, dataset, or other resource in which the information represented by the Information Entity is reported. <br/></p>
 </blockquote>
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
 <summary>Implementation Guidance</summary>
-* This attribute is used specifically to reference documents/publications where the Information Entity is expressed or reported.  For a Statement, this might be a publication where the authors express the statement in text. For a Data Item, this might be a publication with a table or figure that reports the value of the  data.<br/>
+* This attribute identifies where information is reported, regardless of whether information from that source was retrieved or curated and used in creating or assessing the Information Entity. For example, a Statement may cite a publication that expresses the same claim, even if it was not used in generating the Statement.<br/>
+* For a Data Item, this might be a publication with a table or figure that reports its value. Use this attribute for sources known to report the information itself, rather than sources that only report evidence for it.<br/>
+* Unlike 'sources' and the more specific evidence source properties, reported_in does not assert that information from the identified source was actually used. A source that both reports the information and was used may be captured in both reported_in and the appropriate source property.<br/>
 </details>
 <p><a href="../../slots/sources/">sources</a> --&gt; <a href="../../types/String/">String</a> [*] <br/></p>
 <blockquote>
-<p>A document or other information resource in which the information entity, or evidence supporting it, is reported. <br/></p>
+<p>A source from which information was curated or retrieved and used to obtain, generate, or assess the Information Entity. <br/></p>
 </blockquote>
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
 <summary>Implementation Guidance</summary>
-* This attribute is more general than InformationEntity.reported_in (which is used to reference a Document that directly reports the information), and Statement.has_evidence_from_sources (which is used to reference resources that provided evidence used to generate the knowledge expressed in a Statement). It can be used to cover both cases, in situations where a data provider does not know which is the case, or does not wish to make the distinction.<br/>
+* This attribute may identify sources from which the information represented by the Information Entity was obtained, or sources from which evidence used to generate or assess that information was obtained.<br/>
+* Use sources when information from the source was actually used to obtain, generate, or assess the Information Entity, including when it is not known whether the retrieved information was the information itself or evidence supporting it. Use reported_in for sources known to report the information, without implying that they were used.<br/>
+* For a Statement, use evidence_sources when it is known that a source provided information used as evidence in generating or assessing the Statement.<br/>
 </details>
 <p><a href="../../slots/information_quality/">information_quality</a> --&gt; <a href="../Coding/">Coding</a> [0..1] <br/></p>
 <blockquote>
@@ -899,13 +903,20 @@
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">reported_in</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reported_in</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A document in which the Information Entity is reported.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A document, dataset, or other resource in which the information represented</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">by the Information Entity is reported.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute is used specifically to reference documents/publications where</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the Information Entity is expressed or reported.  For a Statement, this might</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">be a publication where the authors express the statement in text. For a Data</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Item, this might be a publication with a table or figure that reports the value</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of the  data.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute identifies where information is reported, regardless of whether</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">information from that source was retrieved or curated and used in creating or</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">assessing the Information Entity. For example, a Statement may cite a publication</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">that expresses the same claim, even if it was not used in generating the Statement.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">For a Data Item, this might be a publication with a table or figure that reports</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">its value. Use this attribute for sources known to report the information itself,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">rather than sources that only report evidence for it.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Unlike 'sources' and the more specific evidence source properties, reported_in</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">does not assert that information from the identified source was actually used.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">A source that both reports the information and was used may be captured in both</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">reported_in and the appropriate source property.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -917,15 +928,19 @@
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">sources</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sources</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A document or other information resource in which the information</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">entity, or evidence supporting it, is reported.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A source from which information was curated or retrieved and used</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to obtain, generate, or assess the Information Entity.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute is more general than InformationEntity.reported_in (which is</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">used to reference a Document that directly reports the information), and Statement.has_evidence_from_sources</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">(which is used to reference resources that provided evidence used to generate</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the knowledge expressed in a Statement). It can be used to cover both cases,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in situations where a data provider does not know which is the case, or does</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">not wish to make the distinction.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute may identify sources from which the information represented by</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the Information Entity was obtained, or sources from which evidence used to</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">generate or assess that information was obtained.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use sources when information from the source was actually used to obtain, generate,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or assess the Information Entity, including when it is not known whether the</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">retrieved information was the information itself or evidence supporting it.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Use reported_in for sources known to report the information, without implying</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">that they were used.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">For a Statement, use evidence_sources when it is known that a source provided</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">information used as evidence in generating or assessing the Statement.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>

@@ -496,10 +496,12 @@
 
 
 <h1 id="slot-reported_in">Slot: reported_in</h1>
-<p><em>A document in which the Information Entity is reported.</em></p>
+<p><em>A document, dataset, or other resource in which the information represented by the Information Entity is reported.</em></p>
 <h2 id="comments">Comments</h2>
 <ul>
-<li>This attribute is used specifically to reference documents/publications where the Information Entity is expressed or reported.  For a Statement, this might be a publication where the authors express the statement in text. For a Data Item, this might be a publication with a table or figure that reports the value of the  data.</li>
+<li>This attribute identifies where information is reported, regardless of whether information from that source was retrieved or curated and used in creating or assessing the Information Entity. For example, a Statement may cite a publication that expresses the same claim, even if it was not used in generating the Statement.</li>
+<li>For a Data Item, this might be a publication with a table or figure that reports its value. Use this attribute for sources known to report the information itself, rather than sources that only report evidence for it.</li>
+<li>Unlike 'sources' and the more specific evidence source properties, reported_in does not assert that information from the identified source was actually used. A source that both reports the information and was used may be captured in both reported_in and the appropriate source property.</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/slot/reported_in">sepio_linkml:slot/reported_in</a></p>
 <!-- no inheritance hierarchy -->
@@ -597,12 +599,20 @@
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reported_in</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A document in which the Information Entity is reported.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A document, dataset, or other resource in which the information represented</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">by the Information Entity is reported.</span>
 <span class="nt">comments</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute is used specifically to reference documents/publications where the</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Information Entity is expressed or reported.  For a Statement, this might be a publication</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">where the authors express the statement in text. For a Data Item, this might be</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">a publication with a table or figure that reports the value of the  data.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute identifies where information is reported, regardless of whether information</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">from that source was retrieved or curated and used in creating or assessing the</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Information Entity. For example, a Statement may cite a publication that expresses</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the same claim, even if it was not used in generating the Statement.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">For a Data Item, this might be a publication with a table or figure that reports</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">its value. Use this attribute for sources known to report the information itself,</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">rather than sources that only report evidence for it.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Unlike 'sources' and the more specific evidence source properties, reported_in does</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">not assert that information from the identified source was actually used. A source</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">that both reports the information and was used may be captured in both reported_in</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and the appropriate source property.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>

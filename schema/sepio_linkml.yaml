@@ -567,13 +567,20 @@ slots:
     multivalued: true
   informationEntity__reported_in:
     name: informationEntity__reported_in
-    description: A document in which the Information Entity is reported.
+    description: A document, dataset, or other resource in which the information represented
+      by the Information Entity is reported.
     comments:
-    - This attribute is used specifically to reference documents/publications where
-      the Information Entity is expressed or reported.  For a Statement, this might
-      be a publication where the authors express the statement in text. For a Data
-      Item, this might be a publication with a table or figure that reports the value
-      of the  data.
+    - This attribute identifies where information is reported, regardless of whether
+      information from that source was retrieved or curated and used in creating or
+      assessing the Information Entity. For example, a Statement may cite a publication
+      that expresses the same claim, even if it was not used in generating the Statement.
+    - For a Data Item, this might be a publication with a table or figure that reports
+      its value. Use this attribute for sources known to report the information itself,
+      rather than sources that only report evidence for it.
+    - Unlike 'sources' and the more specific evidence source properties, reported_in
+      does not assert that information from the identified source was actually used.
+      A source that both reports the information and was used may be captured in both
+      reported_in and the appropriate source property.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:reported_in
@@ -586,15 +593,19 @@ slots:
     multivalued: true
   informationEntity__sources:
     name: informationEntity__sources
-    description: A document or other information resource in which the information
-      entity, or evidence supporting it, is reported.
+    description: A source from which information was curated or retrieved and used
+      to obtain, generate, or assess the Information Entity.
     comments:
-    - This attribute is more general than InformationEntity.reported_in (which is
-      used to reference a Document that directly reports the information), and Statement.has_evidence_from_sources
-      (which is used to reference resources that provided evidence used to generate
-      the knowledge expressed in a Statement). It can be used to cover both cases,
-      in situations where a data provider does not know which is the case, or does
-      not wish to make the distinction.
+    - This attribute may identify sources from which the information represented by
+      the Information Entity was obtained, or sources from which evidence used to
+      generate or assess that information was obtained.
+    - Use sources when information from the source was actually used to obtain, generate,
+      or assess the Information Entity, including when it is not known whether the
+      retrieved information was the information itself or evidence supporting it.
+      Use reported_in for sources known to report the information, without implying
+      that they were used.
+    - For a Statement, use evidence_sources when it is known that a source provided
+      information used as evidence in generating or assessing the Statement.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:sources
@@ -826,13 +837,13 @@ slots:
     inlined_as_list: true
   textPassage__source_version:
     name: textPassage__source_version
-    description: The version of the information source captured in the reported_in
-      slot, from which the passage was obtained.
+    description: The version of the source identified in the reported_in slot in which
+      the passage occurs.
     comments:
     - Use this slot when the information source identifier or object does not itself
-      identify the version or revision from which the passage was obtained. Where
-      the source is already represented as a version-specific object, this information
-      may be redundant and can be omitted.
+      identify the version or revision in which the passage occurs. Where the source
+      is already represented as a version-specific object, this information may be
+      redundant and can be omitted.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:source_version
@@ -1673,18 +1684,21 @@ slots:
     range: InformationEntity
     required: false
     multivalued: true
-  statement__has_evidence_from_sources:
-    name: statement__has_evidence_from_sources
-    description: An Information Entity (typically a publication, dataset, or database)
-      that provided information used as evidence to generate the knowledge expressed
-      in a Statement.
+  statement__evidence_sources:
+    name: statement__evidence_sources
+    description: A source from which information was curated or retrieved and used
+      as evidence in generating or assessing the Statement.
     comments:
-    - This is a 'shortcut property' that can be used to directly link a Statement
-      to sources that provided evidence supporting/disputing it, without having to
-      create Evidence Lines or Evidence Items in the data.
+    - This is a shortcut property that directly links a Statement to sources of information
+      actually used as evidence in assessing its Proposition, without requiring Evidence
+      Lines or Evidence Items to be represented in the data.
+    - Sources may provide evidence supporting or disputing the Proposition, or evidence
+      evaluated as providing neither support nor dispute. Use reported_in for a source
+      that merely reports the information expressed by the Statement. A source may
+      be captured in both properties if it fulfills both roles.
     from_schema: https://w3id.org/sepio-model
-    slot_uri: sepio-model:has_evidence_from_sources
-    alias: has_evidence_from_sources
+    slot_uri: sepio-model:evidence_sources
+    alias: evidence_sources
     owner: Statement
     domain_of:
     - Statement
@@ -1958,15 +1972,17 @@ slots:
     multivalued: false
   evidenceLine__evidence_item_sources:
     name: evidenceLine__evidence_item_sources
-    description: An information resource (e.g. document, dataset, digital resource
-      such as a database or  knowledgebase) that provides information interpreted
-      as evidence in building an Evidence Line.
+    description: A source from which information was curated or retrieved and evaluated
+      as evidence in building the Evidence Line.
     comments:
-    - This is a 'shortcut relation' that can be used to directly link an Evidence
-      Line to sources of its supporting Evidence Items, without having to represent
-      those Evidence Items directly. Populate with the name or uri or curie of a source
-      of information. Future work will define a more formal framework for referencing
-      information sources.
+    - This is a shortcut relation that directly links an Evidence Line to sources
+      of its Evidence Items, without having to represent those Evidence Items directly.
+      Populate with the name or URI or CURIE of a source of information. Future work
+      will define a more formal framework for referencing information sources.
+    - A source referenced here provided information actually evaluated in constructing
+      the Evidence Line. Merely reporting an Evidence Item, without being used as
+      a source of that item for this Evidence Line, does not warrant a reference in
+      this property.
     from_schema: https://w3id.org/sepio-model
     status: Informative
     slot_uri: sepio-model:evidence_item_sources
@@ -2896,28 +2912,40 @@ classes:
         multivalued: true
       reported_in:
         name: reported_in
-        description: A document in which the Information Entity is reported.
+        description: A document, dataset, or other resource in which the information
+          represented by the Information Entity is reported.
         comments:
-        - This attribute is used specifically to reference documents/publications
-          where the Information Entity is expressed or reported.  For a Statement,
-          this might be a publication where the authors express the statement in text.
-          For a Data Item, this might be a publication with a table or figure that
-          reports the value of the  data.
+        - This attribute identifies where information is reported, regardless of whether
+          information from that source was retrieved or curated and used in creating
+          or assessing the Information Entity. For example, a Statement may cite a
+          publication that expresses the same claim, even if it was not used in generating
+          the Statement.
+        - For a Data Item, this might be a publication with a table or figure that
+          reports its value. Use this attribute for sources known to report the information
+          itself, rather than sources that only report evidence for it.
+        - Unlike 'sources' and the more specific evidence source properties, reported_in
+          does not assert that information from the identified source was actually
+          used. A source that both reports the information and was used may be captured
+          in both reported_in and the appropriate source property.
         status: Draft
         range: string
         required: false
         multivalued: true
       sources:
         name: sources
-        description: A document or other information resource in which the information
-          entity, or evidence supporting it, is reported.
+        description: A source from which information was curated or retrieved and
+          used to obtain, generate, or assess the Information Entity.
         comments:
-        - This attribute is more general than InformationEntity.reported_in (which
-          is used to reference a Document that directly reports the information),
-          and Statement.has_evidence_from_sources (which is used to reference resources
-          that provided evidence used to generate the knowledge expressed in a Statement).
-          It can be used to cover both cases, in situations where a data provider
-          does not know which is the case, or does not wish to make the distinction.
+        - This attribute may identify sources from which the information represented
+          by the Information Entity was obtained, or sources from which evidence used
+          to generate or assess that information was obtained.
+        - Use sources when information from the source was actually used to obtain,
+          generate, or assess the Information Entity, including when it is not known
+          whether the retrieved information was the information itself or evidence
+          supporting it. Use reported_in for sources known to report the information,
+          without implying that they were used.
+        - For a Statement, use evidence_sources when it is known that a source provided
+          information used as evidence in generating or assessing the Statement.
         status: Draft
         range: string
         required: false
@@ -3202,13 +3230,13 @@ classes:
         multivalued: false
       source_version:
         name: source_version
-        description: The version of the information source captured in the reported_in
-          slot, from which the passage was obtained.
+        description: The version of the source identified in the reported_in slot
+          in which the passage occurs.
         comments:
         - Use this slot when the information source identifier or object does not
-          itself identify the version or revision from which the passage was obtained.
-          Where the source is already represented as a version-specific object, this
-          information may be redundant and can be omitted.
+          itself identify the version or revision in which the passage occurs. Where
+          the source is already represented as a version-specific object, this information
+          may be redundant and can be omitted.
         status: Draft
         range: string
         required: false
@@ -3851,7 +3879,7 @@ classes:
     - statement__has_evidence_of_types
     - statement__has_evidence_lines
     - statement__has_evidence
-    - statement__has_evidence_from_sources
+    - statement__evidence_sources
     attributes:
       statement_text:
         name: statement_text
@@ -4117,15 +4145,18 @@ classes:
         range: InformationEntity
         required: false
         multivalued: true
-      has_evidence_from_sources:
-        name: has_evidence_from_sources
-        description: An Information Entity (typically a publication, dataset, or database)
-          that provided information used as evidence to generate the knowledge expressed
-          in a Statement.
+      evidence_sources:
+        name: evidence_sources
+        description: A source from which information was curated or retrieved and
+          used as evidence in generating or assessing the Statement.
         comments:
-        - This is a 'shortcut property' that can be used to directly link a Statement
-          to sources that provided evidence supporting/disputing it, without having
-          to create Evidence Lines or Evidence Items in the data.
+        - This is a shortcut property that directly links a Statement to sources of
+          information actually used as evidence in assessing its Proposition, without
+          requiring Evidence Lines or Evidence Items to be represented in the data.
+        - Sources may provide evidence supporting or disputing the Proposition, or
+          evidence evaluated as providing neither support nor dispute. Use reported_in
+          for a source that merely reports the information expressed by the Statement.
+          A source may be captured in both properties if it fulfills both roles.
         range: InformationEntity
         required: false
         multivalued: true
@@ -4460,15 +4491,18 @@ classes:
         multivalued: false
       evidence_item_sources:
         name: evidence_item_sources
-        description: An information resource (e.g. document, dataset, digital resource
-          such as a database or  knowledgebase) that provides information interpreted
-          as evidence in building an Evidence Line.
+        description: A source from which information was curated or retrieved and
+          evaluated as evidence in building the Evidence Line.
         comments:
-        - This is a 'shortcut relation' that can be used to directly link an Evidence
-          Line to sources of its supporting Evidence Items, without having to represent
-          those Evidence Items directly. Populate with the name or uri or curie of
-          a source of information. Future work will define a more formal framework
-          for referencing information sources.
+        - This is a shortcut relation that directly links an Evidence Line to sources
+          of its Evidence Items, without having to represent those Evidence Items
+          directly. Populate with the name or URI or CURIE of a source of information.
+          Future work will define a more formal framework for referencing information
+          sources.
+        - A source referenced here provided information actually evaluated in constructing
+          the Evidence Line. Merely reporting an Evidence Item, without being used
+          as a source of that item for this Evidence Line, does not warrant a reference
+          in this property.
         status: Informative
         range: string
         required: false
@@ -5101,6 +5135,6 @@ classes:
     class_uri: sepio-model:Characteristic
 metamodel_version: 1.12.0
 source_file: sepio_linkml.yaml
-source_file_date: '2026-12-21T21:06:26'
+source_file_date: '2026-12-21T21:37:04'
 source_file_size: 616
 

@@ -213,6 +213,10 @@
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/evidence_sources/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
          <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/extension_description/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
@@ -230,10 +234,6 @@
     </url>
     <url>
          <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/has_evidence/</loc>
-         <lastmod>2026-12-21</lastmod>
-    </url>
-    <url>
-         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/has_evidence_from_sources/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>

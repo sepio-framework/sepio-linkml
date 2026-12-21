@@ -510,16 +510,23 @@ slots:
       qualifier properties. e.g. the Statement that "BRCA2 c.8023A>G is pathogenic
       for Breast Cancer" might be annotated to be about the variant 'BRCA2 c.8023A>G',
       and the disease 'Breast Cancer'.
+    - Use an Entity if the Information Entity describes a specific entity in the dataset,
+      or a Coding object if it describes a concept from a terminology or code system.
     from_schema: https://w3id.org/sepio-model
-    status: Informative
+    status: Draft
     slot_uri: sepio-model:is_about
     alias: is_about
     owner: InformationEntity
     domain_of:
     - InformationEntity
-    range: string
+    range: Any
     required: false
     multivalued: true
+    inlined: true
+    inlined_as_list: true
+    any_of:
+    - range: Entity
+    - range: Coding
   informationEntity__contributions:
     name: informationEntity__contributions
     description: Specific actions taken by an Agent toward the creation, modification,
@@ -972,6 +979,11 @@ slots:
     name: dataItem__value
     description: The value of the data item (could be quantitative or qualitative
       depending on the type of data item).
+    comments:
+    - Use numeric values for quantitative Data, boolean values for true/false observations,
+      Coding for coded categories, date or datetime for temporal values, and strings
+      for textual values. Profiles should constrain the range and any applicable value
+      set according to the type of Data being represented.
     from_schema: https://w3id.org/sepio-model
     status: Informative
     slot_uri: sepio-model:value
@@ -979,9 +991,20 @@ slots:
     owner: DataItem
     domain_of:
     - DataItem
-    range: string
+    range: Any
     required: true
     multivalued: false
+    inlined: true
+    inlined_as_list: true
+    any_of:
+    - range: string
+    - range: integer
+    - range: float
+    - range: decimal
+    - range: boolean
+    - range: Coding
+    - range: date
+    - range: datetime
   dataItem__unit:
     name: dataItem__unit
     description: A unit of measure for the value (e.g. meters, grams, fluorescent
@@ -1492,6 +1515,9 @@ slots:
   statement__subject:
     name: statement__subject
     description: The Entity or concept about which the Statement is made.
+    comments:
+    - Use an Entity if the Statement describes a specific entity in the dataset, or
+      a Coding object if it describes a concept from a terminology or code system.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:subject
@@ -1499,9 +1525,14 @@ slots:
     owner: Statement
     domain_of:
     - Statement
-    range: string
+    range: Any
     required: false
     multivalued: false
+    inlined: true
+    inlined_as_list: true
+    any_of:
+    - range: Entity
+    - range: Coding
   statement__predicate:
     name: statement__predicate
     description: The relationship declared to hold between the subject and the object
@@ -1534,6 +1565,8 @@ slots:
     - The object of a Statement can be any Entity or concept that is related to the
       subject, e.g. for Genetic Variation subjects the object is often a disease,
       drug, gene, molecular consequence, functional impact on gene or protein.
+    - Use an Entity if the Statement describes a specific entity in the dataset, or
+      a Coding object if it describes a concept from a terminology or code system.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:object
@@ -1541,9 +1574,14 @@ slots:
     owner: Statement
     domain_of:
     - Statement
-    range: string
+    range: Any
     required: false
     multivalued: false
+    inlined: true
+    inlined_as_list: true
+    any_of:
+    - range: Entity
+    - range: Coding
   statement__qualifier:
     name: statement__qualifier
     description: An additional piece of information that extends or refines the meaning
@@ -1648,6 +1686,15 @@ slots:
       vs 'low confidence', or 'strong evidence' vs 'weak evidence') - or they can
       choose values that don't commit to one or the other if they don't want to make
       the distinction (e.g. 'high' vs 'medium' vs 'low').
+    - Different assessment frameworks use different qualitative scales, such as 'strong',
+      'moderate', and 'supporting'; 'high', 'medium', and 'low'; classification terms
+      such as 'definitive', 'limited', and 'disputed'; or 'Level A', 'Level B', and
+      'Level C'. These vocabularies are framework-specific and their values are not
+      necessarily equivalent. A profile should define the applicable vocabulary and
+      how its values express strength in the context of the direction of assessment.
+      A classification that also conveys direction or other semantics should only
+      be used when appropriate for the strength slot. Use a string for an agreed textual
+      value, or a Coding to capture a term and its code system where appropriate.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:strength
@@ -1655,9 +1702,14 @@ slots:
     owner: Statement
     domain_of:
     - Statement
-    range: string
+    range: Any
     required: false
     multivalued: false
+    inlined: true
+    inlined_as_list: true
+    any_of:
+    - range: string
+    - range: Coding
   statement__score:
     name: statement__score
     description: A quantitative score that indicates the strength of a Proposition's
@@ -1817,15 +1869,23 @@ slots:
       unit in the study (e.g. a specific treatment arm of a clinical study). Or it
       may be a variable defined as a unit of analysis in the study (e.g. 'exposure
       to nicotine' in an analysis correlating this variable with clinical outcomes).
+    - Use an Entity for a particular study subject, experimental unit, or other modeled
+      focus, or a Coding when the focus is a concept or variable represented by a
+      terminology or code system.
     from_schema: https://w3id.org/sepio-model
     slot_uri: sepio-model:focus
     alias: focus
     owner: StudyResult
     domain_of:
     - StudyResult
-    range: string
+    range: Any
     required: false
     multivalued: false
+    inlined: true
+    inlined_as_list: true
+    any_of:
+    - range: Entity
+    - range: Coding
   studyResult__data_items:
     name: studyResult__data_items
     description: One or more data items that are included in the StudyResult because
@@ -2041,6 +2101,15 @@ slots:
       needs, but should be framed in qualitative terms (e.g. 'strong', 'moderate',
       'weak'). The 'score_of_evidence_provided' attribute can be used to report quantitative
       assessments of evidence provided.
+    - Different assessment frameworks use different qualitative scales, such as 'strong',
+      'moderate', and 'supporting'; 'high', 'medium', and 'low'; classification terms
+      such as 'definitive', 'limited', and 'disputed'; or 'Level A', 'Level B', and
+      'Level C'. These vocabularies are framework-specific and their values are not
+      necessarily equivalent. A profile should define the applicable vocabulary and
+      how its values express strength in the context of the direction of assessment.
+      A classification that also conveys direction or other semantics should only
+      be used when appropriate for the strength slot. Use a string for an agreed textual
+      value, or a Coding to capture a term and its code system where appropriate.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:strength_of_evidence_provided
@@ -2048,9 +2117,14 @@ slots:
     owner: EvidenceLine
     domain_of:
     - EvidenceLine
-    range: string
+    range: Any
     required: false
     multivalued: false
+    inlined: true
+    inlined_as_list: true
+    any_of:
+    - range: string
+    - range: Coding
   evidenceLine__score_of_evidence_provided:
     name: evidenceLine__score_of_evidence_provided
     description: A quantitative score indicating the strength of support that an Evidence
@@ -2114,6 +2188,8 @@ slots:
       entities or concepts that represent evidence for a statement about variation
       (e.g. a statement that a gene is valid for some disease is one type of evidence
       that may support the pathogenicity of a variant that affects that gene).
+    - Use an Entity if the Proposition describes a specific entity in the dataset,
+      or a Coding object if it describes a concept from a terminology or code system.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:subject
@@ -2121,9 +2197,14 @@ slots:
     owner: Proposition
     domain_of:
     - Proposition
-    range: string
+    range: Any
     required: true
     multivalued: false
+    inlined: true
+    inlined_as_list: true
+    any_of:
+    - range: Entity
+    - range: Coding
   proposition__predicate:
     name: proposition__predicate
     description: The relationship declared to hold between the subject and the object
@@ -2156,6 +2237,8 @@ slots:
     - The object of a Proposition can be any Entity or concept that is related to
       the subject, e.g. for Genetic Variation subjects this is often a disease, drug,
       gene, molecular consequence, functional impact on gene or protein.
+    - Use an Entity if the Proposition describes a specific entity in the dataset,
+      or a Coding object if it describes a concept from a terminology or code system.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:object
@@ -2163,9 +2246,14 @@ slots:
     owner: Proposition
     domain_of:
     - Proposition
-    range: string
+    range: Any
     required: true
     multivalued: false
+    inlined: true
+    inlined_as_list: true
+    any_of:
+    - range: Entity
+    - range: Coding
   proposition__qualifier:
     name: proposition__qualifier
     description: An additional piece of information that extends or refines the meaning
@@ -2342,11 +2430,18 @@ slots:
     multivalued: false
   qualifier__value:
     name: qualifier__value
-    description: The value of the qualifier - holding information that refines/extends
-      the meaning of the Statement.
+    description: The value of the qualifier, holding information that refines or extends
+      the meaning of the Statement or Proposition.
     comments:
-    - Value can be of any data type - a string, an integer or float, a uriorcurie,
-      a Coding, etc.
+    - A qualifier value may be a string, an Entity, a Coding, a numeric or boolean
+      value, or a date or date and time. Use an Entity for a value modeled as an entity
+      in its own right, and a Coding for a concept defined by a terminology or code
+      system.
+    - When possible, profiles should constrain the value type and permissible values
+      for specific qualifiers. An application-specific enumeration value may be represented
+      by a string, but the string range alone does not enforce membership in that
+      enumeration. Profiles may define explicitly typed qualifier slots with a named
+      enumeration as their range.
     from_schema: https://w3id.org/sepio-model
     status: Informative
     slot_uri: sepio-model:value
@@ -2354,9 +2449,21 @@ slots:
     owner: Qualifier
     domain_of:
     - Qualifier
-    range: string
+    range: Any
     required: true
     multivalued: false
+    inlined: true
+    inlined_as_list: true
+    any_of:
+    - range: string
+    - range: Entity
+    - range: Coding
+    - range: integer
+    - range: float
+    - range: decimal
+    - range: boolean
+    - range: date
+    - range: datetime
   expression__value:
     name: expression__value
     description: A free-text rendering of the expression used as a label for the entity
@@ -2423,15 +2530,21 @@ slots:
   extension__value:
     name: extension__value
     description: The value of the Extension - can be any primitive or structured object
+    comments:
+    - The unrestricted Any range permits extension-specific value types, including
+      primitive values and structured objects. An extension specification or application
+      profile should document its expected value type and structure.
     from_schema: https://w3id.org/sepio-model
     slot_uri: sepio-model:value
     alias: value
     owner: Extension
     domain_of:
     - Extension
-    range: string
+    range: Any
     required: true
     multivalued: false
+    inlined: true
+    inlined_as_list: true
   textLocation__section:
     name: textLocation__section
     description: The named or numbered section of the DataSource containing the passage.
@@ -2674,6 +2787,11 @@ slots:
       define a criterion for group membership (e.g. east Asian, female, adolescent,
       cancer). The value_operator specifies how the values are interpreted, including
       values that must be absent.
+    comments:
+    - Select the value type appropriate to the characteristic, such as a Coding for
+      a coded category, a numeric value for a quantitative characteristic, a boolean
+      for a binary characteristic, or a string for a textual value. Profiles may further
+      constrain the value type and permissible values for a particular characteristic.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:values
@@ -2681,9 +2799,18 @@ slots:
     owner: Characteristic
     domain_of:
     - Characteristic
-    range: string
+    range: Any
     required: true
     multivalued: true
+    inlined: true
+    inlined_as_list: true
+    any_of:
+    - range: string
+    - range: Coding
+    - range: integer
+    - range: float
+    - range: decimal
+    - range: boolean
   characteristic__value_operator:
     name: characteristic__value_operator
     description: A logical operator defining how the listed Characteristic values
@@ -3001,10 +3128,16 @@ classes:
           object, and qualifier properties. e.g. the Statement that "BRCA2 c.8023A>G
           is pathogenic for Breast Cancer" might be annotated to be about the variant
           'BRCA2 c.8023A>G', and the disease 'Breast Cancer'.
-        status: Informative
-        range: string
+        - Use an Entity if the Information Entity describes a specific entity in the
+          dataset, or a Coding object if it describes a concept from a terminology
+          or code system.
+        status: Draft
+        range: Any
         required: false
         multivalued: true
+        any_of:
+        - range: Entity
+        - range: Coding
       contributions:
         name: contributions
         description: Specific actions taken by an Agent toward the creation, modification,
@@ -3502,10 +3635,24 @@ classes:
         name: value
         description: The value of the data item (could be quantitative or qualitative
           depending on the type of data item).
+        comments:
+        - Use numeric values for quantitative Data, boolean values for true/false
+          observations, Coding for coded categories, date or datetime for temporal
+          values, and strings for textual values. Profiles should constrain the range
+          and any applicable value set according to the type of Data being represented.
         status: Informative
-        range: string
+        range: Any
         required: true
         multivalued: false
+        any_of:
+        - range: string
+        - range: integer
+        - range: float
+        - range: decimal
+        - range: boolean
+        - range: Coding
+        - range: date
+        - range: datetime
       unit:
         name: unit
         description: A unit of measure for the value (e.g. meters, grams, fluorescent
@@ -4136,10 +4283,17 @@ classes:
       subject:
         name: subject
         description: The Entity or concept about which the Statement is made.
+        comments:
+        - Use an Entity if the Statement describes a specific entity in the dataset,
+          or a Coding object if it describes a concept from a terminology or code
+          system.
         status: Draft
-        range: string
+        range: Any
         required: false
         multivalued: false
+        any_of:
+        - range: Entity
+        - range: Coding
       predicate:
         name: predicate
         description: The relationship declared to hold between the subject and the
@@ -4164,10 +4318,16 @@ classes:
         - The object of a Statement can be any Entity or concept that is related to
           the subject, e.g. for Genetic Variation subjects the object is often a disease,
           drug, gene, molecular consequence, functional impact on gene or protein.
+        - Use an Entity if the Statement describes a specific entity in the dataset,
+          or a Coding object if it describes a concept from a terminology or code
+          system.
         status: Draft
-        range: string
+        range: Any
         required: false
         multivalued: false
+        any_of:
+        - range: Entity
+        - range: Coding
       qualifier:
         name: qualifier
         description: An additional piece of information that extends or refines the
@@ -4256,10 +4416,22 @@ classes:
           vs 'weak evidence') - or they can choose values that don't commit to one
           or the other if they don't want to make the distinction (e.g. 'high' vs
           'medium' vs 'low').
+        - Different assessment frameworks use different qualitative scales, such as
+          'strong', 'moderate', and 'supporting'; 'high', 'medium', and 'low'; classification
+          terms such as 'definitive', 'limited', and 'disputed'; or 'Level A', 'Level
+          B', and 'Level C'. These vocabularies are framework-specific and their values
+          are not necessarily equivalent. A profile should define the applicable vocabulary
+          and how its values express strength in the context of the direction of assessment.
+          A classification that also conveys direction or other semantics should only
+          be used when appropriate for the strength slot. Use a string for an agreed
+          textual value, or a Coding to capture a term and its code system where appropriate.
         status: Draft
-        range: string
+        range: Any
         required: false
         multivalued: false
+        any_of:
+        - range: string
+        - range: Coding
       score:
         name: score
         description: A quantitative score that indicates the strength of a Proposition's
@@ -4444,9 +4616,15 @@ classes:
           arm of a clinical study). Or it may be a variable defined as a unit of analysis
           in the study (e.g. 'exposure to nicotine' in an analysis correlating this
           variable with clinical outcomes).
-        range: string
+        - Use an Entity for a particular study subject, experimental unit, or other
+          modeled focus, or a Coding when the focus is a concept or variable represented
+          by a terminology or code system.
+        range: Any
         required: false
         multivalued: false
+        any_of:
+        - range: Entity
+        - range: Coding
       data_items:
         name: data_items
         description: One or more data items that are included in the StudyResult because
@@ -4683,10 +4861,22 @@ classes:
           needs, but should be framed in qualitative terms (e.g. 'strong', 'moderate',
           'weak'). The 'score_of_evidence_provided' attribute can be used to report
           quantitative assessments of evidence provided.
+        - Different assessment frameworks use different qualitative scales, such as
+          'strong', 'moderate', and 'supporting'; 'high', 'medium', and 'low'; classification
+          terms such as 'definitive', 'limited', and 'disputed'; or 'Level A', 'Level
+          B', and 'Level C'. These vocabularies are framework-specific and their values
+          are not necessarily equivalent. A profile should define the applicable vocabulary
+          and how its values express strength in the context of the direction of assessment.
+          A classification that also conveys direction or other semantics should only
+          be used when appropriate for the strength slot. Use a string for an agreed
+          textual value, or a Coding to capture a term and its code system where appropriate.
         status: Draft
-        range: string
+        range: Any
         required: false
         multivalued: false
+        any_of:
+        - range: string
+        - range: Coding
       score_of_evidence_provided:
         name: score_of_evidence_provided
         description: A quantitative score indicating the strength of support that
@@ -4772,10 +4962,16 @@ classes:
           about variation (e.g. a statement that a gene is valid for some disease
           is one type of evidence that may support the pathogenicity of a variant
           that affects that gene).
+        - Use an Entity if the Proposition describes a specific entity in the dataset,
+          or a Coding object if it describes a concept from a terminology or code
+          system.
         status: Draft
-        range: string
+        range: Any
         required: true
         multivalued: false
+        any_of:
+        - range: Entity
+        - range: Coding
       predicate:
         name: predicate
         description: The relationship declared to hold between the subject and the
@@ -4800,10 +4996,16 @@ classes:
         - The object of a Proposition can be any Entity or concept that is related
           to the subject, e.g. for Genetic Variation subjects this is often a disease,
           drug, gene, molecular consequence, functional impact on gene or protein.
+        - Use an Entity if the Proposition describes a specific entity in the dataset,
+          or a Coding object if it describes a concept from a terminology or code
+          system.
         status: Draft
-        range: string
+        range: Any
         required: true
         multivalued: false
+        any_of:
+        - range: Entity
+        - range: Coding
       qualifier:
         name: qualifier
         description: An additional piece of information that extends or refines the
@@ -4976,9 +5178,9 @@ classes:
     name: Qualifier
     definition_uri: https://w3id.org/sepio-model/Qualifier
     description: A key-value object used to capture an additional piece of information
-      that extends or refines the meaning of a Statement's core subject - predicate
-      - object 'triple' - by providing additional detail, or constraining the statement
-      to apply in a particular context.
+      that extends or refines the meaning of the core subject - predicate - object
+      'triple' of a Statement or Proposition - by providing additional detail, or
+      constraining it to apply in a particular context.
     title: Qualifier
     comments:
     - Qualifiers allow representation of more complex, n-ary statements that may not
@@ -5011,15 +5213,32 @@ classes:
         multivalued: false
       value:
         name: value
-        description: The value of the qualifier - holding information that refines/extends
-          the meaning of the Statement.
+        description: The value of the qualifier, holding information that refines
+          or extends the meaning of the Statement or Proposition.
         comments:
-        - Value can be of any data type - a string, an integer or float, a uriorcurie,
-          a Coding, etc.
+        - A qualifier value may be a string, an Entity, a Coding, a numeric or boolean
+          value, or a date or date and time. Use an Entity for a value modeled as
+          an entity in its own right, and a Coding for a concept defined by a terminology
+          or code system.
+        - When possible, profiles should constrain the value type and permissible
+          values for specific qualifiers. An application-specific enumeration value
+          may be represented by a string, but the string range alone does not enforce
+          membership in that enumeration. Profiles may define explicitly typed qualifier
+          slots with a named enumeration as their range.
         status: Informative
-        range: string
+        range: Any
         required: true
         multivalued: false
+        any_of:
+        - range: string
+        - range: Entity
+        - range: Coding
+        - range: integer
+        - range: float
+        - range: decimal
+        - range: boolean
+        - range: date
+        - range: datetime
     class_uri: sepio-model:Qualifier
   Expression:
     name: Expression
@@ -5096,7 +5315,11 @@ classes:
         name: value
         description: The value of the Extension - can be any primitive or structured
           object
-        range: string
+        comments:
+        - The unrestricted Any range permits extension-specific value types, including
+          primitive values and structured objects. An extension specification or application
+          profile should document its expected value type and structure.
+        range: Any
         required: true
         multivalued: false
     class_uri: sepio-model:Extension
@@ -5333,10 +5556,23 @@ classes:
           define a criterion for group membership (e.g. east Asian, female, adolescent,
           cancer). The value_operator specifies how the values are interpreted, including
           values that must be absent.
+        comments:
+        - Select the value type appropriate to the characteristic, such as a Coding
+          for a coded category, a numeric value for a quantitative characteristic,
+          a boolean for a binary characteristic, or a string for a textual value.
+          Profiles may further constrain the value type and permissible values for
+          a particular characteristic.
         status: Draft
-        range: string
+        range: Any
         required: true
         multivalued: true
+        any_of:
+        - range: string
+        - range: Coding
+        - range: integer
+        - range: float
+        - range: decimal
+        - range: boolean
       value_operator:
         name: value_operator
         description: A logical operator defining how the listed Characteristic values
@@ -5365,6 +5601,6 @@ classes:
     class_uri: linkml:Any
 metamodel_version: 1.12.0
 source_file: sepio_linkml.yaml
-source_file_date: '2026-12-21T22:18:09'
+source_file_date: '2026-12-21T22:39:33'
 source_file_size: 616
 

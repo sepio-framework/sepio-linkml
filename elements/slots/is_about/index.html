@@ -500,6 +500,7 @@
 <h2 id="comments">Comments</h2>
 <ul>
 <li>e.g. In the context of a Statement object, this attribute may be used to indicate entities/concepts it is about, in lieu of providing a more precise description of what the Statement asserts to be true using subject, predicate, object, and qualifier properties. e.g. the Statement that "BRCA2 c.8023A&gt;G is pathogenic for Breast Cancer" might be annotated to be about the variant 'BRCA2 c.8023A&gt;G', and the disease 'Breast Cancer'.</li>
+<li>Use an Entity if the Information Entity describes a specific entity in the dataset, or a Coding object if it describes a concept from a terminology or code system.</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/slot/is_about">sepio_linkml:slot/is_about</a></p>
 <!-- no inheritance hierarchy -->
@@ -564,7 +565,7 @@
 <h2 id="properties">Properties</h2>
 <ul>
 <li>
-<p>Range: <a href="../../types/String/">String</a></p>
+<p>Range: <a href="../../classes/Any/">Any</a>&nbsp;or&nbsp;<br /><a href="../../classes/Entity/">Entity</a>&nbsp;or&nbsp;<br /><a href="../../classes/Coding/">Coding</a></p>
 </li>
 <li>
 <p>Multivalued: True</p>
@@ -606,15 +607,20 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">properties. e.g. the Statement that "BRCA2 c.8023A&gt;G is pathogenic for Breast Cancer"</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">might be annotated to be about the variant 'BRCA2 c.8023A&gt;G', and the disease 'Breast</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Cancer'.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use an Entity if the Information Entity describes a specific entity in the dataset,</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or a Coding object if it describes a concept from a terminology or code system.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
-<span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
+<span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationEntity</span>
 <span class="nt">domain_of</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationEntity</span>
-<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Any</span>
 <span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">any_of</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Coding</span>
 </code></pre></div>
 </details>
 

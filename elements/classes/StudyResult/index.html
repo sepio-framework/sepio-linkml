@@ -405,6 +405,13 @@
 
       StudyResult : focus
 
+
+
+
+    StudyResult --&gt; "0..1" Any : focus
+    click Any href "../Any"
+
+
       StudyResult : id
 
       StudyResult : identifiers
@@ -428,6 +435,13 @@
 
 
       StudyResult : is_about
+
+
+
+
+    StudyResult --&gt; "*" Any : is_about
+    click Any href "../Any"
+
 
       StudyResult : label
 
@@ -518,13 +532,14 @@
 </ul>
 <h2 id="slots">Slots</h2>
 <h3 id="direct-slots">Direct slots</h3>
-<p><a href="../../slots/focus/">focus</a> --&gt; <a href="../../types/String/">String</a> [0..1] <br/></p>
+<p><a href="../../slots/focus/">focus</a> --&gt; <a href="../Any/">Any</a> or <br/><a href="../Entity/">Entity</a> or <br/><a href="../Coding/">Coding</a> [0..1] <br/></p>
 <blockquote>
 <p>A specific subject or experimental unit in a Study, that data in the StudyResult object is about - e.g. a particular variant in a population allele frequency dataset like ExAC or gnomAD.</p>
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
 * The 'focus' of a StudyResult is what anchors selection of all data items and provenance information that it contains. This focus may be a single participant or subject of a study (e.g. one patient in a clinical study, or one allele in a population frequency analysis). It may be a study group defined as an experimental unit in the study (e.g. a specific treatment arm of a clinical study). Or it may be a variable defined as a unit of analysis in the study (e.g. 'exposure to nicotine' in an analysis correlating this variable with clinical outcomes).<br/>
+* Use an Entity for a particular study subject, experimental unit, or other modeled focus, or a Coding when the focus is a concept or variable represented by a terminology or code system.<br/>
 </details>
 <hr/>
 <p><a href="../../slots/data_items/">data_items</a> --&gt; <a href="../DataItem/">DataItem</a> [*] <br/></p>
@@ -574,7 +589,7 @@
 </details>
 <hr/>
 <h3 id="inherited-slots">Inherited slots</h3>
-<p><a href="../../slots/is_about/">is_about</a> --&gt; <a href="../../types/String/">String</a> [*] <br/></p>
+<p><a href="../../slots/is_about/">is_about</a> --&gt; <a href="../Any/">Any</a> or <br/><a href="../Entity/">Entity</a> or <br/><a href="../Coding/">Coding</a> [*] <br/></p>
 <blockquote>
 <p>An entity or concept in the world that the information entity describes/is about. <br/></p>
 </blockquote>
@@ -582,6 +597,7 @@
 <details>
 <summary>Implementation Guidance</summary>
 * e.g. In the context of a Statement object, this attribute may be used to indicate entities/concepts it is about, in lieu of providing a more precise description of what the Statement asserts to be true using subject, predicate, object, and qualifier properties. e.g. the Statement that "BRCA2 c.8023A&gt;G is pathogenic for Breast Cancer" might be annotated to be about the variant 'BRCA2 c.8023A&gt;G', and the disease 'Breast Cancer'.<br/>
+* Use an Entity if the Information Entity describes a specific entity in the dataset, or a Coding object if it describes a concept from a terminology or code system.<br/>
 </details>
 <p><a href="../../slots/contributions/">contributions</a> --&gt; <a href="../Contribution/">Contribution</a> [*] <br/></p>
 <blockquote>
@@ -826,13 +842,19 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">unit in the study (e.g. a specific treatment arm of a clinical study). Or it</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">may be a variable defined as a unit of analysis in the study (e.g. 'exposure</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to nicotine' in an analysis correlating this variable with clinical outcomes).</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use an Entity for a particular study subject, experimental unit, or other modeled</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">focus, or a Coding when the focus is a concept or variable represented by a</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">terminology or code system.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">StudyResult</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Any</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">any_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Coding</span>
 <span class="w">  </span><span class="nt">data_items</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data_items</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">One or more data items that are included in the StudyResult because</span>
@@ -984,14 +1006,20 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">unit in the study (e.g. a specific treatment arm of a clinical study). Or it</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">may be a variable defined as a unit of analysis in the study (e.g. 'exposure</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to nicotine' in an analysis correlating this variable with clinical outcomes).</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use an Entity for a particular study subject, experimental unit, or other modeled</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">focus, or a Coding when the focus is a concept or variable represented by a</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">terminology or code system.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">StudyResult</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">StudyResult</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Any</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">any_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Coding</span>
 <span class="w">  </span><span class="nt">data_items</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data_items</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">One or more data items that are included in the StudyResult because</span>
@@ -1109,15 +1137,20 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">qualifier properties. e.g. the Statement that "BRCA2 c.8023A&gt;G is pathogenic</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">for Breast Cancer" might be annotated to be about the variant 'BRCA2 c.8023A&gt;G',</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and the disease 'Breast Cancer'.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use an Entity if the Information Entity describes a specific entity in the dataset,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or a Coding object if it describes a concept from a terminology or code system.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
-<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">StudyResult</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationEntity</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Any</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">any_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Coding</span>
 <span class="w">  </span><span class="nt">contributions</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">contributions</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Specific actions taken by an Agent toward the creation, modification,</span>

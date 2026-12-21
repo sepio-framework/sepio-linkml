@@ -437,11 +437,25 @@
 
       Statement : is_about
 
+
+
+
+    Statement --&gt; "*" Any : is_about
+    click Any href "../Any"
+
+
       Statement : label
 
       Statement : negated
 
       Statement : object
+
+
+
+
+    Statement --&gt; "0..1" Any : object
+    click Any href "../Any"
+
 
       Statement : predicate
 
@@ -512,7 +526,21 @@
 
       Statement : strength
 
+
+
+
+    Statement --&gt; "0..1" Any : strength
+    click Any href "../Any"
+
+
       Statement : subject
+
+
+
+
+    Statement --&gt; "0..1" Any : subject
+    click Any href "../Any"
+
 
       Statement : subject_classification
 
@@ -574,10 +602,14 @@
 * This attribute supports an alternate modeling pattern where the structured semantics of the possible fact asserted or evaluated by a Statement are encapsulated in a separate 'Proposition' object. In such a case, the subject-predicate-object-qualifier properties on the Statement are not utilized. A given implementation should decide which pattern to follow and drop attributes not required for their approach.<br/>
 </details>
 <hr/>
-<p><a href="../../slots/subject/">subject</a> --&gt; <a href="../../types/String/">String</a> [0..1] <br/></p>
+<p><a href="../../slots/subject/">subject</a> --&gt; <a href="../Any/">Any</a> or <br/><a href="../Entity/">Entity</a> or <br/><a href="../Coding/">Coding</a> [0..1] <br/></p>
 <blockquote>
 <p>The Entity or concept about which the Statement is made.</p>
 </blockquote>
+<details>
+<summary>Implementation Guidance</summary>
+* Use an Entity if the Statement describes a specific entity in the dataset, or a Coding object if it describes a concept from a terminology or code system.<br/>
+</details>
 <hr/>
 <p><a href="../../slots/predicate/">predicate</a> --&gt; <a href="../Coding/">Coding</a> [0..1] <br/></p>
 <blockquote>
@@ -588,13 +620,14 @@
 * When applied to represent a particular type of Statement (via 'Profiling'), implementers can define a value set of predicates for the relationships relevant in the domain - ideally using terms from community ontologies or terminologies. For example, in a  'Variant Pathogenicity Statement' Profile, the predicate value set might include terms from the GENO ontology defining  'pathogenic for condition', 'benign for condition', and 'uncertain significance for condition' relationships (GENO:0000840, GENO:0000843, GENO:0000845).<br/>
 </details>
 <hr/>
-<p><a href="../../slots/object/">object</a> --&gt; <a href="../../types/String/">String</a> [0..1] <br/></p>
+<p><a href="../../slots/object/">object</a> --&gt; <a href="../Any/">Any</a> or <br/><a href="../Entity/">Entity</a> or <br/><a href="../Coding/">Coding</a> [0..1] <br/></p>
 <blockquote>
 <p>An Entity or concept that is related to the subject of a Statement via its predicate.</p>
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
 * The object of a Statement can be any Entity or concept that is related to the subject, e.g. for Genetic Variation subjects the object is often a disease, drug, gene, molecular consequence, functional impact on gene or protein.<br/>
+* Use an Entity if the Statement describes a specific entity in the dataset, or a Coding object if it describes a concept from a terminology or code system.<br/>
 </details>
 <hr/>
 <p><a href="../../slots/qualifier/">qualifier</a> --&gt; <a href="../Qualifier/">Qualifier</a> [*] <br/></p>
@@ -626,13 +659,14 @@
 * Statements may assess the validity of their Proposition using direction, strength, and score. The direction indicates whether the assessment supports or disputes the Proposition, or explicitly yields neither support nor dispute. A neutral assessment may result from conflicting or insufficient evidence after evaluation. Omission of direction means that the direction of the assessment has not been reported.<br/>
 </details>
 <hr/>
-<p><a href="../../slots/strength/">strength</a> --&gt; <a href="../../types/String/">String</a> [0..1] <br/></p>
+<p><a href="../../slots/strength/">strength</a> --&gt; <a href="../Any/">Any</a> or <br/><a href="../../types/String/">String</a> or <br/><a href="../Coding/">Coding</a> [0..1] <br/></p>
 <blockquote>
 <p>A term used to report the strength of a Proposition's assessment in the direction indicated (i.e. how strongly supported or disputed the Proposition is believed to be).  Implementers may choose to frame a strength assessment in terms of how <em>confident</em> an agent is that the Proposition is true or false, or in terms of the <em>strength of all evidence</em> they believe supports or disputes it.</p>
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
 * Statements put forth a Proposition that expresses some possible fact about the world, and may provide an assessment of this proposition's validity (i.e. how likely it is to be true or false based on evaluated evidence). The semantics of the Proposition are captured in the 'subject', 'predicate', 'object', and optional 'qualifier' attributes. An assessment of the Proposition's validity can be captured using 'direction',  'strength', and 'score' attributes. The 'strength' attribute is used to report the strength of this assessment in the direction indicated. Strength can be framed as a *level of confidence* that the Proposition is true or false, or as a *level of evidence* that supports or disputes it. Data creators can define the permissible values for the 'strength' attribute to indicate which of these facets is being assessed (e.g. 'high confidence' vs 'low confidence', or 'strong evidence' vs 'weak evidence') - or they can choose values that don't commit to one or the other if they don't want to make the distinction (e.g. 'high' vs 'medium' vs 'low').<br/>
+* Different assessment frameworks use different qualitative scales, such as 'strong', 'moderate', and 'supporting'; 'high', 'medium', and 'low'; classification terms such as 'definitive', 'limited', and 'disputed'; or 'Level A', 'Level B', and 'Level C'. These vocabularies are framework-specific and their values are not necessarily equivalent. A profile should define the applicable vocabulary and how its values express strength in the context of the direction of assessment. A classification that also conveys direction or other semantics should only be used when appropriate for the strength slot. Use a string for an agreed textual value, or a Coding to capture a term and its code system where appropriate.<br/>
 </details>
 <hr/>
 <p><a href="../../slots/score/">score</a> --&gt; <a href="../../types/Float/">Float</a> [0..1] <br/></p>
@@ -693,7 +727,7 @@
 </details>
 <hr/>
 <h3 id="inherited-slots">Inherited slots</h3>
-<p><a href="../../slots/is_about/">is_about</a> --&gt; <a href="../../types/String/">String</a> [*] <br/></p>
+<p><a href="../../slots/is_about/">is_about</a> --&gt; <a href="../Any/">Any</a> or <br/><a href="../Entity/">Entity</a> or <br/><a href="../Coding/">Coding</a> [*] <br/></p>
 <blockquote>
 <p>An entity or concept in the world that the information entity describes/is about. <br/></p>
 </blockquote>
@@ -701,6 +735,7 @@
 <details>
 <summary>Implementation Guidance</summary>
 * e.g. In the context of a Statement object, this attribute may be used to indicate entities/concepts it is about, in lieu of providing a more precise description of what the Statement asserts to be true using subject, predicate, object, and qualifier properties. e.g. the Statement that "BRCA2 c.8023A&gt;G is pathogenic for Breast Cancer" might be annotated to be about the variant 'BRCA2 c.8023A&gt;G', and the disease 'Breast Cancer'.<br/>
+* Use an Entity if the Information Entity describes a specific entity in the dataset, or a Coding object if it describes a concept from a terminology or code system.<br/>
 </details>
 <p><a href="../../slots/contributions/">contributions</a> --&gt; <a href="../Contribution/">Contribution</a> [*] <br/></p>
 <blockquote>
@@ -953,15 +988,21 @@
 <span class="w">  </span><span class="nt">subject</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">subject</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The Entity or concept about which the Statement is made.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use an Entity if the Statement describes a specific entity in the dataset, or</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a Coding object if it describes a concept from a terminology or code system.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Proposition</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Any</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">any_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Coding</span>
 <span class="w">  </span><span class="nt">predicate</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">predicate</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The relationship declared to hold between the subject and the object</span>
@@ -991,15 +1032,20 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The object of a Statement can be any Entity or concept that is related to the</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">subject, e.g. for Genetic Variation subjects the object is often a disease,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">drug, gene, molecular consequence, functional impact on gene or protein.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use an Entity if the Statement describes a specific entity in the dataset, or</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a Coding object if it describes a concept from a terminology or code system.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Proposition</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Any</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">any_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Coding</span>
 <span class="w">  </span><span class="nt">qualifier</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">qualifier</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An additional piece of information that extends or refines the meaning</span>
@@ -1098,14 +1144,26 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">vs 'low confidence', or 'strong evidence' vs 'weak evidence') - or they can</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">choose values that don't commit to one or the other if they don't want to make</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the distinction (e.g. 'high' vs 'medium' vs 'low').</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Different assessment frameworks use different qualitative scales, such as 'strong',</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">'moderate', and 'supporting'; 'high', 'medium', and 'low'; classification terms</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">such as 'definitive', 'limited', and 'disputed'; or 'Level A', 'Level B', and</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">'Level C'. These vocabularies are framework-specific and their values are not</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">necessarily equivalent. A profile should define the applicable vocabulary and</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">how its values express strength in the context of the direction of assessment.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">A classification that also conveys direction or other semantics should only</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">be used when appropriate for the strength slot. Use a string for an agreed textual</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">value, or a Coding to capture a term and its code system where appropriate.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Any</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">any_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Coding</span>
 <span class="w">  </span><span class="nt">score</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">score</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A quantitative score that indicates the strength of a Proposition's</span>
@@ -1315,6 +1373,9 @@
 <span class="w">  </span><span class="nt">subject</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">subject</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The Entity or concept about which the Statement is made.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use an Entity if the Statement describes a specific entity in the dataset, or</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a Coding object if it describes a concept from a terminology or code system.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -1322,9 +1383,12 @@
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Proposition</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Any</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">any_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Coding</span>
 <span class="w">  </span><span class="nt">predicate</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">predicate</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The relationship declared to hold between the subject and the object</span>
@@ -1355,6 +1419,8 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The object of a Statement can be any Entity or concept that is related to the</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">subject, e.g. for Genetic Variation subjects the object is often a disease,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">drug, gene, molecular consequence, functional impact on gene or protein.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use an Entity if the Statement describes a specific entity in the dataset, or</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a Coding object if it describes a concept from a terminology or code system.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -1362,9 +1428,12 @@
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Proposition</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Any</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">any_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Coding</span>
 <span class="w">  </span><span class="nt">qualifier</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">qualifier</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An additional piece of information that extends or refines the meaning</span>
@@ -1466,15 +1535,27 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">vs 'low confidence', or 'strong evidence' vs 'weak evidence') - or they can</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">choose values that don't commit to one or the other if they don't want to make</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the distinction (e.g. 'high' vs 'medium' vs 'low').</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Different assessment frameworks use different qualitative scales, such as 'strong',</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">'moderate', and 'supporting'; 'high', 'medium', and 'low'; classification terms</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">such as 'definitive', 'limited', and 'disputed'; or 'Level A', 'Level B', and</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">'Level C'. These vocabularies are framework-specific and their values are not</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">necessarily equivalent. A profile should define the applicable vocabulary and</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">how its values express strength in the context of the direction of assessment.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">A classification that also conveys direction or other semantics should only</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">be used when appropriate for the strength slot. Use a string for an agreed textual</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">value, or a Coding to capture a term and its code system where appropriate.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Any</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">any_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Coding</span>
 <span class="w">  </span><span class="nt">score</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">score</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A quantitative score that indicates the strength of a Proposition's</span>
@@ -1622,15 +1703,20 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">qualifier properties. e.g. the Statement that "BRCA2 c.8023A&gt;G is pathogenic</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">for Breast Cancer" might be annotated to be about the variant 'BRCA2 c.8023A&gt;G',</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and the disease 'Breast Cancer'.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use an Entity if the Information Entity describes a specific entity in the dataset,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or a Coding object if it describes a concept from a terminology or code system.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
-<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Statement</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationEntity</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Any</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">any_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Coding</span>
 <span class="w">  </span><span class="nt">contributions</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">contributions</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Specific actions taken by an Agent toward the creation, modification,</span>

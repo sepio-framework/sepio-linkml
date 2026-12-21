@@ -392,6 +392,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#comments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#applicable-classes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -486,6 +497,10 @@
 
 <h1 id="slot-values">Slot: values</h1>
 <p><em>The specific value or values of the indicated trait or role that define a criterion for group membership (e.g. east Asian, female, adolescent, cancer). The value_operator specifies how the values are interpreted, including values that must be absent.</em></p>
+<h2 id="comments">Comments</h2>
+<ul>
+<li>Select the value type appropriate to the characteristic, such as a Coding for a coded category, a numeric value for a quantitative characteristic, a boolean for a binary characteristic, or a string for a textual value. Profiles may further constrain the value type and permissible values for a particular characteristic.</li>
+</ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/slot/values">sepio_linkml:slot/values</a></p>
 <!-- no inheritance hierarchy -->
 
@@ -509,7 +524,7 @@
 <h2 id="properties">Properties</h2>
 <ul>
 <li>
-<p>Range: <a href="../../types/String/">String</a></p>
+<p>Range: <a href="../../classes/Any/">Any</a>&nbsp;or&nbsp;<br /><a href="../../types/String/">String</a>&nbsp;or&nbsp;<br /><a href="../../classes/Coding/">Coding</a>&nbsp;or&nbsp;<br /><a href="../../types/Integer/">Integer</a>&nbsp;or&nbsp;<br /><a href="../../types/Float/">Float</a>&nbsp;or&nbsp;<br /><a href="../../types/Decimal/">Decimal</a>&nbsp;or&nbsp;<br /><a href="../../types/Boolean/">Boolean</a></p>
 </li>
 <li>
 <p>Multivalued: True</p>
@@ -549,15 +564,27 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">a criterion for group membership (e.g. east Asian, female, adolescent, cancer).</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">The value_operator specifies how the values are interpreted, including values that</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">must be absent.</span>
+<span class="nt">comments</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Select the value type appropriate to the characteristic, such as a Coding for a</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">coded category, a numeric value for a quantitative characteristic, a boolean for</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">a binary characteristic, or a string for a textual value. Profiles may further constrain</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the value type and permissible values for a particular characteristic.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Characteristic</span>
 <span class="nt">domain_of</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Characteristic</span>
-<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Any</span>
 <span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">any_of</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Coding</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">integer</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">float</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">decimal</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">boolean</span>
 </code></pre></div>
 </details>
 

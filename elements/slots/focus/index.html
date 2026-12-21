@@ -500,6 +500,7 @@
 <h2 id="comments">Comments</h2>
 <ul>
 <li>The 'focus' of a StudyResult is what anchors selection of all data items and provenance information that it contains. This focus may be a single participant or subject of a study (e.g. one patient in a clinical study, or one allele in a population frequency analysis). It may be a study group defined as an experimental unit in the study (e.g. a specific treatment arm of a clinical study). Or it may be a variable defined as a unit of analysis in the study (e.g. 'exposure to nicotine' in an analysis correlating this variable with clinical outcomes).</li>
+<li>Use an Entity for a particular study subject, experimental unit, or other modeled focus, or a Coding when the focus is a concept or variable represented by a terminology or code system.</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/slot/focus">sepio_linkml:slot/focus</a></p>
 <!-- no inheritance hierarchy -->
@@ -523,7 +524,7 @@
 </table>
 <h2 id="properties">Properties</h2>
 <ul>
-<li>Range: <a href="../../types/String/">String</a></li>
+<li>Range: <a href="../../classes/Any/">Any</a>&nbsp;or&nbsp;<br /><a href="../../classes/Entity/">Entity</a>&nbsp;or&nbsp;<br /><a href="../../classes/Coding/">Coding</a></li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
@@ -563,14 +564,20 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the study (e.g. a specific treatment arm of a clinical study). Or it may be a variable</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">defined as a unit of analysis in the study (e.g. 'exposure to nicotine' in an analysis</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">correlating this variable with clinical outcomes).</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use an Entity for a particular study subject, experimental unit, or other modeled</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">focus, or a Coding when the focus is a concept or variable represented by a terminology</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or code system.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">StudyResult</span>
 <span class="nt">domain_of</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">StudyResult</span>
-<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Any</span>
 <span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="nt">any_of</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Coding</span>
 </code></pre></div>
 </details>
 

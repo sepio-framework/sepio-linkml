@@ -320,7 +320,7 @@
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
 <h1 id="class-qualifier-qualifier">Class: Qualifier (Qualifier)</h1>
-<p><em>A key-value object used to capture an additional piece of information that extends or refines the meaning of a Statement's core subject - predicate - object 'triple' - by providing additional detail, or constraining the statement to apply in a particular context.</em></p>
+<p><em>A key-value object used to capture an additional piece of information that extends or refines the meaning of the core subject - predicate - object 'triple' of a Statement or Proposition - by providing additional detail, or constraining it to apply in a particular context.</em></p>
 <h2 id="comments">Comments</h2>
 <ul>
 <li>Qualifiers allow representation of more complex, n-ary statements that may not be accommodated by a simple subject-predicate-object (SPO) triple. For example, if a triple asserts that 'Variant X' - predicts sensitivity to - 'Treatment Y', a qualifier can be used to indicate that this applies in the context of a particular 'Disease Z'. Qualifiers can also add information that 'quantifies' aspects of a Statement - e.g. for a Statement triple asserting that a 'Variant X'- causes - 'Phenotype Y', a qualifier can be used to add frequency/penetrance information that quantifies the percentage of carriers in which the phenotype is observed to manifest.</li>
@@ -335,6 +335,13 @@
       Qualifier : name
 
       Qualifier : value
+
+
+
+
+    Qualifier --&gt; "1" Any : value
+    click Any href "../Any"
+
 
 </code></pre>
 <h2 id="inheritance">Inheritance</h2>
@@ -355,13 +362,14 @@
 * Recommended convention is to treat this like the name of an attribute in the model - use snake case syntax, and append 'Qualifier' to the end of the name. e.g. 'diseaseContextQualifier', or 'alleleOriginQualifier'.<br/>
 </details>
 <hr/>
-<p><a href="../../slots/value/">value</a> --&gt; <a href="../../types/String/">String</a> [1] <br/></p>
+<p><a href="../../slots/value/">value</a> --&gt; <a href="../Any/">Any</a> or <br/><a href="../../types/String/">String</a> or <br/><a href="../Entity/">Entity</a> or <br/><a href="../Coding/">Coding</a> or <br/><a href="../../types/Integer/">Integer</a> or <br/><a href="../../types/Float/">Float</a> or <br/><a href="../../types/Decimal/">Decimal</a> or <br/><a href="../../types/Boolean/">Boolean</a> or <br/><a href="../../slots/date/">date</a> or <br/><a href="../../types/Datetime/">Datetime</a> [1] <br/></p>
 <blockquote>
-<p>The value of the qualifier - holding information that refines/extends the meaning of the Statement.</p>
+<p>The value of the qualifier, holding information that refines or extends the meaning of the Statement or Proposition.</p>
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* Value can be of any data type - a string, an integer or float, a uriorcurie, a Coding, etc.<br/>
+* A qualifier value may be a string, an Entity, a Coding, a numeric or boolean value, or a date or date and time. Use an Entity for a value modeled as an entity in its own right, and a Coding for a concept defined by a terminology or code system.<br/>
+* When possible, profiles should constrain the value type and permissible values for specific qualifiers. An application-specific enumeration value may be represented by a string, but the string range alone does not enforce membership in that enumeration. Profiles may define explicitly typed qualifier slots with a named enumeration as their range.<br/>
 </details>
 <hr/>
 <h2 id="usages">Usages</h2>
@@ -419,9 +427,9 @@
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Qualifier</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A key-value object used to capture an additional piece of information</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">that extends or refines the meaning of a Statement's core subject - predicate -</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">object 'triple' - by providing additional detail, or constraining the statement</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">to apply in a particular context.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">that extends or refines the meaning of the core subject - predicate - object 'triple'</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">of a Statement or Proposition - by providing additional detail, or constraining</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">it to apply in a particular context.</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Qualifier</span>
 <span class="nt">comments</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Qualifiers allow representation of more complex, n-ary statements that may not be</span>
@@ -456,11 +464,18 @@
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">  </span><span class="nt">value</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">value</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The value of the qualifier - holding information that refines/extends</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the meaning of the Statement.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The value of the qualifier, holding information that refines or extends</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the meaning of the Statement or Proposition.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Value can be of any data type - a string, an integer or float, a uriorcurie,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a Coding, etc.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A qualifier value may be a string, an Entity, a Coding, a numeric or boolean</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">value, or a date or date and time. Use an Entity for a value modeled as an entity</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in its own right, and a Coding for a concept defined by a terminology or code</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">system.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">When possible, profiles should constrain the value type and permissible values</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">for specific qualifiers. An application-specific enumeration value may be represented</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">by a string, but the string range alone does not enforce membership in that</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">enumeration. Profiles may define explicitly typed qualifier slots with a named</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">enumeration as their range.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
@@ -468,18 +483,28 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Qualifier</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Expression</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Extension</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Any</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">any_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Coding</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">integer</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">float</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">decimal</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">boolean</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">date</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">datetime</span>
 </code></pre></div>
 </details>
 <h3 id="induced">Induced</h3>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Qualifier</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A key-value object used to capture an additional piece of information</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">that extends or refines the meaning of a Statement's core subject - predicate -</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">object 'triple' - by providing additional detail, or constraining the statement</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">to apply in a particular context.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">that extends or refines the meaning of the core subject - predicate - object 'triple'</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">of a Statement or Proposition - by providing additional detail, or constraining</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">it to apply in a particular context.</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Qualifier</span>
 <span class="nt">comments</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Qualifiers allow representation of more complex, n-ary statements that may not be</span>
@@ -515,11 +540,18 @@
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">  </span><span class="nt">value</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">value</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The value of the qualifier - holding information that refines/extends</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the meaning of the Statement.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The value of the qualifier, holding information that refines or extends</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the meaning of the Statement or Proposition.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Value can be of any data type - a string, an integer or float, a uriorcurie,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a Coding, etc.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A qualifier value may be a string, an Entity, a Coding, a numeric or boolean</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">value, or a date or date and time. Use an Entity for a value modeled as an entity</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in its own right, and a Coding for a concept defined by a terminology or code</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">system.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">When possible, profiles should constrain the value type and permissible values</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">for specific qualifiers. An application-specific enumeration value may be represented</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">by a string, but the string range alone does not enforce membership in that</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">enumeration. Profiles may define explicitly typed qualifier slots with a named</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">enumeration as their range.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Qualifier</span>
@@ -528,9 +560,19 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Qualifier</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Expression</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Extension</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Any</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">any_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Coding</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">integer</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">float</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">decimal</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">boolean</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">date</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">datetime</span>
 </code></pre></div>
 </details>
 </article>

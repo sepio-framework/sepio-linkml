@@ -500,6 +500,7 @@
 <h2 id="comments">Comments</h2>
 <ul>
 <li>Values of this attribute can be defined for a given profile based on domain/application needs, but should be framed in qualitative terms (e.g. 'strong', 'moderate', 'weak'). The 'score_of_evidence_provided' attribute can be used to report quantitative assessments of evidence provided.</li>
+<li>Different assessment frameworks use different qualitative scales, such as 'strong', 'moderate', and 'supporting'; 'high', 'medium', and 'low'; classification terms such as 'definitive', 'limited', and 'disputed'; or 'Level A', 'Level B', and 'Level C'. These vocabularies are framework-specific and their values are not necessarily equivalent. A profile should define the applicable vocabulary and how its values express strength in the context of the direction of assessment. A classification that also conveys direction or other semantics should only be used when appropriate for the strength slot. Use a string for an agreed textual value, or a Coding to capture a term and its code system where appropriate.</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/slot/strength_of_evidence_provided">sepio_linkml:slot/strength_of_evidence_provided</a></p>
 <!-- no inheritance hierarchy -->
@@ -523,7 +524,7 @@
 </table>
 <h2 id="properties">Properties</h2>
 <ul>
-<li>Range: <a href="../../types/String/">String</a></li>
+<li>Range: <a href="../../classes/Any/">Any</a>&nbsp;or&nbsp;<br /><a href="../../types/String/">String</a>&nbsp;or&nbsp;<br /><a href="../../classes/Coding/">Coding</a></li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
@@ -560,15 +561,27 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">needs, but should be framed in qualitative terms (e.g. 'strong', 'moderate', 'weak').</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">The 'score_of_evidence_provided' attribute can be used to report quantitative assessments</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">of evidence provided.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Different assessment frameworks use different qualitative scales, such as 'strong',</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">'moderate', and 'supporting'; 'high', 'medium', and 'low'; classification terms</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">such as 'definitive', 'limited', and 'disputed'; or 'Level A', 'Level B', and 'Level</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">C'. These vocabularies are framework-specific and their values are not necessarily</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">equivalent. A profile should define the applicable vocabulary and how its values</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">express strength in the context of the direction of assessment. A classification</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">that also conveys direction or other semantics should only be used when appropriate</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">for the strength slot. Use a string for an agreed textual value, or a Coding to</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">capture a term and its code system where appropriate.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EvidenceLine</span>
 <span class="nt">domain_of</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EvidenceLine</span>
-<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Any</span>
 <span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="nt">any_of</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Coding</span>
 </code></pre></div>
 </details>
 

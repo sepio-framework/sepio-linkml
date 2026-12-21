@@ -391,6 +391,13 @@
 
       Document : is_about
 
+
+
+
+    Document --&gt; "*" Any : is_about
+    click Any href "../Any"
+
+
       Document : label
 
       Document : license
@@ -526,7 +533,7 @@
 </details>
 <hr/>
 <h3 id="inherited-slots">Inherited slots</h3>
-<p><a href="../../slots/is_about/">is_about</a> --&gt; <a href="../../types/String/">String</a> [*] <br/></p>
+<p><a href="../../slots/is_about/">is_about</a> --&gt; <a href="../Any/">Any</a> or <br/><a href="../Entity/">Entity</a> or <br/><a href="../Coding/">Coding</a> [*] <br/></p>
 <blockquote>
 <p>An entity or concept in the world that the information entity describes/is about. <br/></p>
 </blockquote>
@@ -534,6 +541,7 @@
 <details>
 <summary>Implementation Guidance</summary>
 * e.g. In the context of a Statement object, this attribute may be used to indicate entities/concepts it is about, in lieu of providing a more precise description of what the Statement asserts to be true using subject, predicate, object, and qualifier properties. e.g. the Statement that "BRCA2 c.8023A&gt;G is pathogenic for Breast Cancer" might be annotated to be about the variant 'BRCA2 c.8023A&gt;G', and the disease 'Breast Cancer'.<br/>
+* Use an Entity if the Information Entity describes a specific entity in the dataset, or a Coding object if it describes a concept from a terminology or code system.<br/>
 </details>
 <p><a href="../../slots/contributions/">contributions</a> --&gt; <a href="../Contribution/">Contribution</a> [*] <br/></p>
 <blockquote>
@@ -952,15 +960,20 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">qualifier properties. e.g. the Statement that "BRCA2 c.8023A&gt;G is pathogenic</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">for Breast Cancer" might be annotated to be about the variant 'BRCA2 c.8023A&gt;G',</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and the disease 'Breast Cancer'.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use an Entity if the Information Entity describes a specific entity in the dataset,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or a Coding object if it describes a concept from a terminology or code system.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
-<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Document</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationEntity</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Any</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">any_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Coding</span>
 <span class="w">  </span><span class="nt">contributions</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">contributions</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Specific actions taken by an Agent toward the creation, modification,</span>

@@ -224,7 +224,7 @@ classes:
         multivalued: true
       reported_in:
         description: >-
-          A document, dataset, or other source in which the information represented by the
+          A document, dataset, or other resource in which the information represented by the
           Information Entity is reported.
         comments:
           - >-
@@ -237,7 +237,7 @@ classes:
             value. Use this attribute for sources known to report the information itself, rather
             than sources that only report evidence for it.
           - >-
-            Unlike sources and the more specific evidence source properties, reported_in does
+            Unlike 'sources' and the more specific evidence source properties, reported_in does
             not assert that information from the identified source was actually used. A source
             that both reports the information and was used may be captured in both reported_in
             and the appropriate source property.
@@ -257,7 +257,7 @@ classes:
           - >-
             Use sources when information from the source was actually used to obtain, generate,
             or assess the Information Entity, including when it is not known whether the retrieved
-            information was the information itself or evidence informing it. Use reported_in for
+            information was the information itself or evidence supporting it. Use reported_in for
             sources known to report the information, without implying that they were used.
           - >-
             For a Statement, use evidence_sources when it is known that a source provided

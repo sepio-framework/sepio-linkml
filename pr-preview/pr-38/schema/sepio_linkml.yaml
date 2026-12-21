@@ -722,7 +722,7 @@ slots:
     - Implementers should define a relevant source of codes or terms to use here,
       based on the needs of the domain or application.
     from_schema: https://w3id.org/sepio-model
-    status: Informative
+    status: Draft
     slot_uri: sepio-model:information_quality
     alias: information_quality
     owner: InformationEntity
@@ -780,7 +780,7 @@ slots:
     name: method__urls
     description: The URL/web address from which the Method can be retrieved.
     from_schema: https://w3id.org/sepio-model
-    status: Informative
+    status: Draft
     slot_uri: sepio-model:urls
     alias: urls
     owner: Method
@@ -2929,8 +2929,9 @@ classes:
     comments:
     - Data is used here in its informatic sense, encompassing textual content, structured
       records, scientific Data, knowledge claims, and associated metadata.
-    - A DataSource may be an InformationEntity whose content is directly accessed,
-      or a system such as an InformationResource through which content is made available.
+    - A DataSource may be an InformationEntity whose content is directly accessed
+      (e.g. a  Document, or DataSet), or a larger system such as an InformationResource
+      through which content is made available.
     - DataSources may be used to obtain EvidenceItems, but they need not themselves
       be evidence items. A DataSource often provides many items of information, only
       a small subset of which is relevant to a particular evidence assessment.
@@ -3156,7 +3157,7 @@ classes:
           Assertions, the relevance and abundance of supporting evidence.
         - Implementers should define a relevant source of codes or terms to use here,
           based on the needs of the domain or application.
-        status: Informative
+        status: Draft
         range: Coding
         required: false
         multivalued: false
@@ -3225,7 +3226,7 @@ classes:
       urls:
         name: urls
         description: The URL/web address from which the Method can be retrieved.
-        status: Informative
+        status: Draft
         range: uri
         required: false
         multivalued: true
@@ -3342,7 +3343,7 @@ classes:
     name: TextPassage
     definition_uri: https://w3id.org/sepio-model/TextPassage
     description: An Information Entity representing a bounded sequence of characters
-      reproduced from the textual content of a DataSource.
+      reproduced from the source text.
     title: Text Passage
     comments:
     - A TextPassage represents the textual expression of information as a sequence
@@ -5364,6 +5365,6 @@ classes:
     class_uri: linkml:Any
 metamodel_version: 1.12.0
 source_file: sepio_linkml.yaml
-source_file_date: '2026-12-21T21:59:55'
+source_file_date: '2026-12-21T22:17:42'
 source_file_size: 616
 

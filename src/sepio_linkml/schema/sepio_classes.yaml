@@ -645,8 +645,9 @@ classes:
         versions of each dataset, and provide access to its content through APIs, query endpoints,
         streaming services, data downloads, web portals, or other interfaces.
       - >-
-        An InformationResource is distinct from the InformationEntities whose content it makes
-        available, and from the Agents responsible for its maintenance and operation.
+        An InformationResource is distinct from the DataSets or other InformationEntities whose
+        content it makes available, and from the Agents responsible for its maintenance and
+        operation.
       - >-
         InformationResources may serve as sources from which evidence items are obtained through
         manual curation or automated retrieval and ingest activities, but are generally too
@@ -709,7 +710,7 @@ classes:
         multivalued: false
       resource_version:
         description: >-
-          The designation of a particular version or release of the InformationResource.
+          The designation of a particular version or release of the InformationResource, if relevant.
         comments:
           - >-
             When no version is specified, the object represents the resource without reference

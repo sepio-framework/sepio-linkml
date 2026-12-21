@@ -105,6 +105,14 @@
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/classes/TextLocation/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/classes/TextPassage/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
          <loc>https://sepio-framework.github.io/sepio-linkml/elements/classes/Utility/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
@@ -193,6 +201,10 @@
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/end_offset/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
          <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/evidence_item_sources/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
@@ -265,6 +277,10 @@
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/location_description/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
          <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/member_count/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
@@ -285,6 +301,14 @@
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/page/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/paragraph/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
          <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/performed_by/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
@@ -294,6 +318,10 @@
     </url>
     <url>
          <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/predicate/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/prefix_text/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
@@ -337,7 +365,15 @@
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/section/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
          <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/source_data_set/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/source_version/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
@@ -346,6 +382,10 @@
     </url>
     <url>
          <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/specified_by/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/start_offset/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
@@ -377,6 +417,10 @@
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/suffix_text/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
          <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/supporting_method_types/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
@@ -398,6 +442,14 @@
     </url>
     <url>
          <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/target_proposition/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/text/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/text_location/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>

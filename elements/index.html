@@ -635,6 +635,10 @@
 <td>A collection of data items from a single study that pertain to a particular subject or experimental unit in the study, along with optional provenance information describing how these data items were generated.</td>
 </tr>
 <tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="classes/TextPassage/">TextPassage</a></td>
+<td>An Information Entity representing a bounded sequence of characters reproduced from a textual information source.</td>
+</tr>
+<tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="classes/Proposition/">Proposition</a></td>
 <td>An abstract entity representing a possible fact that is either true or false.</td>
 </tr>
@@ -669,6 +673,10 @@
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="classes/RecordMetadata/">RecordMetadata</a></td>
 <td>A reusable structure that encapsulates provenance metadata about a serialized data record or object in a particular dataset (as opposed to provenance of the real world entity this record or object represents).</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="classes/TextLocation/">TextLocation</a></td>
+<td>A structure specifying the position or location of a passage of text within an information source.</td>
 </tr>
 </tbody>
 </table>
@@ -762,6 +770,10 @@
 <td>A <code>Digital Object Identifier &lt;https://www.doi.org/the-identifier/what-is-a-doi/&gt;_</code> for the document.</td>
 </tr>
 <tr>
+<td><a href="slots/end_offset/">end_offset</a></td>
+<td>The zero-based character position immediately following the last character of the passage, exclusive.</td>
+</tr>
+<tr>
 <td><a href="slots/evidence_item_sources/">evidence_item_sources</a></td>
 <td>An information resource (e.g. document, dataset, digital resource such as a database or  knowledgebase) that provides information interpreted as evidence in building an Evidence Line.</td>
 </tr>
@@ -834,6 +846,10 @@
 <td>A specific license that dictates legal permissions for how a document can be used (by whom, where, for what purposes, with what additional requirements, etc.)</td>
 </tr>
 <tr>
+<td><a href="slots/location_description/">location_description</a></td>
+<td>Additional free-text information describing the location of the passage within the source.</td>
+</tr>
+<tr>
 <td><a href="slots/member_count/">member_count</a></td>
 <td>The total number of individual members in the StudyGroup.</td>
 </tr>
@@ -854,6 +870,14 @@
 <td>An entity that was output from the Activity (could be material or information)</td>
 </tr>
 <tr>
+<td><a href="slots/page/">page</a></td>
+<td>The page number or page label associated with the passage.</td>
+</tr>
+<tr>
+<td><a href="slots/paragraph/">paragraph</a></td>
+<td>The position of the relevant paragraph within a specified source or section.</td>
+</tr>
+<tr>
 <td><a href="slots/performed_by/">performed_by</a></td>
 <td>An Agent who participated in executing the Activity.</td>
 </tr>
@@ -864,6 +888,10 @@
 <tr>
 <td><a href="slots/predicate/">predicate</a></td>
 <td>The relationship declared to hold between the subject and the object of the Statement.</td>
+</tr>
+<tr>
+<td><a href="slots/prefix_text/">prefix_text</a></td>
+<td>Text occurring immediately before the passage in the source, which may help locate it.</td>
 </tr>
 <tr>
 <td><a href="slots/proposition/">proposition</a></td>
@@ -906,8 +934,16 @@
 <td>A quantitative score indicating the strength of support that an Evidence Line is determined to provide for or against its target Proposition, evaluated relative to the direction indicated by the direction_of_evidence_provided value.</td>
 </tr>
 <tr>
+<td><a href="slots/section/">section</a></td>
+<td>The named or numbered section of the information source containing the passage.</td>
+</tr>
+<tr>
 <td><a href="slots/source_data_set/">source_data_set</a></td>
 <td>A larger DataSet from which the content of the StudyResult was derived.</td>
+</tr>
+<tr>
+<td><a href="slots/source_version/">source_version</a></td>
+<td>The version of the information source captured in the reported_in slot, from which the passage was obtained.</td>
 </tr>
 <tr>
 <td><a href="slots/sources/">sources</a></td>
@@ -916,6 +952,10 @@
 <tr>
 <td><a href="slots/specified_by/">specified_by</a></td>
 <td>A specification that describes all or part of the process that led to creation of the Information Entity.</td>
+</tr>
+<tr>
+<td><a href="slots/start_offset/">start_offset</a></td>
+<td>The zero-based character position at which the passage begins, inclusive.</td>
 </tr>
 <tr>
 <td><a href="slots/statement_text/">statement_text</a></td>
@@ -946,6 +986,10 @@
 <td>A specific type of method that a Method instance represents (e.g. 'Variant Interpretation Guideline', or 'Experimental Protocol').</td>
 </tr>
 <tr>
+<td><a href="slots/suffix_text/">suffix_text</a></td>
+<td>Text occurring immediately after the passage in the source, which may help locate it.</td>
+</tr>
+<tr>
 <td><a href="slots/supporting_method_types/">supporting_method_types</a></td>
 <td>Types of methodological approaches that were executed to directly or indirectly support creation of the Information Entity.</td>
 </tr>
@@ -968,6 +1012,14 @@
 <tr>
 <td><a href="slots/target_proposition/">target_proposition</a></td>
 <td>The possible fact against which evidence items contained in an Evidence Line were collectively evaluated, in determining the overall strength and direction of support they provide. For example, in an ACMG Guideline-based assessment of variant pathogenicity, the support provided by distinct lines of evidence are assessed against a target proposition that some variant is pathogenic for a specific disease.</td>
+</tr>
+<tr>
+<td><a href="slots/text/">text</a></td>
+<td>The sequence of characters that constitutes the TextPassage.</td>
+</tr>
+<tr>
+<td><a href="slots/text_location/">text_location</a></td>
+<td>Information identifying where the passage occurs within its source.</td>
 </tr>
 <tr>
 <td><a href="slots/title/">title</a></td>

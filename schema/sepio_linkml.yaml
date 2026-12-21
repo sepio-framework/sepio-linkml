@@ -786,6 +786,63 @@ slots:
     range: string
     required: false
     multivalued: false
+  textPassage__text:
+    name: textPassage__text
+    description: The sequence of characters that constitutes the TextPassage.
+    comments:
+    - The text should reproduce the wording of the identified source rather than provide
+      a paraphrase or generated summary. Document any normalization of whitespace,
+      line breaks, character encoding, or other processing that affects the representation
+      of the source text.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    slot_uri: sepio-model:text
+    alias: text
+    owner: TextPassage
+    domain_of:
+    - TextPassage
+    range: string
+    required: true
+    multivalued: false
+  textPassage__text_location:
+    name: textPassage__text_location
+    description: Information identifying where the passage occurs within its source.
+    comments:
+    - Use the TextLocation structure to provide the location in the source identified
+      by reported_in. Profiles may require particular kinds of location information,
+      such as section names or character offsets, to facilitate retrieval and verification
+      of a passage.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    slot_uri: sepio-model:text_location
+    alias: text_location
+    owner: TextPassage
+    domain_of:
+    - TextPassage
+    range: TextLocation
+    required: false
+    multivalued: false
+    inlined: true
+    inlined_as_list: true
+  textPassage__source_version:
+    name: textPassage__source_version
+    description: The version of the information source captured in the reported_in
+      slot, from which the passage was obtained.
+    comments:
+    - Use this slot when the information source identifier or object does not itself
+      identify the version or revision from which the passage was obtained. Where
+      the source is already represented as a version-specific object, this information
+      may be redundant and can be omitted.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    slot_uri: sepio-model:source_version
+    alias: source_version
+    owner: TextPassage
+    domain_of:
+    - TextPassage
+    range: string
+    required: false
+    multivalued: false
   dataItem__subtype:
     name: dataItem__subtype
     description: A specific type of data the DataItem instance represents (e.g. a
@@ -2148,6 +2205,141 @@ slots:
     range: string
     required: true
     multivalued: false
+  textLocation__section:
+    name: textLocation__section
+    description: The named or numbered section of the information source containing
+      the passage.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    slot_uri: sepio-model:section
+    alias: section
+    owner: TextLocation
+    domain_of:
+    - TextLocation
+    range: string
+    required: false
+    multivalued: false
+  textLocation__page:
+    name: textLocation__page
+    description: The page number or page label associated with the passage.
+    comments:
+    - A string range accommodates numeric page labels as well as Roman numerals, supplementary
+      page labels, and other pagination conventions. Document the pagination convention
+      when source representations differ.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    slot_uri: sepio-model:page
+    alias: page
+    owner: TextLocation
+    domain_of:
+    - TextLocation
+    range: string
+    required: false
+    multivalued: false
+  textLocation__paragraph:
+    name: textLocation__paragraph
+    description: The position of the relevant paragraph within a specified source
+      or section.
+    comments:
+    - Use a one-based paragraph index and identify the scope of the index when needed
+      (e.g. within a section rather than the entire source).
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    slot_uri: sepio-model:paragraph
+    alias: paragraph
+    owner: TextLocation
+    domain_of:
+    - TextLocation
+    range: integer
+    required: false
+    multivalued: false
+    minimum_value: 1
+  textLocation__start_offset:
+    name: textLocation__start_offset
+    description: The zero-based character position at which the passage begins, inclusive.
+    comments:
+    - 'Character offsets follow the convention of the W3C Web Annotation Data Model
+      (https://www.w3.org/TR/annotation-model/): offsets are zero-based, the start
+      position is inclusive, and the end position is exclusive. When both are supplied,
+      the end position must be greater than the start position for a non-empty passage.'
+    - Offsets must be interpreted relative to a defined textual representation of
+      the source. PDF-extracted text, HTML, and normalized plain text may have different
+      character positions. Implementers should document the representation, text normalization,
+      offset scope, and counting convention used; counting Unicode code points rather
+      than bytes is recommended.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    slot_uri: sepio-model:start_offset
+    alias: start_offset
+    owner: TextLocation
+    domain_of:
+    - TextLocation
+    range: integer
+    required: false
+    multivalued: false
+    minimum_value: 0
+  textLocation__end_offset:
+    name: textLocation__end_offset
+    description: The zero-based character position immediately following the last
+      character of the passage, exclusive.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    slot_uri: sepio-model:end_offset
+    alias: end_offset
+    owner: TextLocation
+    domain_of:
+    - TextLocation
+    range: integer
+    required: false
+    multivalued: false
+    minimum_value: 0
+  textLocation__location_description:
+    name: textLocation__location_description
+    description: Additional free-text information describing the location of the passage
+      within the source.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    slot_uri: sepio-model:location_description
+    alias: location_description
+    owner: TextLocation
+    domain_of:
+    - TextLocation
+    range: string
+    required: false
+    multivalued: false
+  textLocation__prefix_text:
+    name: textLocation__prefix_text
+    description: Text occurring immediately before the passage in the source, which
+      may help locate it.
+    comments:
+    - The prefix and suffix slots capture text immediately adjacent to the passage,
+      helping distinguish repeated occurrences of the same character sequence. They
+      are intended to align with the contextual matching approach of the W3C Text
+      Quote Selector.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    slot_uri: sepio-model:prefix_text
+    alias: prefix_text
+    owner: TextLocation
+    domain_of:
+    - TextLocation
+    range: string
+    required: false
+    multivalued: false
+  textLocation__suffix_text:
+    name: textLocation__suffix_text
+    description: Text occurring immediately after the passage in the source, which
+      may help locate it.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    slot_uri: sepio-model:suffix_text
+    alias: suffix_text
+    owner: TextLocation
+    domain_of:
+    - TextLocation
+    range: string
+    required: false
+    multivalued: false
   recordMetadata__record_identifier:
     name: recordMetadata__record_identifier
     description: The identifier of the record described in the RecordMetadata object
@@ -2731,6 +2923,107 @@ classes:
         required: false
         multivalued: false
     class_uri: sepio-model:Document
+  TextPassage:
+    name: TextPassage
+    definition_uri: https://w3id.org/sepio-model/TextPassage
+    description: An Information Entity representing a bounded sequence of characters
+      reproduced from a textual information source.
+    title: Text Passage
+    comments:
+    - A TextPassage represents the textual expression of information as a sequence
+      of characters, rather than a structured semantic representation of the information
+      those characters convey. It is distinct from the physical or digital artifact
+      that carries the text, and from the particular data record in which the passage
+      is encoded.
+    - A TextPassage may express one or more Statements, report DataItems or StudyResults,
+      describe methods, or convey other types of information. It need not express
+      a Statement or assert the validity of a Proposition. When a structured representation
+      of the information conveyed by a passage is desired, separate InformationEntity
+      objects of the appropriate type can be created to represent that information.
+    - TextPassages can be obtained through manual curation or automated extraction
+      methods and evaluated as evidence in assessing the validity of a Proposition,
+      without first translating the information the text conveys into structured data
+      or Statements. Evidence direction and strength are assessed in the context of
+      the EvidenceLine or Statement that uses the passage as evidence, rather than
+      being intrinsic properties of the passage.
+    - The inherited reported_in slot identifies the information source containing
+      the passage. The  inherited contributions and associated Activity properties
+      can capture the agents, methods, and dates involved in extracting, selecting,
+      or verifying the passage.
+    - The inherited date_authored slot refers to when the original textual content
+      was authored, if known, rather than when a curator or software agent extracted
+      it. Use record_metadata for provenance specific to the data record encoding
+      the TextPassage.
+    - Implementers should generally identify a particular occurrence of text in a
+      particular source and version as a TextPassage. Identical text occurring in
+      different sources may be represented by distinct TextPassage objects to preserve
+      their provenance. Where more than one source is reported, ensure that any text_location
+      or source_version information unambiguously pertains to the intended source;
+      profiles may constrain this to a single source where appropriate.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    is_a: InformationEntity
+    slots:
+    - entity__id
+    - entity__identifiers
+    - entity__type
+    - entity__label
+    - entity__alternative_labels
+    - entity__description
+    - entity__extensions
+    - informationEntity__is_about
+    - informationEntity__contributions
+    - informationEntity__date_authored
+    - informationEntity__specified_by
+    - informationEntity__supporting_methods
+    - informationEntity__supporting_method_types
+    - informationEntity__derived_from
+    - informationEntity__reported_in
+    - informationEntity__sources
+    - informationEntity__information_quality
+    - informationEntity__record_metadata
+    - textPassage__text
+    - textPassage__text_location
+    - textPassage__source_version
+    attributes:
+      text:
+        name: text
+        description: The sequence of characters that constitutes the TextPassage.
+        comments:
+        - The text should reproduce the wording of the identified source rather than
+          provide a paraphrase or generated summary. Document any normalization of
+          whitespace, line breaks, character encoding, or other processing that affects
+          the representation of the source text.
+        status: Draft
+        range: string
+        required: true
+        multivalued: false
+      text_location:
+        name: text_location
+        description: Information identifying where the passage occurs within its source.
+        comments:
+        - Use the TextLocation structure to provide the location in the source identified
+          by reported_in. Profiles may require particular kinds of location information,
+          such as section names or character offsets, to facilitate retrieval and
+          verification of a passage.
+        status: Draft
+        range: TextLocation
+        required: false
+        multivalued: false
+      source_version:
+        name: source_version
+        description: The version of the information source captured in the reported_in
+          slot, from which the passage was obtained.
+        comments:
+        - Use this slot when the information source identifier or object does not
+          itself identify the version or revision from which the passage was obtained.
+          Where the source is already represented as a version-specific object, this
+          information may be redundant and can be omitted.
+        status: Draft
+        range: string
+        required: false
+        multivalued: false
+    class_uri: sepio-model:TextPassage
   DataItem:
     name: DataItem
     definition_uri: https://w3id.org/sepio-model/DataItem
@@ -4229,6 +4522,123 @@ classes:
         required: true
         multivalued: false
     class_uri: sepio-model:Extension
+  TextLocation:
+    name: TextLocation
+    definition_uri: https://w3id.org/sepio-model/TextLocation
+    description: A structure specifying the position or location of a passage of text
+      within an information source.
+    title: Text Location
+    comments:
+    - TextLocation describes where a TextPassage occurs, rather than capturing the
+      passage itself. It provides human-readable or machine-actionable location information
+      to support retrieval, verification, and disambiguation of text within an information
+      source.
+    - Profiles may require one or more particular location properties according to
+      the needs of the application and the kinds of sources being used. Use location_description
+      for additional location details that cannot be expressed by the other properties.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    is_a: Utility
+    slots:
+    - textLocation__section
+    - textLocation__page
+    - textLocation__paragraph
+    - textLocation__start_offset
+    - textLocation__end_offset
+    - textLocation__location_description
+    - textLocation__prefix_text
+    - textLocation__suffix_text
+    attributes:
+      section:
+        name: section
+        description: The named or numbered section of the information source containing
+          the passage.
+        status: Draft
+        range: string
+        required: false
+        multivalued: false
+      page:
+        name: page
+        description: The page number or page label associated with the passage.
+        comments:
+        - A string range accommodates numeric page labels as well as Roman numerals,
+          supplementary page labels, and other pagination conventions. Document the
+          pagination convention when source representations differ.
+        status: Draft
+        range: string
+        required: false
+        multivalued: false
+      paragraph:
+        name: paragraph
+        description: The position of the relevant paragraph within a specified source
+          or section.
+        comments:
+        - Use a one-based paragraph index and identify the scope of the index when
+          needed (e.g. within a section rather than the entire source).
+        status: Draft
+        range: integer
+        required: false
+        multivalued: false
+        minimum_value: 1
+      start_offset:
+        name: start_offset
+        description: The zero-based character position at which the passage begins,
+          inclusive.
+        comments:
+        - 'Character offsets follow the convention of the W3C Web Annotation Data
+          Model (https://www.w3.org/TR/annotation-model/): offsets are zero-based,
+          the start position is inclusive, and the end position is exclusive. When
+          both are supplied, the end position must be greater than the start position
+          for a non-empty passage.'
+        - Offsets must be interpreted relative to a defined textual representation
+          of the source. PDF-extracted text, HTML, and normalized plain text may have
+          different character positions. Implementers should document the representation,
+          text normalization, offset scope, and counting convention used; counting
+          Unicode code points rather than bytes is recommended.
+        status: Draft
+        range: integer
+        required: false
+        multivalued: false
+        minimum_value: 0
+      end_offset:
+        name: end_offset
+        description: The zero-based character position immediately following the last
+          character of the passage, exclusive.
+        status: Draft
+        range: integer
+        required: false
+        multivalued: false
+        minimum_value: 0
+      location_description:
+        name: location_description
+        description: Additional free-text information describing the location of the
+          passage within the source.
+        status: Draft
+        range: string
+        required: false
+        multivalued: false
+      prefix_text:
+        name: prefix_text
+        description: Text occurring immediately before the passage in the source,
+          which may help locate it.
+        comments:
+        - The prefix and suffix slots capture text immediately adjacent to the passage,
+          helping distinguish repeated occurrences of the same character sequence.
+          They are intended to align with the contextual matching approach of the
+          W3C Text Quote Selector.
+        status: Draft
+        range: string
+        required: false
+        multivalued: false
+      suffix_text:
+        name: suffix_text
+        description: Text occurring immediately after the passage in the source, which
+          may help locate it.
+        status: Draft
+        range: string
+        required: false
+        multivalued: false
+    class_uri: sepio-model:TextLocation
   RecordMetadata:
     name: RecordMetadata
     definition_uri: https://w3id.org/sepio-model/RecordMetadata
@@ -4356,6 +4766,6 @@ classes:
     class_uri: sepio-model:Characteristic
 metamodel_version: 1.12.0
 source_file: sepio_linkml.yaml
-source_file_date: '2026-12-21T03:02:53'
+source_file_date: '2026-12-21T20:18:31'
 source_file_size: 616
 

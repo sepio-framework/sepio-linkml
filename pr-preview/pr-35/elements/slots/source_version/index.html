@@ -496,10 +496,10 @@
 
 
 <h1 id="slot-source_version">Slot: source_version</h1>
-<p><em>The version of the information source from which the passage was obtained.</em></p>
+<p><em>The version of the information source captured in the reported_in slot, from which the passage was obtained.</em></p>
 <h2 id="comments">Comments</h2>
 <ul>
-<li>Use this slot when the source identifier does not itself identify the version or revision from which the passage was obtained. Where the source is already represented as a version-specific object, this information may be redundant and can be omitted.</li>
+<li>Use this slot when the information source identifier or object does not itself identify the version or revision from which the passage was obtained. Where the source is already represented as a version-specific object, this information may be redundant and can be omitted.</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/slot/source_version">sepio_linkml:slot/source_version</a></p>
 <!-- no inheritance hierarchy -->
@@ -552,11 +552,13 @@
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">source_version</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The version of the information source from which the passage was obtained.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The version of the information source captured in the reported_in slot,</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">from which the passage was obtained.</span>
 <span class="nt">comments</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use this slot when the source identifier does not itself identify the version or</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">revision from which the passage was obtained. Where the source is already represented</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">as a version-specific object, this information may be redundant and can be omitted.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use this slot when the information source identifier or object does not itself identify</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the version or revision from which the passage was obtained. Where the source is</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">already represented as a version-specific object, this information may be redundant</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and can be omitted.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>

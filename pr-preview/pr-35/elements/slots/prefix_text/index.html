@@ -8,7 +8,7 @@
       
       
       
-        <link rel="canonical" href="https://sepio-framework.github.io/sepio-linkml/elements/slots/suffix/">
+        <link rel="canonical" href="https://sepio-framework.github.io/sepio-linkml/elements/slots/prefix_text/">
       
       
       
@@ -21,7 +21,7 @@
     
     
       
-        <title>Slot: suffix - sepio-linkml</title>
+        <title>Slot: prefix_text - sepio-linkml</title>
       
     
     
@@ -74,7 +74,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#slot-suffix" class="md-skip">
+        <a href="#slot-prefix_text" class="md-skip">
           Skip to content
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Slot: suffix
+              Slot: prefix_text
             
           </span>
         </div>
@@ -392,6 +392,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#comments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#applicable-classes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -484,9 +495,13 @@
   
 
 
-<h1 id="slot-suffix">Slot: suffix</h1>
-<p><em>Text occurring immediately after the passage in the source, which may help locate it.</em></p>
-<p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/slot/suffix">sepio_linkml:slot/suffix</a></p>
+<h1 id="slot-prefix_text">Slot: prefix_text</h1>
+<p><em>Text occurring immediately before the passage in the source, which may help locate it.</em></p>
+<h2 id="comments">Comments</h2>
+<ul>
+<li>The prefix and suffix slots capture text immediately adjacent to the passage, helping distinguish repeated occurrences of the same character sequence. They are intended to align with the contextual matching approach of the W3C Text Quote Selector.</li>
+</ul>
+<p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/slot/prefix_text">sepio_linkml:slot/prefix_text</a></p>
 <!-- no inheritance hierarchy -->
 
 <h2 id="applicable-classes">Applicable Classes</h2>
@@ -526,19 +541,23 @@
 <tbody>
 <tr>
 <td>self</td>
-<td>sepio_linkml:suffix</td>
+<td>sepio_linkml:prefix_text</td>
 </tr>
 <tr>
 <td>native</td>
-<td>sepio_linkml:suffix</td>
+<td>sepio_linkml:prefix_text</td>
 </tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
-<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">suffix</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Text occurring immediately after the passage in the source, which may</span>
+<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">prefix_text</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Text occurring immediately before the passage in the source, which may</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">help locate it.</span>
+<span class="nt">comments</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The prefix and suffix slots capture text immediately adjacent to the passage, helping</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">distinguish repeated occurrences of the same character sequence. They are intended</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">to align with the contextual matching approach of the W3C Text Quote Selector.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>

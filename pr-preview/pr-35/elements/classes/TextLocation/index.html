@@ -324,9 +324,6 @@
 <h2 id="comments">Comments</h2>
 <ul>
 <li>TextLocation describes where a TextPassage occurs, rather than capturing the passage itself. It provides human-readable or machine-actionable location information to support retrieval, verification, and disambiguation of text within an information source.</li>
-<li>Character offsets follow the convention of the W3C Web Annotation Data Model (<a href="https://www.w3.org/TR/annotation-model/">https://www.w3.org/TR/annotation-model/</a>): offsets are zero-based, the start position is inclusive, and the end position is exclusive. When both are supplied, the end position must be greater than the start position for a non-empty passage.</li>
-<li>Offsets must be interpreted relative to a defined textual representation of the source. PDF-extracted text, HTML, and normalized plain text may have different character positions. Implementers should document the representation, text normalization, offset scope, and counting convention used; counting Unicode code points rather than bytes is recommended.</li>
-<li>The prefix and suffix slots capture text immediately adjacent to the passage, helping distinguish repeated occurrences of the same character sequence. They are intended to align with the contextual matching approach of the W3C Text Quote Selector.</li>
 <li>Profiles may require one or more particular location properties according to the needs of the application and the kinds of sources being used. Use location_description for additional location details that cannot be expressed by the other properties.</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/class/TextLocation">sepio_linkml:class/TextLocation</a></p>
@@ -344,13 +341,13 @@
 
       TextLocation : paragraph
 
-      TextLocation : prefix
+      TextLocation : prefix_text
 
       TextLocation : section
 
       TextLocation : start_offset
 
-      TextLocation : suffix
+      TextLocation : suffix_text
 
 </code></pre>
 <h2 id="inheritance">Inheritance</h2>
@@ -389,6 +386,11 @@
 <blockquote>
 <p>The zero-based character position at which the passage begins, inclusive.</p>
 </blockquote>
+<details>
+<summary>Implementation Guidance</summary>
+* Character offsets follow the convention of the W3C Web Annotation Data Model (https://www.w3.org/TR/annotation-model/): offsets are zero-based, the start position is inclusive, and the end position is exclusive. When both are supplied, the end position must be greater than the start position for a non-empty passage.<br/>
+* Offsets must be interpreted relative to a defined textual representation of the source. PDF-extracted text, HTML, and normalized plain text may have different character positions. Implementers should document the representation, text normalization, offset scope, and counting convention used; counting Unicode code points rather than bytes is recommended.<br/>
+</details>
 <hr/>
 <p><a href="../../slots/end_offset/">end_offset</a> --&gt; <a href="../../types/Integer/">Integer</a> [0..1] <br/></p>
 <blockquote>
@@ -400,12 +402,16 @@
 <p>Additional free-text information describing the location of the passage within the source.</p>
 </blockquote>
 <hr/>
-<p><a href="../../slots/prefix/">prefix</a> --&gt; <a href="../../types/String/">String</a> [0..1] <br/></p>
+<p><a href="../../slots/prefix_text/">prefix_text</a> --&gt; <a href="../../types/String/">String</a> [0..1] <br/></p>
 <blockquote>
 <p>Text occurring immediately before the passage in the source, which may help locate it.</p>
 </blockquote>
+<details>
+<summary>Implementation Guidance</summary>
+* The prefix and suffix slots capture text immediately adjacent to the passage, helping distinguish repeated occurrences of the same character sequence. They are intended to align with the contextual matching approach of the W3C Text Quote Selector.<br/>
+</details>
 <hr/>
-<p><a href="../../slots/suffix/">suffix</a> --&gt; <a href="../../types/String/">String</a> [0..1] <br/></p>
+<p><a href="../../slots/suffix_text/">suffix_text</a> --&gt; <a href="../../types/String/">String</a> [0..1] <br/></p>
 <blockquote>
 <p>Text occurring immediately after the passage in the source, which may help locate it.</p>
 </blockquote>
@@ -466,18 +472,6 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">itself. It provides human-readable or machine-actionable location information to</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">support retrieval, verification, and disambiguation of text within an information</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">source.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Character</span><span class="nv"> </span><span class="s">offsets</span><span class="nv"> </span><span class="s">follow</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">convention</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">W3C</span><span class="nv"> </span><span class="s">Web</span><span class="nv"> </span><span class="s">Annotation</span><span class="nv"> </span><span class="s">Data</span><span class="nv"> </span><span class="s">Model</span><span class="nv"> </span><span class="s">(https://www.w3.org/TR/annotation-model/):</span>
-<span class="w">  </span><span class="s">offsets</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">zero-based,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">start</span><span class="nv"> </span><span class="s">position</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">inclusive,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">end</span><span class="nv"> </span><span class="s">position</span><span class="nv"> </span><span class="s">is</span>
-<span class="w">  </span><span class="s">exclusive.</span><span class="nv"> </span><span class="s">When</span><span class="nv"> </span><span class="s">both</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">supplied,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">end</span><span class="nv"> </span><span class="s">position</span><span class="nv"> </span><span class="s">must</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">greater</span><span class="nv"> </span><span class="s">than</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">start</span>
-<span class="w">  </span><span class="s">position</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">non-empty</span><span class="nv"> </span><span class="s">passage.'</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Offsets must be interpreted relative to a defined textual representation of the</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">source. PDF-extracted text, HTML, and normalized plain text may have different character</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">positions. Implementers should document the representation, text normalization,</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">offset scope, and counting convention used; counting Unicode code points rather</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">than bytes is recommended.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The prefix and suffix slots capture text immediately adjacent to the passage, helping</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">distinguish repeated occurrences of the same character sequence. They are intended</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">to align with the contextual matching approach of the W3C Text Quote Selector.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Profiles may require one or more particular location properties according to the</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">needs of the application and the kinds of sources being used. Use location_description</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">for additional location details that cannot be expressed by the other properties.</span>
@@ -531,6 +525,16 @@
 <span class="w">  </span><span class="nt">start_offset</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">start_offset</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The zero-based character position at which the passage begins, inclusive.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Character</span><span class="nv"> </span><span class="s">offsets</span><span class="nv"> </span><span class="s">follow</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">convention</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">W3C</span><span class="nv"> </span><span class="s">Web</span><span class="nv"> </span><span class="s">Annotation</span><span class="nv"> </span><span class="s">Data</span><span class="nv"> </span><span class="s">Model</span>
+<span class="w">      </span><span class="s">(https://www.w3.org/TR/annotation-model/):</span><span class="nv"> </span><span class="s">offsets</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">zero-based,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">start</span>
+<span class="w">      </span><span class="s">position</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">inclusive,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">end</span><span class="nv"> </span><span class="s">position</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">exclusive.</span><span class="nv"> </span><span class="s">When</span><span class="nv"> </span><span class="s">both</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">supplied,</span>
+<span class="w">      </span><span class="s">the</span><span class="nv"> </span><span class="s">end</span><span class="nv"> </span><span class="s">position</span><span class="nv"> </span><span class="s">must</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">greater</span><span class="nv"> </span><span class="s">than</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">start</span><span class="nv"> </span><span class="s">position</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">non-empty</span><span class="nv"> </span><span class="s">passage.'</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Offsets must be interpreted relative to a defined textual representation of</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the source. PDF-extracted text, HTML, and normalized plain text may have different</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">character positions. Implementers should document the representation, text normalization,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">offset scope, and counting convention used; counting Unicode code points rather</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">than bytes is recommended.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -565,10 +569,15 @@
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">  </span><span class="nt">prefix</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">prefix</span>
+<span class="w">  </span><span class="nt">prefix_text</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">prefix_text</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Text occurring immediately before the passage in the source, which</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">may help locate it.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The prefix and suffix slots capture text immediately adjacent to the passage,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">helping distinguish repeated occurrences of the same character sequence. They</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">are intended to align with the contextual matching approach of the W3C Text</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Quote Selector.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -577,8 +586,8 @@
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">  </span><span class="nt">suffix</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">suffix</span>
+<span class="w">  </span><span class="nt">suffix_text</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">suffix_text</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Text occurring immediately after the passage in the source, which</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">may help locate it.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
@@ -602,18 +611,6 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">itself. It provides human-readable or machine-actionable location information to</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">support retrieval, verification, and disambiguation of text within an information</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">source.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Character</span><span class="nv"> </span><span class="s">offsets</span><span class="nv"> </span><span class="s">follow</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">convention</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">W3C</span><span class="nv"> </span><span class="s">Web</span><span class="nv"> </span><span class="s">Annotation</span><span class="nv"> </span><span class="s">Data</span><span class="nv"> </span><span class="s">Model</span><span class="nv"> </span><span class="s">(https://www.w3.org/TR/annotation-model/):</span>
-<span class="w">  </span><span class="s">offsets</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">zero-based,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">start</span><span class="nv"> </span><span class="s">position</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">inclusive,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">end</span><span class="nv"> </span><span class="s">position</span><span class="nv"> </span><span class="s">is</span>
-<span class="w">  </span><span class="s">exclusive.</span><span class="nv"> </span><span class="s">When</span><span class="nv"> </span><span class="s">both</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">supplied,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">end</span><span class="nv"> </span><span class="s">position</span><span class="nv"> </span><span class="s">must</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">greater</span><span class="nv"> </span><span class="s">than</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">start</span>
-<span class="w">  </span><span class="s">position</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">non-empty</span><span class="nv"> </span><span class="s">passage.'</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Offsets must be interpreted relative to a defined textual representation of the</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">source. PDF-extracted text, HTML, and normalized plain text may have different character</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">positions. Implementers should document the representation, text normalization,</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">offset scope, and counting convention used; counting Unicode code points rather</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">than bytes is recommended.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The prefix and suffix slots capture text immediately adjacent to the passage, helping</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">distinguish repeated occurrences of the same character sequence. They are intended</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">to align with the contextual matching approach of the W3C Text Quote Selector.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Profiles may require one or more particular location properties according to the</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">needs of the application and the kinds of sources being used. Use location_description</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">for additional location details that cannot be expressed by the other properties.</span>
@@ -670,6 +667,16 @@
 <span class="w">  </span><span class="nt">start_offset</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">start_offset</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The zero-based character position at which the passage begins, inclusive.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Character</span><span class="nv"> </span><span class="s">offsets</span><span class="nv"> </span><span class="s">follow</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">convention</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">W3C</span><span class="nv"> </span><span class="s">Web</span><span class="nv"> </span><span class="s">Annotation</span><span class="nv"> </span><span class="s">Data</span><span class="nv"> </span><span class="s">Model</span>
+<span class="w">      </span><span class="s">(https://www.w3.org/TR/annotation-model/):</span><span class="nv"> </span><span class="s">offsets</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">zero-based,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">start</span>
+<span class="w">      </span><span class="s">position</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">inclusive,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">end</span><span class="nv"> </span><span class="s">position</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">exclusive.</span><span class="nv"> </span><span class="s">When</span><span class="nv"> </span><span class="s">both</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">supplied,</span>
+<span class="w">      </span><span class="s">the</span><span class="nv"> </span><span class="s">end</span><span class="nv"> </span><span class="s">position</span><span class="nv"> </span><span class="s">must</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">greater</span><span class="nv"> </span><span class="s">than</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">start</span><span class="nv"> </span><span class="s">position</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">non-empty</span><span class="nv"> </span><span class="s">passage.'</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Offsets must be interpreted relative to a defined textual representation of</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the source. PDF-extracted text, HTML, and normalized plain text may have different</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">character positions. Implementers should document the representation, text normalization,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">offset scope, and counting convention used; counting Unicode code points rather</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">than bytes is recommended.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -707,10 +714,15 @@
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">  </span><span class="nt">prefix</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">prefix</span>
+<span class="w">  </span><span class="nt">prefix_text</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">prefix_text</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Text occurring immediately before the passage in the source, which</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">may help locate it.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The prefix and suffix slots capture text immediately adjacent to the passage,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">helping distinguish repeated occurrences of the same character sequence. They</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">are intended to align with the contextual matching approach of the W3C Text</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Quote Selector.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -720,8 +732,8 @@
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">  </span><span class="nt">suffix</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">suffix</span>
+<span class="w">  </span><span class="nt">suffix_text</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">suffix_text</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Text occurring immediately after the passage in the source, which</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">may help locate it.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>

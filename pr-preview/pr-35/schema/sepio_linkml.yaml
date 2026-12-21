@@ -826,13 +826,13 @@ slots:
     inlined_as_list: true
   textPassage__source_version:
     name: textPassage__source_version
-    description: The version of the information source from which the passage was
-      obtained.
+    description: The version of the information source captured in the reported_in
+      slot, from which the passage was obtained.
     comments:
-    - Use this slot when the source identifier does not itself identify the version
-      or revision from which the passage was obtained. Where the source is already
-      represented as a version-specific object, this information may be redundant
-      and can be omitted.
+    - Use this slot when the information source identifier or object does not itself
+      identify the version or revision from which the passage was obtained. Where
+      the source is already represented as a version-specific object, this information
+      may be redundant and can be omitted.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:source_version
@@ -2257,6 +2257,16 @@ slots:
   textLocation__start_offset:
     name: textLocation__start_offset
     description: The zero-based character position at which the passage begins, inclusive.
+    comments:
+    - 'Character offsets follow the convention of the W3C Web Annotation Data Model
+      (https://www.w3.org/TR/annotation-model/): offsets are zero-based, the start
+      position is inclusive, and the end position is exclusive. When both are supplied,
+      the end position must be greater than the start position for a non-empty passage.'
+    - Offsets must be interpreted relative to a defined textual representation of
+      the source. PDF-extracted text, HTML, and normalized plain text may have different
+      character positions. Implementers should document the representation, text normalization,
+      offset scope, and counting convention used; counting Unicode code points rather
+      than bytes is recommended.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:start_offset
@@ -2297,28 +2307,33 @@ slots:
     range: string
     required: false
     multivalued: false
-  textLocation__prefix:
-    name: textLocation__prefix
+  textLocation__prefix_text:
+    name: textLocation__prefix_text
     description: Text occurring immediately before the passage in the source, which
       may help locate it.
+    comments:
+    - The prefix and suffix slots capture text immediately adjacent to the passage,
+      helping distinguish repeated occurrences of the same character sequence. They
+      are intended to align with the contextual matching approach of the W3C Text
+      Quote Selector.
     from_schema: https://w3id.org/sepio-model
     status: Draft
-    slot_uri: sepio-model:prefix
-    alias: prefix
+    slot_uri: sepio-model:prefix_text
+    alias: prefix_text
     owner: TextLocation
     domain_of:
     - TextLocation
     range: string
     required: false
     multivalued: false
-  textLocation__suffix:
-    name: textLocation__suffix
+  textLocation__suffix_text:
+    name: textLocation__suffix_text
     description: Text occurring immediately after the passage in the source, which
       may help locate it.
     from_schema: https://w3id.org/sepio-model
     status: Draft
-    slot_uri: sepio-model:suffix
-    alias: suffix
+    slot_uri: sepio-model:suffix_text
+    alias: suffix_text
     owner: TextLocation
     domain_of:
     - TextLocation
@@ -2931,14 +2946,11 @@ classes:
       or Statements. Evidence direction and strength are assessed in the context of
       the EvidenceLine or Statement that uses the passage as evidence, rather than
       being intrinsic properties of the passage.
-    - Where possible, preserve the wording of the source text and provide sufficient
-      provenance to locate and verify it in the source. The inherited reported_in
-      slot identifies the information source containing the passage; derived_from
-      may capture the information entity from which it was extracted and establish
-      derivational dependence.
-    - The inherited contributions and associated Activity properties can capture the
-      agents, methods, and dates involved in extracting, selecting, or verifying the
-      passage. The date_authored slot refers to when the original textual content
+    - The inherited reported_in slot identifies the information source containing
+      the passage. The  inherited contributions and associated Activity properties
+      can capture the agents, methods, and dates involved in extracting, selecting,
+      or verifying the passage.
+    - The inherited date_authored slot refers to when the original textual content
       was authored, if known, rather than when a curator or software agent extracted
       it. Use record_metadata for provenance specific to the data record encoding
       the TextPassage.
@@ -3000,13 +3012,13 @@ classes:
         multivalued: false
       source_version:
         name: source_version
-        description: The version of the information source from which the passage
-          was obtained.
+        description: The version of the information source captured in the reported_in
+          slot, from which the passage was obtained.
         comments:
-        - Use this slot when the source identifier does not itself identify the version
-          or revision from which the passage was obtained. Where the source is already
-          represented as a version-specific object, this information may be redundant
-          and can be omitted.
+        - Use this slot when the information source identifier or object does not
+          itself identify the version or revision from which the passage was obtained.
+          Where the source is already represented as a version-specific object, this
+          information may be redundant and can be omitted.
         status: Draft
         range: string
         required: false
@@ -4521,19 +4533,6 @@ classes:
       passage itself. It provides human-readable or machine-actionable location information
       to support retrieval, verification, and disambiguation of text within an information
       source.
-    - 'Character offsets follow the convention of the W3C Web Annotation Data Model
-      (https://www.w3.org/TR/annotation-model/): offsets are zero-based, the start
-      position is inclusive, and the end position is exclusive. When both are supplied,
-      the end position must be greater than the start position for a non-empty passage.'
-    - Offsets must be interpreted relative to a defined textual representation of
-      the source. PDF-extracted text, HTML, and normalized plain text may have different
-      character positions. Implementers should document the representation, text normalization,
-      offset scope, and counting convention used; counting Unicode code points rather
-      than bytes is recommended.
-    - The prefix and suffix slots capture text immediately adjacent to the passage,
-      helping distinguish repeated occurrences of the same character sequence. They
-      are intended to align with the contextual matching approach of the W3C Text
-      Quote Selector.
     - Profiles may require one or more particular location properties according to
       the needs of the application and the kinds of sources being used. Use location_description
       for additional location details that cannot be expressed by the other properties.
@@ -4547,8 +4546,8 @@ classes:
     - textLocation__start_offset
     - textLocation__end_offset
     - textLocation__location_description
-    - textLocation__prefix
-    - textLocation__suffix
+    - textLocation__prefix_text
+    - textLocation__suffix_text
     attributes:
       section:
         name: section
@@ -4585,6 +4584,17 @@ classes:
         name: start_offset
         description: The zero-based character position at which the passage begins,
           inclusive.
+        comments:
+        - 'Character offsets follow the convention of the W3C Web Annotation Data
+          Model (https://www.w3.org/TR/annotation-model/): offsets are zero-based,
+          the start position is inclusive, and the end position is exclusive. When
+          both are supplied, the end position must be greater than the start position
+          for a non-empty passage.'
+        - Offsets must be interpreted relative to a defined textual representation
+          of the source. PDF-extracted text, HTML, and normalized plain text may have
+          different character positions. Implementers should document the representation,
+          text normalization, offset scope, and counting convention used; counting
+          Unicode code points rather than bytes is recommended.
         status: Draft
         range: integer
         required: false
@@ -4607,16 +4617,21 @@ classes:
         range: string
         required: false
         multivalued: false
-      prefix:
-        name: prefix
+      prefix_text:
+        name: prefix_text
         description: Text occurring immediately before the passage in the source,
           which may help locate it.
+        comments:
+        - The prefix and suffix slots capture text immediately adjacent to the passage,
+          helping distinguish repeated occurrences of the same character sequence.
+          They are intended to align with the contextual matching approach of the
+          W3C Text Quote Selector.
         status: Draft
         range: string
         required: false
         multivalued: false
-      suffix:
-        name: suffix
+      suffix_text:
+        name: suffix_text
         description: Text occurring immediately after the passage in the source, which
           may help locate it.
         status: Draft
@@ -4751,6 +4766,6 @@ classes:
     class_uri: sepio-model:Characteristic
 metamodel_version: 1.12.0
 source_file: sepio_linkml.yaml
-source_file_date: '2026-12-21T20:06:00'
+source_file_date: '2026-12-21T20:14:51'
 source_file_size: 616
 

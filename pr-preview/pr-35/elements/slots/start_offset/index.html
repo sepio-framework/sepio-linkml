@@ -392,6 +392,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#comments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#applicable-classes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -486,6 +497,11 @@
 
 <h1 id="slot-start_offset">Slot: start_offset</h1>
 <p><em>The zero-based character position at which the passage begins, inclusive.</em></p>
+<h2 id="comments">Comments</h2>
+<ul>
+<li>Character offsets follow the convention of the W3C Web Annotation Data Model (<a href="https://www.w3.org/TR/annotation-model/">https://www.w3.org/TR/annotation-model/</a>): offsets are zero-based, the start position is inclusive, and the end position is exclusive. When both are supplied, the end position must be greater than the start position for a non-empty passage.</li>
+<li>Offsets must be interpreted relative to a defined textual representation of the source. PDF-extracted text, HTML, and normalized plain text may have different character positions. Implementers should document the representation, text normalization, offset scope, and counting convention used; counting Unicode code points rather than bytes is recommended.</li>
+</ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/slot/start_offset">sepio_linkml:slot/start_offset</a></p>
 <!-- no inheritance hierarchy -->
 
@@ -543,6 +559,16 @@
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">start_offset</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The zero-based character position at which the passage begins, inclusive.</span>
+<span class="nt">comments</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Character</span><span class="nv"> </span><span class="s">offsets</span><span class="nv"> </span><span class="s">follow</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">convention</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">W3C</span><span class="nv"> </span><span class="s">Web</span><span class="nv"> </span><span class="s">Annotation</span><span class="nv"> </span><span class="s">Data</span><span class="nv"> </span><span class="s">Model</span><span class="nv"> </span><span class="s">(https://www.w3.org/TR/annotation-model/):</span>
+<span class="w">  </span><span class="s">offsets</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">zero-based,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">start</span><span class="nv"> </span><span class="s">position</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">inclusive,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">end</span><span class="nv"> </span><span class="s">position</span><span class="nv"> </span><span class="s">is</span>
+<span class="w">  </span><span class="s">exclusive.</span><span class="nv"> </span><span class="s">When</span><span class="nv"> </span><span class="s">both</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">supplied,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">end</span><span class="nv"> </span><span class="s">position</span><span class="nv"> </span><span class="s">must</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">greater</span><span class="nv"> </span><span class="s">than</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">start</span>
+<span class="w">  </span><span class="s">position</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">non-empty</span><span class="nv"> </span><span class="s">passage.'</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Offsets must be interpreted relative to a defined textual representation of the</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">source. PDF-extracted text, HTML, and normalized plain text may have different character</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">positions. Implementers should document the representation, text normalization,</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">offset scope, and counting convention used; counting Unicode code points rather</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">than bytes is recommended.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>

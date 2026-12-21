@@ -1281,7 +1281,7 @@ slots:
       of a Statement's core subject - predicate - object 'triple' - by providing additional
       detail, or constraining the statement to apply in a particular context.
     comments:
-    - -The qualifier attribute allows representation of more complex, n-ary statements
+    - The qualifier attribute allows representation of more complex, n-ary statements
       that may not be accommodated by a simple subject-predicate-object (SPO) triple.
       For example, if an SPO triple asserts that 'Variant X' - predicts sensitivity
       to - 'Treatment Y', a qualifier can be used to indicate that this applies in
@@ -1507,13 +1507,13 @@ slots:
       supporting it, bypassing the Evidence Line class when data creators do not utilize
       an Evidence Line object.
     comments:
-    - '- Evidence is any information that is interpreted in assessing the truth of  the
+    - Evidence is any information that is interpreted in assessing the truth of  the
       proposition a Statement puts forth as true or false.  A piece of information
       only becomes evidence when it is interpreted in this way. Different types of
       information entities can be used and cited as evidence, including direct observation
       or measurement data, derived statistical calculations, data tables or figures
       in a publication, conclusions/findings from a particular study, or prior assertions
-      of knowledge  that themselves are based on their own set of evidence.'
+      of knowledge  that themselves are based on their own set of evidence.
     - This is a shortcut relation that links a Statement directly to a piece of evidence
       supporting it, bypassing the Evidence Line class - to be used when data creators
       cannot or do not wish to create an Evidence Line object.
@@ -3338,7 +3338,7 @@ classes:
           providing additional detail, or constraining the statement to apply in a
           particular context.
         comments:
-        - -The qualifier attribute allows representation of more complex, n-ary statements
+        - The qualifier attribute allows representation of more complex, n-ary statements
           that may not be accommodated by a simple subject-predicate-object (SPO)
           triple. For example, if an SPO triple asserts that 'Variant X' - predicts
           sensitivity to - 'Treatment Y', a qualifier can be used to indicate that
@@ -3515,14 +3515,14 @@ classes:
           evidence supporting it, bypassing the Evidence Line class when data creators
           do not utilize an Evidence Line object.
         comments:
-        - '- Evidence is any information that is interpreted in assessing the truth
-          of  the proposition a Statement puts forth as true or false.  A piece of
-          information only becomes evidence when it is interpreted in this way. Different
-          types of information entities can be used and cited as evidence, including
-          direct observation or measurement data, derived statistical calculations,
-          data tables or figures in a publication, conclusions/findings from a particular
+        - Evidence is any information that is interpreted in assessing the truth of  the
+          proposition a Statement puts forth as true or false.  A piece of information
+          only becomes evidence when it is interpreted in this way. Different types
+          of information entities can be used and cited as evidence, including direct
+          observation or measurement data, derived statistical calculations, data
+          tables or figures in a publication, conclusions/findings from a particular
           study, or prior assertions of knowledge  that themselves are based on their
-          own set of evidence.'
+          own set of evidence.
         - This is a shortcut relation that links a Statement directly to a piece of
           evidence supporting it, bypassing the Evidence Line class - to be used when
           data creators cannot or do not wish to create an Evidence Line object.
@@ -3550,13 +3550,13 @@ classes:
       information describing how these data items were generated.
     title: Study Result
     comments:
-    - '- StudyResults provide a useful way to capture a subset of items from a study
+    - StudyResults provide a useful way to capture a subset of items from a study
       dataset that are used as evidence in generating higher order knowledge assertions
       about the entity that is the focus of the study result. For example, a subset
       of allele frequency data items about a particular variant of interest in the
       complete gnomAD dataset can be reported in a StudyResult object, along with
       relevant provenance information, so they can be referenced as evidence for a
-      higher-order assertion about the variant''s pathogenicity.'
+      higher-order assertion about the variant's pathogenicity.
     - As an example, consider the comprehensive allele frequency dataset provided
       by gnomAD, which covers millions of variants. A curator looking to assess the
       pathogenicity of a particular variant might create a StudyResult object to capture
@@ -4393,6 +4393,6 @@ classes:
     class_uri: sepio-model:Characteristic
 metamodel_version: 1.12.0
 source_file: sepio_linkml.yaml
-source_file_date: '2026-12-20T23:06:06'
+source_file_date: '2026-12-21T02:03:55'
 source_file_size: 616
 

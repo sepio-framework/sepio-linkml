@@ -1,10 +1,20 @@
 name: SEPIO-Model
 id: https://w3id.org/sepio-model
+description: >-
+  SEPIO LinkML is a domain-agnostic core information model for representing scientific
+  knowledge claims and their associated evidence and provenance.
+  It captures propositions and statements, evidence items and lines of evidence,
+  and the agents, activities, methods, and information resources involved in generating,
+  interpreting, and reporting knowledge.
+  The core model provides reusable structures that can be profiled and assembled into
+  application models for specific domains or use cases, independent of any particular
+  exchange format.
+license: https://creativecommons.org/publicdomain/zero/1.0/
 imports:
   - linkml:types
 prefixes:
   linkml: https://w3id.org/linkml/
-  sepio-model: https://example.org/sepio-model/
+  sepio-model: https://w3id.org/sepio-model/
 default_prefix: sepio-model
 default_range: string
 classes:
@@ -16,7 +26,6 @@ classes:
         Entity is the root class of the 'gks-common' core information model. All common
         classes that have ids and other general metadata like label,  description, type,
         or extensions descend from this class and inherit its attributes.
-    from_schema: https://w3id.org/sepio-model
     status: Draft
     attributes:
       id:
@@ -61,9 +70,10 @@ classes:
           The name of the class that is instantiated by a data object representing
           the Entity.
         comments:
-          - MUST be the label of a concrete class from the data model.
+          - MUST be the name of a concrete class from the data model.
         status: Draft
         range: string
+        designates_type: true
         required: true
         multivalued: false
       label:
@@ -112,7 +122,6 @@ classes:
         can be simultaneously concretized in many distinct physical artifacts (e.g.
         all physical copies of the first edition of "War and Peace" carry the same information
         content, and thus concretize the same Information Entity).
-    from_schema: https://w3id.org/sepio-model
     status: Draft
     is_a: Entity
     attributes:
@@ -306,7 +315,6 @@ classes:
         In scientific research, these include things like experimental protocols, study
         designs, data analysis parameters,  curation guidelines, cohort selection criteria,
         and rule sets.
-    from_schema: https://w3id.org/sepio-model
     is_a: InformationEntity
     attributes:
       subtype:
@@ -341,7 +349,6 @@ classes:
         content it conveys, not a particular physical concretization of this information.
         A single Document instance can simultaneously be concretized in different languages,
         formats, and physical mediums.
-    from_schema: https://w3id.org/sepio-model
     status: Draft
     is_a: InformationEntity
     attributes:
@@ -414,7 +421,6 @@ classes:
         Examples include raw observations or measurements such as an allele count, or
         a patient's weight, derived calculations such as frequency or mean, and computed
         statistical scores/metrics such as p-values and z-scores.
-    from_schema: https://w3id.org/sepio-model
     status: Informative
     is_a: InformationEntity
     attributes:
@@ -517,7 +523,6 @@ classes:
         or a specific version of a VCF file that describes variations observed in a
         particular patient and various annotations made on them, or a SIFT dataset of
         computational predictions of functional impact for a set of variants.
-    from_schema: https://w3id.org/sepio-model
     status: Draft
     is_a: InformationEntity
     attributes:
@@ -591,7 +596,6 @@ classes:
         activities may produce information that gets encoded in sharable artifacts which
         are used to generate scientific knowledge. Agents can play different types of
         roles in the generation and use of such artifacts.
-    from_schema: https://w3id.org/sepio-model
     status: Informative
     is_a: Entity
     attributes:
@@ -664,7 +668,6 @@ classes:
         agent in contributing to a single artifact, which may be performed in one continuous
         effort, or several discontinuous sessions of work.  The agent can be an individual
         person, a software agent, or a group or organization of individuals acting together.
-    from_schema: https://w3id.org/sepio-model
     status: Draft
     is_a: Activity
     attributes:
@@ -723,7 +726,6 @@ classes:
         curators generating these variant pathogenicity interpretations may do so
         in the context of their work with the ClinGen organization, which provides
         administrative, technical, and funding support for their contributions.
-    from_schema: https://w3id.org/sepio-model
     status: Draft
     is_a: Entity
     attributes:
@@ -785,7 +787,6 @@ classes:
         is used in curation projects to track the evolving state of support for propositions
         of interest, as curators continue to collect evidence and work toward a conclusive
         assertion.
-    from_schema: https://w3id.org/sepio-model
     status: Draft
     is_a: InformationEntity
     attributes:
@@ -1081,6 +1082,7 @@ classes:
             sources that provided evidence supporting/disputing it, without having to create
             Evidence Lines or Evidence Items in the data.
         range: InformationEntity
+        required: false
         multivalued: true
 
   StudyResult:
@@ -1117,7 +1119,6 @@ classes:
         data items and metadata, and a StudyResult object can be used to collect all
         or some of these data points pertinent to a particular focus into an organized
         structure.
-    from_schema: https://w3id.org/sepio-model
     status: Draft
     is_a: InformationEntity
     attributes:
@@ -1276,7 +1277,6 @@ classes:
         arguments here - one based on criterion PP1 (disease co-segregation evidence),
         and one based on criterion PP4 (highly specific gene-phenotype information)
         - which SEPIO would capture as two distinct Evidence Lines.
-    from_schema: https://w3id.org/sepio-model
     status: Draft
     is_a: InformationEntity
     attributes:
@@ -1419,7 +1419,6 @@ classes:
         as true, or  that is subjected to an assessment of the level of evidence supporting
         it; (2) in Evidence Lines to represent the possible fact that an argument
         built from evidence items is evaluated against.
-    from_schema: https://w3id.org/sepio-model
     status: Draft
     is_a: Entity
     attributes:
@@ -1540,7 +1539,6 @@ classes:
       - >-
         A Study Group may include all participants in a given study, or specific subsets
         that are designated based on shared roles or characteristics.
-    from_schema: https://w3id.org/sepio-model
     status: Draft
     is_a: Entity
     attributes:
@@ -1570,12 +1568,13 @@ classes:
       An abstract organizational class that groups classes acting as complex
       datatypes in the model - providing reusable collections of fields that can be
       plugged into other objects to capture sets of related information.
+    title: Utility
     comments:
       - >-
         The Utility class itself is abstract and has no direct attributes. Implementers
         would always use one of its concrete subtypes with specifically defined fields
         (e.g. Coding, Expression, Extension).
-    from_schema: https://w3id.org/sepio-model
+    abstract: true
 
   Coding:
     description: >-
@@ -1590,7 +1589,6 @@ classes:
         approach.  It is used in the model when implementers are free to create their own value sets
         of terms which get reported within coding objects in SEPIO data. Validation
         requires additional tooling - as constraints are not defined in the schema itself.
-    from_schema: https://w3id.org/sepio-model
     is_a: Utility
     attributes:
       code:
@@ -1643,7 +1641,6 @@ classes:
         X'- causes - 'Phenotype Y', a qualifier can be used to add frequency/penetrance
         information that quantifies the percentage of carriers in which the phenotype
         is observed to manifest.
-    from_schema: https://w3id.org/sepio-model
     status: Informative
     is_a: Utility
     attributes:
@@ -1683,7 +1680,6 @@ classes:
       - >-
         Similar to the 'Coding' data type, which provides the same fields but for coded
         values, as opposed to human-readable names.
-    from_schema: https://w3id.org/sepio-model
     is_a: Utility
     attributes:
       value:
@@ -1717,7 +1713,6 @@ classes:
       - >-
         The modeling pattern and use of Extensions is based on that defined by the FHIR
         Specification - see https://build.fhir.org/extensibility.html
-    from_schema: https://w3id.org/sepio-model
     is_a: Utility
     attributes:
       extension_description:
@@ -1739,6 +1734,7 @@ classes:
         description: >-
           The value of the Extension - can be any primitive or structured
           object
+        range: string
         required: true
         multivalued: false
 
@@ -1756,7 +1752,6 @@ classes:
         a record serialization was generated or modified; what upstream resources it
         was derived or retrieved from; and record-level administrative information such
         as versioning and lifecycle status.
-    from_schema: https://w3id.org/sepio-model
     status: Draft
     is_a: Utility
     attributes:
@@ -1822,7 +1817,6 @@ classes:
         used to capture characteristics that inhere in individual members of the StudyGroup
         (e.g. inherent traits like their sex, race, or age, or roles assigned to them
         in a particular context such as being a control in a study).
-    from_schema: https://w3id.org/sepio-model
     status: Draft
     is_a: Utility
     attributes:

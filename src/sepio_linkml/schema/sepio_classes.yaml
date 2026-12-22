@@ -376,8 +376,8 @@ classes:
             source_record_metadata to describe the particular ClinVar record used to produce it.
           - >-
             Information-level provenance describes the generation, assessment, and use of the
-            underlying information. Retrieving and normalizing an existing classification without
-            generating a new claim is a record-level activity; evaluating evidence to make a new
+            underlying, enduring information. Retrieving and normalizing an existing classification
+            without generating a new claim is a record-level activity; evaluating evidence to make a new
             classification is an information-level activity. A workflow may involve both.
         status: Draft
         range: RecordMetadata
@@ -389,9 +389,10 @@ classes:
           were used in producing the local record representing the Information Entity.
         comments:
           - >-
-            Use this attribute to describe actual source records, not merely other records
-            known to convey equivalent information. Source records are often external to the
-            current system or dataset, but may also be records within it that supplied inputs.
+            Use this attribute to describe actual source records used to geenrate the information reported
+            in the anchor record, not merely other records known to convey equivalent information. Source
+            records are often external to the current system or dataset, but may also be records within it
+            that supplied inputs.
           - >-
             In the ClinGen example, this attribute may describe the ClinVar record or records
             from which the local representation was derived, including their identifiers,
@@ -400,7 +401,7 @@ classes:
             This is a lightweight way to capture source record metadata without requiring a
             full account of the retrieval and transformation process. Use the record_identifier
             and resource or dataset context to distinguish source records where possible.
-            For identifiers alone, source_record_ids on the record_metadata object provides
+            For identifiers alone, source_record_ids on the RecordMetadata object provides
             a shorter alternative. Avoid duplicating metadata unnecessarily.
         status: Draft
         range: RecordMetadata
@@ -2221,35 +2222,35 @@ classes:
       - >-
         SEPIO distinguishes an InformationEntity from its concrete representations. An enduring
         information entity, such as a data record at the information level, represents information
-        independently of a particular encoding. It may be updated or represented in multiple
-        serializations over time. Each RecordMetadata object describes one concrete representation,
-        such as text on a web page, an object in a JSON document, a row in a database, or a
-        handwritten note, not the enduring information entity itself.
-      - >-
-        Each new serialization constitutes a new concrete record, even if it is content- and
-        byte-identical to an earlier serialization. Metadata about the underlying information,
-        such as when a claim was first generated, belongs on the InformationEntity rather than
-        on its RecordMetadata object.
-      - >-
-        Terminology: the anchor record is the local record whose provenance is being represented.
-        The described record is the particular concrete record that a given RecordMetadata object
-        describes, whether it is the anchor record or an upstream record. A source record is an
-        upstream record from which information was obtained. Local and external records reside
-        within or outside the current implementing system or dataset, respectively; an external
-        record is not necessarily a source record.
+        independently of a particular encoding in a serialized record. It may be updated or represented
+        in multiple serializations over time. Each RecordMetadata object describes one concrete
+        representation, such as text on a web page, an object in a JSON document, a row in a database, 
+        or even a handwritten note - not the enduring information entity itself.
       - >-
         For example, a ClinGen system may ingest a ClinVar classification, normalize identifiers,
         and serialize the result as a local record. Separate RecordMetadata objects describe the
         ClinGen anchor record and the particular ClinVar source record. If ClinGen instead evaluates
         evidence to generate a new classification, that knowledge-generation activity is
         information-level provenance, distinct from any associated record-level retrieval and
-        serialization activities.
+        serialization activities.        
+      - >-
+        Each new serialization constitutes a new concrete record, even if it is content- and
+        byte-identical to an earlier serialization. Metadata about the underlying information,
+        such as when a claim was first generated, belongs on the InformationEntity rather than
+        on its RecordMetadata object.
+      - >-
+        Terminology: the 'anchor record' is the local record whose provenance is being represented.
+        The 'described record' is the particular concrete record that a given RecordMetadata object
+        describes, whether it is the anchor record or an upstream source record. A 'source record' is an
+        upstream record from which information was obtained. 'Local' and 'external' records reside
+        within or outside the current implementing system or dataset, respectively; an 'external'
+        record is not necessarily a source record.
     status: Draft
     is_a: Utility
     attributes:
       record_description:
         description: >-
-          A free-text description of the described record and its provenance, technical, or
+          A free-text overview of the described record and its provenance, technical, or
           administrative metadata.
         comments:
           - >-
@@ -2295,19 +2296,19 @@ classes:
         range: string
         required: false
         multivalued: false
-      resource:
+      record_resource:
         description: >-
-          The InformationResource maintaining or providing the described record.
+          The InformationResource in which the described record is maintained or made available.
         comments:
           - >-
-            The local resource may be implicit in the implementing context. For an external
-            record, identify the resource explicitly when known. Identify the relevant version
-            or release of the resource when available and applicable.
+            The local resource may be implicit in the implementing context (i.e. in a RecordMetadata
+            object describing the local record). For an external record, identify the resource explicitly
+            when known. Identify the relevant version or release of the resource when available and applicable.
         status: Draft
         range: InformationResource
         required: false
         multivalued: false
-      dataset:
+      record_dataset:
         description: >-
           The specific DataSet containing the described record.
         comments:
@@ -2341,9 +2342,10 @@ classes:
           URLs identifying locations at which the described record is made available or presented.
         comments:
           - >-
-            These URLs concern the described record, rather than general entry points for the
-            InformationResource or the particular access URL used in a retrieval activity.
-            Prefer URLs that identify the relevant version or representation when available.
+            These URLs concern the described record (e.g. for a ClinVar RCV web page for a record of a Variant
+            Pathogenicity Statement), rather than general entry points for the InformationResource or
+            the particular access URL used in a retrieval activity. Prefer URLs that identify the relevant
+            version or representation when available.
         status: Draft
         range: uri
         required: false
@@ -2448,19 +2450,18 @@ classes:
           derived through retrieval, ingest, or transformation.
         comments:
           - >-
-            This attribute is a lightweight alternative to describing source records in detail.
-            Prefer qualified identifiers or provide enough resource and dataset context for each
-            identifier to be interpreted unambiguously. Identifiers alone may not distinguish
-            versions or particular serializations.
+            This attribute is a lightweight alternative to describing source record provenance in
+            detail using  a RetreivalSource object. Prefer qualified identifiers or provide enough
+            resource and dataset context for each identifier to be interpreted unambiguously. 
+            Identifiers alone may not distinguish versions or particular serializations.
           - >-
             Use structured source_record_metadata on the InformationEntity when further metadata
-            about the sources of the anchor record is needed. A list of identifiers alone does
-            not describe how the records were retrieved or transformed.
+            about external records that soruces the anchor record is needed. 
         status: Draft
         range: string
         required: false
         multivalued: true
-      contributions:
+      record_contributions:
         description: >-
           Specific contributions made by human or software agents to the production, review, or
           administrative management of the described record.
@@ -2521,7 +2522,7 @@ classes:
         range: string
         required: false
         multivalued: false
-      status_type:
+      record_status_type:
         description: >-
           The dimension or category of administrative or technical status being described.
         comments:
@@ -2536,7 +2537,7 @@ classes:
           - range: Coding
         required: false
         multivalued: false
-      status:
+      record_status:
         description: >-
           A term indicating the administrative or technical status of the described record.
         comments:
@@ -2553,7 +2554,7 @@ classes:
           - range: Coding
         required: false
         multivalued: false
-      status_start:
+      record_status_start:
         description: >-
           The date or date and time when the indicated status was assigned or became effective
           for the described record.
@@ -2570,7 +2571,7 @@ classes:
           - range: PartialDate
         required: false
         multivalued: false
-      status_end:
+      record_status_end:
         description: >-
           The date or date and time when the indicated status ceased to apply to the described
           record.
@@ -2604,7 +2605,7 @@ classes:
         range: boolean
         required: false
         multivalued: false
-      previous_status:
+      previous_record_status:
         description: >-
           The status of the described record immediately before the transition to the status
           indicated by this object, within the same status dimension.
@@ -2636,7 +2637,7 @@ classes:
         range: Method
         required: false
         multivalued: true
-      contributions:
+      record_status_contributions:
         description: >-
           Specific contributions by agents to the assignment, review, change, or administrative
           management of the indicated record status.

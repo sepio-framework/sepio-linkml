@@ -793,15 +793,15 @@ classes:
         Examples include ontology term entries, gene annotation records, disease catalog entries,
         variant classification records, and records of experimental results.
       - >-
-        A DataRecord may be represented in SEPIO simply to identify and describe an existing
-        record, what it is about, and where it is maintained, without reproducing its full
-        information content. Being external to an implementing system is a contextual role, not
-        an intrinsic feature of a DataRecord.
-      - >-
         A DataRecord represents the underlying structured information at the InformationEntity
         level, independently of any particular encoding, format, location, or occasion of
         serialization. A RecordMetadata object describes one particular concrete representation
         of information, which may be a representation of a DataRecord or another InformationEntity.
+      - >-
+        A DataRecord may be represented in SEPIO simply to identify and describe an existing
+        record, what it is about, and where it is maintained, without reproducing its full
+        information content. Being external to an implementing system is a contextual role, not
+        an intrinsic feature of a DataRecord.
       - >-
         DataRecords implement both the EvidenceItem and DataSource mixins. A record is often
         sufficiently discrete to be evaluated in its entirety as evidence for a Proposition.
@@ -2428,8 +2428,9 @@ classes:
         captured as an assessment when it represents an evaluative qualification of the Agent,
         rather than merely reporting a role the Agent plays.
       - >-
-        The Assessment pattern provides a richer alternative to simple qualitative assessment
-        slots such as InformationEntity.information_quality when provenance, quantitative scoring,
+        The Assessment pattern provides a richer alternative to dedicated qualitative assessment
+        slots that exist on sime classes, such as InformationEntity.information_quality, or 
+        Statement.strength. The Assessment pattern should be used when provenance, quantitative scoring,
         scope, or temporal applicability needs to be recorded. It should supplement, rather than
         replace, dedicated assessment slots that are integral to the semantics of SEPIO classes,
         such as those expressing the direction and strength of a Statement or EvidenceLine.

@@ -688,7 +688,11 @@
 </tr>
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="classes/RecordMetadata/">RecordMetadata</a></td>
-<td>A reusable structure that encapsulates provenance metadata about a serialized data record or object in a particular dataset (as opposed to provenance of the real world entity this record or object represents).</td>
+<td>A reusable structure that encapsulates provenance, technical, and administrative metadata about a particular concrete record of information, as encoded in a specific form and location on a particular occasion, rather than the information content it conveys.</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="classes/RecordStatus/">RecordStatus</a></td>
+<td>A reusable structure describing the administrative or technical status of a particular concrete record in its home system at a point in time or over an interval.</td>
 </tr>
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="classes/TextLocation/">TextLocation</a></td>
@@ -758,16 +762,16 @@
 <td>Indicates when the information content expressed in the Information Entity was generated.</td>
 </tr>
 <tr>
-<td><a href="slots/date_record_created/">date_record_created</a></td>
-<td>The date or date and time at which the record was initially created.</td>
+<td><a href="slots/date_record_last_reviewed/">date_record_last_reviewed</a></td>
+<td>The date or date and time when the described record was most recently reviewed in a technical or administrative capacity.</td>
+</tr>
+<tr>
+<td><a href="slots/date_record_serialized/">date_record_serialized</a></td>
+<td>The date or date and time when the particular concrete representation described by this RecordMetadata object was produced.</td>
 </tr>
 <tr>
 <td><a href="slots/derived_from/">derived_from</a></td>
 <td>Another Information Entity from which this Information Entity is derived, in whole or in part.</td>
-</tr>
-<tr>
-<td><a href="slots/derived_from_record/">derived_from_record</a></td>
-<td>Another data record from which the record described here was derived, through a data ingest and/or transformation process.</td>
 </tr>
 <tr>
 <td><a href="slots/description/">description</a></td>
@@ -854,6 +858,10 @@
 <td>An entity or concept in the world that the information entity describes/is about.</td>
 </tr>
 <tr>
+<td><a href="slots/is_current_status/">is_current_status</a></td>
+<td>Indicates whether the status is current for the described record in the indicated status dimension.</td>
+</tr>
+<tr>
 <td><a href="slots/is_subset_of/">is_subset_of</a></td>
 <td>A larger StudyGroup of which this StudyGroup represents a subset.</td>
 </tr>
@@ -918,6 +926,18 @@
 <td>Text occurring immediately before the passage in the source, which may help locate it.</td>
 </tr>
 <tr>
+<td><a href="slots/previous_record_id/">previous_record_id</a></td>
+<td>The native identifier of a preceding record that the described record succeeds or replaces in the same system or dataset.</td>
+</tr>
+<tr>
+<td><a href="slots/previous_record_status/">previous_record_status</a></td>
+<td>The status of the described record immediately before the transition to the status indicated by this object, within the same status dimension.</td>
+</tr>
+<tr>
+<td><a href="slots/previous_record_version/">previous_record_version</a></td>
+<td>The version designation of the preceding record that the described record succeeds or replaces in the same system or dataset.</td>
+</tr>
+<tr>
 <td><a href="slots/proposition/">proposition</a></td>
 <td>A possible fact that the Statement assesses or puts forth as true.</td>
 </tr>
@@ -930,16 +950,76 @@
 <td>An additional piece of information that extends or refines the meaning of a Statement's core subject - predicate - object 'triple' - by providing additional detail, or constraining the statement to apply in a particular context.</td>
 </tr>
 <tr>
+<td><a href="slots/record_contributions/">record_contributions</a></td>
+<td>Specific contributions made by human or software agents to the production, review, or administrative management of the described record.</td>
+</tr>
+<tr>
+<td><a href="slots/record_dataset/">record_dataset</a></td>
+<td>The specific DataSet containing the described record.</td>
+</tr>
+<tr>
+<td><a href="slots/record_description/">record_description</a></td>
+<td>A free-text overview of the described record and its provenance, technical, or administrative metadata.</td>
+</tr>
+<tr>
+<td><a href="slots/record_format/">record_format</a></td>
+<td>The format in which the described record is serialized.</td>
+</tr>
+<tr>
 <td><a href="slots/record_identifier/">record_identifier</a></td>
-<td>The identifier of the record described in the RecordMetadata object (required when the record described is not the one in the present system).</td>
+<td>The native identifier of the described record in the system or dataset that maintains it.</td>
 </tr>
 <tr>
 <td><a href="slots/record_metadata/">record_metadata</a></td>
-<td>Provenance metadata about a specific concrete record of information as encoded/serialized in a particular data set or object (as opposed to provenance about the abstract information content the encoding carries).</td>
+<td>Provenance, technical, or administrative metadata about the particular concrete record representing the Information Entity in the current implementing system or dataset.</td>
+</tr>
+<tr>
+<td><a href="slots/record_name/">record_name</a></td>
+<td>A human-readable name or title assigned to the described record.</td>
+</tr>
+<tr>
+<td><a href="slots/record_resource/">record_resource</a></td>
+<td>The InformationResource in which the described record is maintained or made available.</td>
+</tr>
+<tr>
+<td><a href="slots/record_serialized_by/">record_serialized_by</a></td>
+<td>An Agent responsible for producing the particular serialization of the described record.</td>
+</tr>
+<tr>
+<td><a href="slots/record_specified_by/">record_specified_by</a></td>
+<td>A Method specifying a procedure or requirements followed in producing the particular serialization of the described record.</td>
+</tr>
+<tr>
+<td><a href="slots/record_status/">record_status</a></td>
+<td>A term indicating the administrative or technical status of the described record.</td>
+</tr>
+<tr>
+<td><a href="slots/record_status_contributions/">record_status_contributions</a></td>
+<td>Specific contributions by agents to the assignment, review, change, or administrative management of the indicated record status.</td>
+</tr>
+<tr>
+<td><a href="slots/record_status_end/">record_status_end</a></td>
+<td>The date or date and time when the indicated status ceased to apply to the described record.</td>
+</tr>
+<tr>
+<td><a href="slots/record_status_info/">record_status_info</a></td>
+<td>Information about the administrative or technical status of the described record in its home system.</td>
+</tr>
+<tr>
+<td><a href="slots/record_status_start/">record_status_start</a></td>
+<td>The date or date and time when the indicated status was assigned or became effective for the described record.</td>
+</tr>
+<tr>
+<td><a href="slots/record_status_type/">record_status_type</a></td>
+<td>The dimension or category of administrative or technical status being described.</td>
+</tr>
+<tr>
+<td><a href="slots/record_urls/">record_urls</a></td>
+<td>URLs identifying locations at which the described record is made available or presented.</td>
 </tr>
 <tr>
 <td><a href="slots/record_version/">record_version</a></td>
-<td>The version number of the record-level artifact the object describes.</td>
+<td>The designation of the version of the described record, as assigned in its home system.</td>
 </tr>
 <tr>
 <td><a href="slots/release_date/">release_date</a></td>
@@ -974,6 +1054,14 @@
 <td>A larger DataSet from which the content of the StudyResult was derived.</td>
 </tr>
 <tr>
+<td><a href="slots/source_record_ids/">source_record_ids</a></td>
+<td>Native identifiers of upstream concrete records from which the described record was derived through retrieval, ingest, or transformation.</td>
+</tr>
+<tr>
+<td><a href="slots/source_record_metadata/">source_record_metadata</a></td>
+<td>Provenance, technical, or administrative metadata about upstream concrete records that were used in producing the local record representing the Information Entity.</td>
+</tr>
+<tr>
 <td><a href="slots/source_version/">source_version</a></td>
 <td>The version of the source identified in the reported_in slot in which the passage occurs.</td>
 </tr>
@@ -992,6 +1080,14 @@
 <tr>
 <td><a href="slots/statement_text/">statement_text</a></td>
 <td>A natural-language expression of what a Statement asserts to be true.</td>
+</tr>
+<tr>
+<td><a href="slots/status_initiated_by/">status_initiated_by</a></td>
+<td>The Agent responsible for initiating the assignment of or transition to the indicated status.</td>
+</tr>
+<tr>
+<td><a href="slots/status_specified_by/">status_specified_by</a></td>
+<td>A Method specifying a procedure or criteria followed in determining or assigning the indicated status of the described record.</td>
 </tr>
 <tr>
 <td><a href="slots/strength/">strength</a></td>

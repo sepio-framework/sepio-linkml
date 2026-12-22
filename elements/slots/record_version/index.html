@@ -392,6 +392,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#comments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#applicable-classes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -485,7 +496,11 @@
 
 
 <h1 id="slot-record_version">Slot: record_version</h1>
-<p><em>The version number of the record-level artifact the object describes.</em></p>
+<p><em>The designation of the version of the described record, as assigned in its home system.</em></p>
+<h2 id="comments">Comments</h2>
+<ul>
+<li>Record versions are distinct from resource and dataset versions. An unchanged record version may appear in multiple dataset releases or concrete serializations.</li>
+</ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/slot/record_version">sepio_linkml:slot/record_version</a></p>
 <!-- no inheritance hierarchy -->
 
@@ -501,7 +516,7 @@
 <tbody>
 <tr>
 <td><a href="../../classes/RecordMetadata/">RecordMetadata</a></td>
-<td>A reusable structure that encapsulates provenance metadata about a serialized...</td>
+<td>A reusable structure that encapsulates provenance, technical, and administrat...</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -537,7 +552,11 @@
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_version</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The version number of the record-level artifact the object describes.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The designation of the version of the described record, as assigned in</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">its home system.</span>
+<span class="nt">comments</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Record versions are distinct from resource and dataset versions. An unchanged record</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">version may appear in multiple dataset releases or concrete serializations.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>

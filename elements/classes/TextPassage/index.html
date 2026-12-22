@@ -419,6 +419,15 @@
     click DataSource href "../DataSource"
 
 
+      TextPassage : source_record_metadata
+
+
+
+
+    TextPassage --&gt; "*" RecordMetadata : source_record_metadata
+    click RecordMetadata href "../RecordMetadata"
+
+
       TextPassage : source_version
 
       TextPassage : sources
@@ -607,12 +616,23 @@
 </details>
 <p><a href="../../slots/record_metadata/">record_metadata</a> --&gt; <a href="../RecordMetadata/">RecordMetadata</a> [0..1] <br/></p>
 <blockquote>
-<p>Provenance metadata about a specific concrete record of information as encoded/serialized in a particular data set or object (as opposed to provenance about the abstract information content the encoding carries). <br/></p>
+<p>Provenance, technical, or administrative metadata about the particular concrete record representing the Information Entity in the current implementing system or dataset. <br/></p>
 </blockquote>
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
 <summary>Implementation Guidance</summary>
-* Captures provenance specific to the data record encoding the TextPassage, rather than the authorship of the original textual content.<br/>
+* Captures provenance specific to the local concrete serialization of the TextPassage, rather than the authorship or extraction of the original textual content. Use source_record_metadata for metadata about upstream records used to produce it.<br/>
+</details>
+<p><a href="../../slots/source_record_metadata/">source_record_metadata</a> --&gt; <a href="../RecordMetadata/">RecordMetadata</a> [*] <br/></p>
+<blockquote>
+<p>Provenance, technical, or administrative metadata about upstream concrete records that were used in producing the local record representing the Information Entity. <br/></p>
+</blockquote>
+<p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
+<details>
+<summary>Implementation Guidance</summary>
+* Use this attribute to describe actual source records used to geenrate the information reported in the anchor record, not merely other records known to convey equivalent information. Source records are often external to the current system or dataset, but may also be records within it that supplied inputs.<br/>
+* In the ClinGen example, this attribute may describe the ClinVar record or records from which the local representation was derived, including their identifiers, versions, serialization metadata, and administrative status where known.<br/>
+* This is a lightweight way to capture source record metadata without requiring a full account of the retrieval and transformation process. Use the record_identifier and resource or dataset context to distinguish source records where possible. For identifiers alone, source_record_ids on the RecordMetadata object provides a shorter alternative. Avoid duplicating metadata unnecessarily.<br/>
 </details>
 <p><a href="../../slots/id/">id</a> --&gt; <a href="../../types/String/">String</a> [1] <br/></p>
 <blockquote>
@@ -751,8 +771,9 @@
 <span class="w">  </span><span class="nt">record_metadata</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_metadata</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Captures provenance specific to the data record encoding the TextPassage, rather</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">than the authorship of the original textual content.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Captures provenance specific to the local concrete serialization of the TextPassage,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">rather than the authorship or extraction of the original textual content. Use</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">source_record_metadata for metadata about upstream records used to produce it.</span>
 <span class="nt">attributes</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">text</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">text</span>
@@ -863,8 +884,9 @@
 <span class="w">  </span><span class="nt">record_metadata</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_metadata</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Captures provenance specific to the data record encoding the TextPassage, rather</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">than the authorship of the original textual content.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Captures provenance specific to the local concrete serialization of the TextPassage,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">rather than the authorship or extraction of the original textual content. Use</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">source_record_metadata for metadata about upstream records used to produce it.</span>
 <span class="nt">attributes</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">text</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">text</span>
@@ -957,7 +979,6 @@
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TextPassage</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationEntity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Contribution</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
@@ -1123,12 +1144,13 @@
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">  </span><span class="nt">record_metadata</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_metadata</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Provenance metadata about a specific concrete record of information</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">as encoded/serialized in a particular data set or object (as opposed to provenance</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">about the abstract information content the encoding carries).</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Provenance, technical, or administrative metadata about the particular</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">concrete record representing the Information Entity in the current implementing</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">system or dataset.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Captures provenance specific to the data record encoding the TextPassage, rather</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">than the authorship of the original textual content.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Captures provenance specific to the local concrete serialization of the TextPassage,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">rather than the authorship or extraction of the original textual content. Use</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">source_record_metadata for metadata about upstream records used to produce it.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -1138,6 +1160,33 @@
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">source_record_metadata</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">source_record_metadata</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Provenance, technical, or administrative metadata about upstream</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">concrete records that were used in producing the local record representing the</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Information Entity.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use this attribute to describe actual source records used to geenrate the information</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">reported in the anchor record, not merely other records known to convey equivalent</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">information. Source records are often external to the current system or dataset,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">but may also be records within it that supplied inputs.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">In the ClinGen example, this attribute may describe the ClinVar record or records</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">from which the local representation was derived, including their identifiers,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">versions, serialization metadata, and administrative status where known.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This is a lightweight way to capture source record metadata without requiring</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a full account of the retrieval and transformation process. Use the record_identifier</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and resource or dataset context to distinguish source records where possible.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">For identifiers alone, source_record_ids on the RecordMetadata object provides</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a shorter alternative. Avoid duplicating metadata unnecessarily.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TextPassage</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationEntity</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">id</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">id</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The 'logical' identifier of the entity in the system of record, e.g.</span>
@@ -1235,6 +1284,7 @@
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TextPassage</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordStatus</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>

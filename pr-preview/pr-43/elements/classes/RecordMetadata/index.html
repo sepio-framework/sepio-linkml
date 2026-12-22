@@ -1,0 +1,1567 @@
+
+<!DOCTYPE html>
+
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="https://sepio-framework.github.io/sepio-linkml/elements/classes/RecordMetadata/" rel="canonical"/>
+<link href="../../../assets/images/favicon.png" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.1" name="generator"/>
+<title>Class: Record Metadata (RecordMetadata) - sepio-linkml</title>
+<link href="../../../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<script src="../../../assets/pymdownx-extras/material-extra-theme-2ek1P7jT.js" type="text/javascript"></script>
+<script src="../../../assets/pymdownx-extras/material-extra-3rdparty-BUCF4rjN.js" type="text/javascript"></script>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+<link href="../../../css/ansi-colours.css" rel="stylesheet"/>
+<link href="../../../css/jupyter-cells.css" rel="stylesheet"/>
+<link href="../../../css/pandas-dataframe.css" rel="stylesheet"/>
+<link href="../../../assets/pymdownx-extras/extra-c6ab11540a.css" rel="stylesheet"/>
+<script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+</head>
+<body dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#class-record-metadata-recordmetadata">
+          Skip to content
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<header class="md-header" data-md-component="header">
+<nav aria-label="header.title" class="md-header__inner md-grid">
+<a aria-label="sepio-linkml" class="md-header__button md-logo" href="https://sepio-framework.github.io/sepio-linkml/" title="sepio-linkml">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m19 2-5 4.5v11l5-4.5zM6.5 5C4.55 5 2.45 5.4 1 6.5v14.66c0 .25.25.5.5.5.1 0 .15-.07.25-.07 1.35-.65 3.3-1.09 4.75-1.09 1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.31 4.75 1.06.1.05.15.03.25.03.25 0 .5-.25.5-.5V6.5c-.6-.45-1.25-.75-2-1V19c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V6.5C10.55 5.4 8.45 5 6.5 5"></path></svg>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            sepio-linkml
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              Class: Record Metadata (RecordMetadata)
+            
+          </span>
+</div>
+</div>
+</div>
+<div class="md-header__options">
+<div class="md-header-nav__scheme md-header-nav__button md-source__icon md-icon">
+<a class="light-mode" href="javascript:toggleScheme();" title="Light mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+</a>
+<a class="dark-mode" href="javascript:toggleScheme();" title="Dark mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+</a>
+<a class="system-mode" href="javascript:toggleScheme();" title="System preference">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.5 2c-1.79 1.15-3 3.18-3 5.5s1.21 4.35 3.03 5.5C4.46 13 2 10.54 2 7.5A5.5 5.5 0 0 1 7.5 2m11.57 1.5 1.43 1.43L4.93 20.5 3.5 19.07zm-6.18 2.43L11.41 5 9.97 6l.42-1.7L9 3.24l1.75-.12.58-1.65L12 3.1l1.73.03-1.35 1.13zm-3.3 3.61-1.16-.73-1.12.78.34-1.32-1.09-.83 1.36-.09.45-1.29.51 1.27 1.36.03-1.05.87zM19 13.5a5.5 5.5 0 0 1-5.5 5.5c-1.22 0-2.35-.4-3.26-1.07l7.69-7.69c.67.91 1.07 2.04 1.07 3.26m-4.4 6.58 2.77-1.15-.24 3.35zm4.33-2.7 1.15-2.77 2.2 2.54zm1.15-4.96-1.14-2.78 3.34.24zM9.63 18.93l2.77 1.15-2.53 2.19z"></path></svg>
+</a>
+<a class="unknown-mode" href="javascript:toggleScheme();" title="Unknown scheme">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m15.07 11.25-.9.92C13.45 12.89 13 13.5 13 15h-2v-.5c0-1.11.45-2.11 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41a2 2 0 0 0-2-2 2 2 0 0 0-2 2H8a4 4 0 0 1 4-4 4 4 0 0 1 4 4 3.2 3.2 0 0 1-.93 2.25M13 19h-2v-2h2M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10c0-5.53-4.5-10-10-10"></path></svg>
+</a>
+</div>
+</div>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Search" class="md-search__options">
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+<div class="md-search__suggest" data-md-component="search-suggest"></div>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Initializing search
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="md-header__source">
+<a class="md-source" data-md-component="source" href="https://github.com/sepio-framework/sepio-linkml" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navigation" class="md-nav md-nav--primary" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="sepio-linkml" class="md-nav__button md-logo" data-md-component="logo" href="../../.." title="sepio-linkml">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m19 2-5 4.5v11l5-4.5zM6.5 5C4.55 5 2.45 5.4 1 6.5v14.66c0 .25.25.5.5.5.1 0 .15-.07.25-.07 1.35-.65 3.3-1.09 4.75-1.09 1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.31 4.75 1.06.1.05.15.03.25.03.25 0 .5-.25.5-.5V6.5c-.6-.45-1.25-.75-2-1V19c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V6.5C10.55 5.4 8.45 5 6.5 5"></path></svg>
+</a>
+    sepio-linkml
+  </label>
+<div class="md-nav__source">
+<a class="md-source" data-md-component="source" href="https://github.com/sepio-framework/sepio-linkml" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+</div>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../..">
+<span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../">
+<span class="md-ellipsis">
+    
+  
+    Schema
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../about/">
+<span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../core-im-diagram/">
+<span class="md-ellipsis">
+    
+  
+    Core IM Diagram
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#comments">
+<span class="md-ellipsis">
+      
+        Comments
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#inheritance">
+<span class="md-ellipsis">
+      
+        Inheritance
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#slots">
+<span class="md-ellipsis">
+      
+        Slots
+      
+    </span>
+</a>
+<nav aria-label="Slots" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#direct-slots">
+<span class="md-ellipsis">
+      
+        Direct slots
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#usages">
+<span class="md-ellipsis">
+      
+        Usages
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#identifier-and-mapping-information">
+<span class="md-ellipsis">
+      
+        Identifier and Mapping Information
+      
+    </span>
+</a>
+<nav aria-label="Identifier and Mapping Information" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#schema-source">
+<span class="md-ellipsis">
+      
+        Schema Source
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#mappings">
+<span class="md-ellipsis">
+      
+        Mappings
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#linkml-source">
+<span class="md-ellipsis">
+      
+        LinkML Source
+      
+    </span>
+</a>
+<nav aria-label="LinkML Source" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#direct">
+<span class="md-ellipsis">
+      
+        Direct
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#induced">
+<span class="md-ellipsis">
+      
+        Induced
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<h1 id="class-record-metadata-recordmetadata">Class: Record Metadata (RecordMetadata)</h1>
+<p><em>A reusable structure that encapsulates provenance, technical, and administrative metadata about a particular concrete record of information, as encoded in a specific form and location on a particular occasion, rather than the information content it conveys.</em></p>
+<h2 id="comments">Comments</h2>
+<ul>
+<li>SEPIO distinguishes an InformationEntity from its concrete representations. An enduring information entity, such as a Statement as an InformationEntity, represents abstracted information independently of a particular encoding in a serialized record. Such a Statement may be updated or represented in multiple serializations over time. Each RecordMetadata object describes one such concrete encoding - which may be text on a web page, an object in a JSON document, a row in a database - not describe the enduring information entity itself.</li>
+<li>For example, a ClinGen system may ingest a ClinVar variant classification statement, normalize identifiers, and serialize the result as a local record. Separate RecordMetadata objects describe the ClinGen anchor record and the particular ClinVar source record. If ClinGen instead evaluates evidence to generate a new classification statement, that knowledge-generation activity is information-level provenance, distinct from any associated record-level retrieval and serialization activities.        </li>
+<li>Each new serialization constitutes a new concrete record, even if it is content- and byte-identical to an earlier serialization. Metadata about the underlying information, such as when a claim was first generated, belongs on the InformationEntity rather than on its RecordMetadata object.</li>
+<li>Terminology: the 'anchor record' is the local record whose provenance is being represented. The 'described record' is the particular concrete record that a given RecordMetadata object describes, whether it is the anchor record or an upstream source record. A 'source record' is an upstream record from which information was obtained. 'Local' and 'external' records reside within or outside the current implementing system or dataset, respectively; an 'external' record is not necessarily a source record.</li>
+</ul>
+<p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/class/RecordMetadata">sepio_linkml:class/RecordMetadata</a></p>
+<pre class="mermaid"><code> classDiagram
+    class RecordMetadata
+    click RecordMetadata href "../RecordMetadata"
+      Utility &lt;|-- RecordMetadata
+        click Utility href "../Utility"
+
+      RecordMetadata : date_record_last_reviewed
+
+
+
+
+    RecordMetadata --&gt; "0..1" Any : date_record_last_reviewed
+    click Any href "../Any"
+
+
+      RecordMetadata : date_record_serialized
+
+
+
+
+    RecordMetadata --&gt; "0..1" Any : date_record_serialized
+    click Any href "../Any"
+
+
+      RecordMetadata : previous_record_id
+
+      RecordMetadata : previous_record_version
+
+      RecordMetadata : record_contributions
+
+
+
+
+    RecordMetadata --&gt; "*" Contribution : record_contributions
+    click Contribution href "../Contribution"
+
+
+      RecordMetadata : record_dataset
+
+
+
+
+    RecordMetadata --&gt; "0..1" DataSet : record_dataset
+    click DataSet href "../DataSet"
+
+
+      RecordMetadata : record_description
+
+      RecordMetadata : record_format
+
+
+
+
+    RecordMetadata --&gt; "0..1" Any : record_format
+    click Any href "../Any"
+
+
+      RecordMetadata : record_identifier
+
+      RecordMetadata : record_name
+
+      RecordMetadata : record_resource
+
+
+
+
+    RecordMetadata --&gt; "0..1" InformationResource : record_resource
+    click InformationResource href "../InformationResource"
+
+
+      RecordMetadata : record_retrieval_sources
+
+
+
+
+    RecordMetadata --&gt; "*" RetrievalSource : record_retrieval_sources
+    click RetrievalSource href "../RetrievalSource"
+
+
+      RecordMetadata : record_serialized_by
+
+
+
+
+    RecordMetadata --&gt; "*" Agent : record_serialized_by
+    click Agent href "../Agent"
+
+
+      RecordMetadata : record_specified_by
+
+
+
+
+    RecordMetadata --&gt; "*" Method : record_specified_by
+    click Method href "../Method"
+
+
+      RecordMetadata : record_status_info
+
+
+
+
+    RecordMetadata --&gt; "*" RecordStatus : record_status_info
+    click RecordStatus href "../RecordStatus"
+
+
+      RecordMetadata : record_urls
+
+      RecordMetadata : record_version
+
+      RecordMetadata : source_record_ids
+
+</code></pre>
+<h2 id="inheritance">Inheritance</h2>
+<ul>
+<li><a href="../Utility/">Utility</a><ul>
+<li><strong>RecordMetadata</strong></li>
+</ul>
+</li>
+</ul>
+<h2 id="slots">Slots</h2>
+<h3 id="direct-slots">Direct slots</h3>
+<p><a href="../../slots/record_description/">record_description</a> --&gt; <a href="../../types/String/">String</a> [0..1] <br/></p>
+<blockquote>
+<p>A free-text overview of the described record and its provenance, technical, or administrative metadata.</p>
+</blockquote>
+<details>
+<summary>Implementation Guidance</summary>
+* Use this attribute in lieu of or to supplement structured record metadata, including details not otherwise represented by the fields of RecordMetadata.<br/>
+</details>
+<hr/>
+<p><a href="../../slots/record_identifier/">record_identifier</a> --&gt; <a href="../../types/String/">String</a> [0..1] <br/></p>
+<blockquote>
+<p>The native identifier of the described record in the system or dataset that maintains it.</p>
+</blockquote>
+<details>
+<summary>Implementation Guidance</summary>
+* This is distinct from the logical 'id' of the InformationEntity in the implementing system. A native identifier may be useful for the anchor record when it differs from that logical 'id', and is particularly useful for identifying an upstream source record.<br/>
+* A native identifier may persist across versions and serializations and need not uniquely identify the concrete representation or the RecordMetadata object. Use record_version, record_resource, record_dataset, record_format, record_urls, and date_record_serialized as appropriate to disambiguate the described record. For instance, ClinVar may use the same accession and version for equivalent information exported on different dates or in different formats.<br/>
+</details>
+<hr/>
+<p><a href="../../slots/record_version/">record_version</a> --&gt; <a href="../../types/String/">String</a> [0..1] <br/></p>
+<blockquote>
+<p>The designation of the version of the described record, as assigned in its home system.</p>
+</blockquote>
+<details>
+<summary>Implementation Guidance</summary>
+* Record versions are distinct from resource and dataset versions. An unchanged record version may appear in multiple dataset releases or concrete serializations.<br/>
+</details>
+<hr/>
+<p><a href="../../slots/record_name/">record_name</a> --&gt; <a href="../../types/String/">String</a> [0..1] <br/></p>
+<blockquote>
+<p>A human-readable name or title assigned to the described record by its home system.</p>
+</blockquote>
+<hr/>
+<p><a href="../../slots/record_resource/">record_resource</a> --&gt; <a href="../InformationResource/">InformationResource</a> [0..1] <br/></p>
+<blockquote>
+<p>The InformationResource in which the described record is maintained or made available.</p>
+</blockquote>
+<details>
+<summary>Implementation Guidance</summary>
+* The local resource may be implicit in the implementing context (i.e. in a RecordMetadata object describing the local record). For an external record, identify the resource explicitly when known. Identify the relevant version or release of the resource when available and applicable.<br/>
+</details>
+<hr/>
+<p><a href="../../slots/record_dataset/">record_dataset</a> --&gt; <a href="../DataSet/">DataSet</a> [0..1] <br/></p>
+<blockquote>
+<p>The specific DataSet containing the described record.</p>
+</blockquote>
+<details>
+<summary>Implementation Guidance</summary>
+* The local dataset may be implicit in the implementing context. When the described record comes from a different dataset, identify that dataset and its relevant version or release when known. A dataset version need not coincide with the version of the resource or of the individual record.<br/>
+</details>
+<hr/>
+<p><a href="../../slots/record_format/">record_format</a> --&gt; <a href="../Any/">Any</a> or <br/><a href="../../types/String/">String</a> or <br/><a href="../Coding/">Coding</a> [0..1] <br/></p>
+<blockquote>
+<p>The format in which the described record is serialized.</p>
+</blockquote>
+<details>
+<summary>Implementation Guidance</summary>
+* Values may be textual format names (e.g. JSON, XML, CSV), media types (e.g. application/json), or Coding objects. Profiles may define controlled vocabularies. Use record_specified_by for a method or specification followed in producing the representation, rather than the format itself.<br/>
+</details>
+<hr/>
+<p><a href="../../slots/record_urls/">record_urls</a> --&gt; <a href="../../types/Uri/">Uri</a> [*] <br/></p>
+<blockquote>
+<p>URLs identifying locations at which the described record is made available or presented.</p>
+</blockquote>
+<details>
+<summary>Implementation Guidance</summary>
+* These URLs concern the described record (e.g. for a ClinVar RCV web page for a variant classification statement), rather than general entry points for the InformationResource or the particular access URL used in a retrieval activity. Prefer URLs that identify the relevant version or representation when available.<br/>
+</details>
+<hr/>
+<p><a href="../../slots/record_serialized_by/">record_serialized_by</a> --&gt; <a href="../Agent/">Agent</a> [*] <br/></p>
+<blockquote>
+<p>An Agent responsible for producing the particular serialization of the described record.</p>
+</blockquote>
+<details>
+<summary>Implementation Guidance</summary>
+* The human or software agents responsible for serializing a record need not be the agents who originally generated or assessed the information it conveys.<br/>
+</details>
+<hr/>
+<p><a href="../../slots/record_specified_by/">record_specified_by</a> --&gt; <a href="../Method/">Method</a> [*] <br/></p>
+<blockquote>
+<p>A Method specifying a procedure or requirements followed in producing the particular serialization of the described record.</p>
+</blockquote>
+<details>
+<summary>Implementation Guidance</summary>
+* Examples include a data transformation specification or instructions for producing a representation conforming to an exchange schema. Methods used to generate or assess the underlying scientific information belong in information-level provenance.<br/>
+</details>
+<hr/>
+<p><a href="../../slots/date_record_serialized/">date_record_serialized</a> --&gt; <a href="../Any/">Any</a> or <br/><a href="../../types/Datetime/">Datetime</a> or <br/><a href="../../slots/date/">date</a> or <br/><a href="../../types/PartialDate/">PartialDate</a> [0..1] <br/></p>
+<blockquote>
+<p>The date or date and time when the particular concrete representation described by this RecordMetadata object was produced.</p>
+</blockquote>
+<details>
+<summary>Implementation Guidance</summary>
+* A subsequent serialization is a new record creation event even if the content and bytes are unchanged. This date is distinct from the date the underlying information was authored, the native identifier was first assigned, or an existing source serialization was retrieved.<br/>
+* Use the most precise known value: datetime for a date and time, date for a complete calendar date, or PartialDate for a known year or year and month. Do not invent missing date or time components.<br/>
+</details>
+<hr/>
+<p><a href="../../slots/date_record_last_reviewed/">date_record_last_reviewed</a> --&gt; <a href="../Any/">Any</a> or <br/><a href="../../types/Datetime/">Datetime</a> or <br/><a href="../../slots/date/">date</a> or <br/><a href="../../types/PartialDate/">PartialDate</a> [0..1] <br/></p>
+<blockquote>
+<p>The date or date and time when the described record was most recently reviewed in a technical or administrative capacity.</p>
+</blockquote>
+<details>
+<summary>Implementation Guidance</summary>
+* For example, a reviewer may verify that identifiers were normalized correctly, that a transformation faithfully represents its source, or that the record conforms to a schema. Review of the scientific validity of the information itself is an information-level assessment, rather than a record-level review.<br/>
+* Use the most precise known value: datetime for a date and time, date for a complete calendar date, or PartialDate for a known year or year and month. Do not invent missing date or time components.<br/>
+</details>
+<hr/>
+<p><a href="../../slots/previous_record_id/">previous_record_id</a> --&gt; <a href="../../types/String/">String</a> [0..1] <br/></p>
+<blockquote>
+<p>The native identifier of a preceding record that the described record succeeds or replaces in the same system or dataset.</p>
+</blockquote>
+<details>
+<summary>Implementation Guidance</summary>
+* Use previous_record_version to distinguish the preceding version where records share a persistent identifier. This relationship concerns record succession, not an assertion that the predecessor was retrieved as a source.<br/>
+</details>
+<hr/>
+<p><a href="../../slots/previous_record_version/">previous_record_version</a> --&gt; <a href="../../types/String/">String</a> [0..1] <br/></p>
+<blockquote>
+<p>The version designation of the preceding record that the described record succeeds or replaces in the same system or dataset.</p>
+</blockquote>
+<details>
+<summary>Implementation Guidance</summary>
+* Use with previous_record_id when needed to distinguish the preceding record. A previous version may be specified without a previous_record_id when the identifier is unchanged and the context makes the identity clear.<br/>
+</details>
+<hr/>
+<p><a href="../../slots/source_record_ids/">source_record_ids</a> --&gt; <a href="../../types/String/">String</a> [*] <br/></p>
+<blockquote>
+<p>Native identifiers of upstream concrete records from which the described record was derived through retrieval, ingest, or transformation.</p>
+</blockquote>
+<details>
+<summary>Implementation Guidance</summary>
+* This attribute is a lightweight alternative to describing source record provenance in detail using RetrievalSource objects. Prefer qualified identifiers or provide enough context for each identifier to be interpreted unambiguously. Identifiers alone may not distinguish versions or particular serializations.<br/>
+* Use InformationEntity.source_record_metadata for structured metadata about source records used to produce the anchor record, or record_retrieval_sources to associate particular source records with the resources and retrieval activities that supplied them. Avoid duplicating information already captured in those structures.<br/>
+</details>
+<hr/>
+<p><a href="../../slots/record_contributions/">record_contributions</a> --&gt; <a href="../Contribution/">Contribution</a> [*] <br/></p>
+<blockquote>
+<p>Specific contributions made by human or software agents to the production, review, or administrative management of the described record.</p>
+</blockquote>
+<details>
+<summary>Implementation Guidance</summary>
+* Examples include writing a file, validating the resulting representation, or managing its release. Use information-level Contributions for the creation or assessment of the underlying information content.<br/>
+* The attachment of a Contribution here establishes its record-level context. Contribution.contribution_made_to takes an InformationEntity, not a RecordMetadata object; do not use it to identify the concrete record as if it were the underlying information entity.<br/>
+</details>
+<hr/>
+<p><a href="../../slots/record_status_info/">record_status_info</a> --&gt; <a href="../RecordStatus/">RecordStatus</a> [*] <br/></p>
+<blockquote>
+<p>Information about the administrative or technical status of the described record in its home system.</p>
+</blockquote>
+<details>
+<summary>Implementation Guidance</summary>
+* Multiple RecordStatus objects may capture historical and current states and transitions, or different independent dimensions of status. These concern the concrete record, not the scientific validity of the information it conveys.<br/>
+</details>
+<hr/>
+<p><a href="../../slots/record_retrieval_sources/">record_retrieval_sources</a> --&gt; <a href="../RetrievalSource/">RetrievalSource</a> [*] <br/></p>
+<blockquote>
+<p>The resources through which information used in producing the described record was retrieved, together with metadata about the relevant retrieval steps and source roles.</p>
+</blockquote>
+<details>
+<summary>Implementation Guidance</summary>
+* This attribute captures retrieval and transformation provenance at the concrete record level. Use information-level provenance to represent activities that generate or assess the underlying knowledge, including the evidence used.<br/>
+* This attribute holds a flat collection of RetrievalSource objects representing the direct ingest source or sources, and other known upstream resources. It may capture retrieval activities by the implementing system as well as earlier activities in external systems. Populate details only to the extent that they are known.<br/>
+* The retrieval context is relative to the described record (typically the anchor record). A single RetrievalSource may identify a direct ingest source. Additional RetrievalSource objects can be created to describe known upstream sources, with or without specifying their order (using RetrievalSource.immediate_upstream_resource).<br/>
+* RetrievalSource objects may be reused across records if the complete retrieval context they describe applies to each record. A shared resource alone is not sufficient to establish that retrieval contexts are the same.<br/>
+</details>
+<hr/>
+<h2 id="usages">Usages</h2>
+<table>
+<thead>
+<tr>
+<th>used by</th>
+<th>used in</th>
+<th>type</th>
+<th>used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../InformationEntity/">InformationEntity</a></td>
+<td><a href="../../slots/record_metadata/">record_metadata</a></td>
+<td>range</td>
+<td><a href="./">RecordMetadata</a></td>
+</tr>
+<tr>
+<td><a href="../InformationEntity/">InformationEntity</a></td>
+<td><a href="../../slots/source_record_metadata/">source_record_metadata</a></td>
+<td>range</td>
+<td><a href="./">RecordMetadata</a></td>
+</tr>
+<tr>
+<td><a href="../Method/">Method</a></td>
+<td><a href="../../slots/record_metadata/">record_metadata</a></td>
+<td>range</td>
+<td><a href="./">RecordMetadata</a></td>
+</tr>
+<tr>
+<td><a href="../Method/">Method</a></td>
+<td><a href="../../slots/source_record_metadata/">source_record_metadata</a></td>
+<td>range</td>
+<td><a href="./">RecordMetadata</a></td>
+</tr>
+<tr>
+<td><a href="../Document/">Document</a></td>
+<td><a href="../../slots/record_metadata/">record_metadata</a></td>
+<td>range</td>
+<td><a href="./">RecordMetadata</a></td>
+</tr>
+<tr>
+<td><a href="../Document/">Document</a></td>
+<td><a href="../../slots/source_record_metadata/">source_record_metadata</a></td>
+<td>range</td>
+<td><a href="./">RecordMetadata</a></td>
+</tr>
+<tr>
+<td><a href="../TextPassage/">TextPassage</a></td>
+<td><a href="../../slots/record_metadata/">record_metadata</a></td>
+<td>range</td>
+<td><a href="./">RecordMetadata</a></td>
+</tr>
+<tr>
+<td><a href="../TextPassage/">TextPassage</a></td>
+<td><a href="../../slots/source_record_metadata/">source_record_metadata</a></td>
+<td>range</td>
+<td><a href="./">RecordMetadata</a></td>
+</tr>
+<tr>
+<td><a href="../DataItem/">DataItem</a></td>
+<td><a href="../../slots/record_metadata/">record_metadata</a></td>
+<td>range</td>
+<td><a href="./">RecordMetadata</a></td>
+</tr>
+<tr>
+<td><a href="../DataItem/">DataItem</a></td>
+<td><a href="../../slots/source_record_metadata/">source_record_metadata</a></td>
+<td>range</td>
+<td><a href="./">RecordMetadata</a></td>
+</tr>
+<tr>
+<td><a href="../DataSet/">DataSet</a></td>
+<td><a href="../../slots/record_metadata/">record_metadata</a></td>
+<td>range</td>
+<td><a href="./">RecordMetadata</a></td>
+</tr>
+<tr>
+<td><a href="../DataSet/">DataSet</a></td>
+<td><a href="../../slots/source_record_metadata/">source_record_metadata</a></td>
+<td>range</td>
+<td><a href="./">RecordMetadata</a></td>
+</tr>
+<tr>
+<td><a href="../Statement/">Statement</a></td>
+<td><a href="../../slots/record_metadata/">record_metadata</a></td>
+<td>range</td>
+<td><a href="./">RecordMetadata</a></td>
+</tr>
+<tr>
+<td><a href="../Statement/">Statement</a></td>
+<td><a href="../../slots/source_record_metadata/">source_record_metadata</a></td>
+<td>range</td>
+<td><a href="./">RecordMetadata</a></td>
+</tr>
+<tr>
+<td><a href="../StudyResult/">StudyResult</a></td>
+<td><a href="../../slots/record_metadata/">record_metadata</a></td>
+<td>range</td>
+<td><a href="./">RecordMetadata</a></td>
+</tr>
+<tr>
+<td><a href="../StudyResult/">StudyResult</a></td>
+<td><a href="../../slots/source_record_metadata/">source_record_metadata</a></td>
+<td>range</td>
+<td><a href="./">RecordMetadata</a></td>
+</tr>
+<tr>
+<td><a href="../EvidenceLine/">EvidenceLine</a></td>
+<td><a href="../../slots/record_metadata/">record_metadata</a></td>
+<td>range</td>
+<td><a href="./">RecordMetadata</a></td>
+</tr>
+<tr>
+<td><a href="../EvidenceLine/">EvidenceLine</a></td>
+<td><a href="../../slots/source_record_metadata/">source_record_metadata</a></td>
+<td>range</td>
+<td><a href="./">RecordMetadata</a></td>
+</tr>
+<tr>
+<td><a href="../RetrievalSource/">RetrievalSource</a></td>
+<td><a href="../../slots/source_records/">source_records</a></td>
+<td>range</td>
+<td><a href="./">RecordMetadata</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
+<h3 id="schema-source">Schema Source</h3>
+<ul>
+<li>from schema: <a href="https://w3id.org/sepio-framework/sepio-linkml">https://w3id.org/sepio-framework/sepio-linkml</a></li>
+</ul>
+<h2 id="mappings">Mappings</h2>
+<table>
+<thead>
+<tr>
+<th>Mapping Type</th>
+<th>Mapped Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>self</td>
+<td>sepio_linkml:RecordMetadata</td>
+</tr>
+<tr>
+<td>native</td>
+<td>sepio_linkml:RecordMetadata</td>
+</tr>
+</tbody>
+</table>
+<h2 id="linkml-source">LinkML Source</h2>
+<!-- TODO: investigate https://stackoverflow.com/questions/37606292/how-to-create-tabbed-code-blocks-in-mkdocs-or-sphinx -->
+<h3 id="direct">Direct</h3>
+<details>
+<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A reusable structure that encapsulates provenance, technical, and administrative</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">metadata about a particular concrete record of information, as encoded in a specific</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">form and location on a particular occasion, rather than the information content</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">it conveys.</span>
+<span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Record Metadata</span>
+<span class="nt">comments</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SEPIO distinguishes an InformationEntity from its concrete representations. An enduring</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">information entity, such as a Statement as an InformationEntity, represents abstracted</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">information independently of a particular encoding in a serialized record. Such</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">a Statement may be updated or represented in multiple serializations over time.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Each RecordMetadata object describes one such concrete encoding - which may be text</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">on a web page, an object in a JSON document, a row in a database - not describe</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the enduring information entity itself.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'For</span><span class="nv"> </span><span class="s">example,</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">ClinGen</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">may</span><span class="nv"> </span><span class="s">ingest</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">ClinVar</span><span class="nv"> </span><span class="s">variant</span><span class="nv"> </span><span class="s">classification</span><span class="nv"> </span><span class="s">statement,</span>
+<span class="w">  </span><span class="s">normalize</span><span class="nv"> </span><span class="s">identifiers,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">serialize</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">result</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">local</span><span class="nv"> </span><span class="s">record.</span><span class="nv"> </span><span class="s">Separate</span><span class="nv"> </span><span class="s">RecordMetadata</span>
+<span class="w">  </span><span class="s">objects</span><span class="nv"> </span><span class="s">describe</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">ClinGen</span><span class="nv"> </span><span class="s">anchor</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">particular</span><span class="nv"> </span><span class="s">ClinVar</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">record.</span>
+<span class="w">  </span><span class="s">If</span><span class="nv"> </span><span class="s">ClinGen</span><span class="nv"> </span><span class="s">instead</span><span class="nv"> </span><span class="s">evaluates</span><span class="nv"> </span><span class="s">evidence</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">generate</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">new</span><span class="nv"> </span><span class="s">classification</span><span class="nv"> </span><span class="s">statement,</span>
+<span class="w">  </span><span class="s">that</span><span class="nv"> </span><span class="s">knowledge-generation</span><span class="nv"> </span><span class="s">activity</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">information-level</span><span class="nv"> </span><span class="s">provenance,</span><span class="nv"> </span><span class="s">distinct</span><span class="nv"> </span><span class="s">from</span>
+<span class="w">  </span><span class="s">any</span><span class="nv"> </span><span class="s">associated</span><span class="nv"> </span><span class="s">record-level</span><span class="nv"> </span><span class="s">retrieval</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">serialization</span><span class="nv"> </span><span class="s">activities.</span><span class="nv">        </span><span class="s">'</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Each new serialization constitutes a new concrete record, even if it is content-</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and byte-identical to an earlier serialization. Metadata about the underlying information,</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">such as when a claim was first generated, belongs on the InformationEntity rather</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">than on its RecordMetadata object.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Terminology:</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="se">''</span><span class="s">anchor</span><span class="nv"> </span><span class="s">record</span><span class="se">''</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">local</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">whose</span><span class="nv"> </span><span class="s">provenance</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">being</span>
+<span class="w">  </span><span class="s">represented.</span><span class="nv"> </span><span class="s">The</span><span class="nv"> </span><span class="se">''</span><span class="s">described</span><span class="nv"> </span><span class="s">record</span><span class="se">''</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">particular</span><span class="nv"> </span><span class="s">concrete</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">given</span>
+<span class="w">  </span><span class="s">RecordMetadata</span><span class="nv"> </span><span class="s">object</span><span class="nv"> </span><span class="s">describes,</span><span class="nv"> </span><span class="s">whether</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">anchor</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">upstream</span>
+<span class="w">  </span><span class="s">source</span><span class="nv"> </span><span class="s">record.</span><span class="nv"> </span><span class="s">A</span><span class="nv"> </span><span class="se">''</span><span class="s">source</span><span class="nv"> </span><span class="s">record</span><span class="se">''</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">upstream</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">information</span>
+<span class="w">  </span><span class="s">was</span><span class="nv"> </span><span class="s">obtained.</span><span class="nv"> </span><span class="se">''</span><span class="s">Local</span><span class="se">''</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="se">''</span><span class="s">external</span><span class="se">''</span><span class="nv"> </span><span class="s">records</span><span class="nv"> </span><span class="s">reside</span><span class="nv"> </span><span class="s">within</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">outside</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">current</span>
+<span class="w">  </span><span class="s">implementing</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">dataset,</span><span class="nv"> </span><span class="s">respectively;</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="se">''</span><span class="s">external</span><span class="se">''</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">necessarily</span>
+<span class="w">  </span><span class="s">a</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">record.'</span>
+<span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
+<span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Utility</span>
+<span class="nt">attributes</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">record_description</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_description</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A free-text overview of the described record and its provenance,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">technical, or administrative metadata.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use this attribute in lieu of or to supplement structured record metadata, including</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">details not otherwise represented by the fields of RecordMetadata.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">record_identifier</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_identifier</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The native identifier of the described record in the system or dataset</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">that maintains it.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This is distinct from the logical 'id' of the InformationEntity in the implementing</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">system. A native identifier may be useful for the anchor record when it differs</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">from that logical 'id', and is particularly useful for identifying an upstream</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">source record.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A native identifier may persist across versions and serializations and need</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">not uniquely identify the concrete representation or the RecordMetadata object.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Use record_version, record_resource, record_dataset, record_format, record_urls,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and date_record_serialized as appropriate to disambiguate the described record.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">For instance, ClinVar may use the same accession and version for equivalent</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">information exported on different dates or in different formats.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">record_version</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_version</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The designation of the version of the described record, as assigned</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in its home system.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Record versions are distinct from resource and dataset versions. An unchanged</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record version may appear in multiple dataset releases or concrete serializations.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">record_name</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_name</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A human-readable name or title assigned to the described record by</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">its home system.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">record_resource</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_resource</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The InformationResource in which the described record is maintained</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or made available.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The local resource may be implicit in the implementing context (i.e. in a RecordMetadata</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">object describing the local record). For an external record, identify the resource</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">explicitly when known. Identify the relevant version or release of the resource</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">when available and applicable.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationResource</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">record_dataset</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_dataset</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The specific DataSet containing the described record.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The local dataset may be implicit in the implementing context. When the described</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record comes from a different dataset, identify that dataset and its relevant</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">version or release when known. A dataset version need not coincide with the</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">version of the resource or of the individual record.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataSet</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">record_format</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_format</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The format in which the described record is serialized.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Values may be textual format names (e.g. JSON, XML, CSV), media types (e.g.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">application/json), or Coding objects. Profiles may define controlled vocabularies.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Use record_specified_by for a method or specification followed in producing</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the representation, rather than the format itself.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Any</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">any_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Coding</span>
+<span class="w">  </span><span class="nt">record_urls</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_urls</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">URLs identifying locations at which the described record is made</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">available or presented.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">These URLs concern the described record (e.g. for a ClinVar RCV web page for</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a variant classification statement), rather than general entry points for the</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">InformationResource or the particular access URL used in a retrieval activity.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Prefer URLs that identify the relevant version or representation when available.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">uri</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">record_serialized_by</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_serialized_by</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An Agent responsible for producing the particular serialization of</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the described record.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The human or software agents responsible for serializing a record need not be</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the agents who originally generated or assessed the information it conveys.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Agent</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">record_specified_by</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_specified_by</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A Method specifying a procedure or requirements followed in producing</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the particular serialization of the described record.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Examples include a data transformation specification or instructions for producing</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a representation conforming to an exchange schema. Methods used to generate</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or assess the underlying scientific information belong in information-level</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">provenance.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Method</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">date_record_serialized</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">date_record_serialized</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The date or date and time when the particular concrete representation</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">described by this RecordMetadata object was produced.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A subsequent serialization is a new record creation event even if the content</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and bytes are unchanged. This date is distinct from the date the underlying</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">information was authored, the native identifier was first assigned, or an existing</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">source serialization was retrieved.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Use</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">most</span><span class="nv"> </span><span class="s">precise</span><span class="nv"> </span><span class="s">known</span><span class="nv"> </span><span class="s">value:</span><span class="nv"> </span><span class="s">datetime</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">date</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">time,</span><span class="nv"> </span><span class="s">date</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span>
+<span class="w">      </span><span class="s">complete</span><span class="nv"> </span><span class="s">calendar</span><span class="nv"> </span><span class="s">date,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">PartialDate</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">known</span><span class="nv"> </span><span class="s">year</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">year</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">month.</span><span class="nv"> </span><span class="s">Do</span>
+<span class="w">      </span><span class="s">not</span><span class="nv"> </span><span class="s">invent</span><span class="nv"> </span><span class="s">missing</span><span class="nv"> </span><span class="s">date</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">time</span><span class="nv"> </span><span class="s">components.'</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Any</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">any_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">datetime</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">date</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PartialDate</span>
+<span class="w">  </span><span class="nt">date_record_last_reviewed</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">date_record_last_reviewed</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The date or date and time when the described record was most recently</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">reviewed in a technical or administrative capacity.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">For example, a reviewer may verify that identifiers were normalized correctly,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">that a transformation faithfully represents its source, or that the record conforms</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to a schema. Review of the scientific validity of the information itself is</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">an information-level assessment, rather than a record-level review.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Use</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">most</span><span class="nv"> </span><span class="s">precise</span><span class="nv"> </span><span class="s">known</span><span class="nv"> </span><span class="s">value:</span><span class="nv"> </span><span class="s">datetime</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">date</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">time,</span><span class="nv"> </span><span class="s">date</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span>
+<span class="w">      </span><span class="s">complete</span><span class="nv"> </span><span class="s">calendar</span><span class="nv"> </span><span class="s">date,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">PartialDate</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">known</span><span class="nv"> </span><span class="s">year</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">year</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">month.</span><span class="nv"> </span><span class="s">Do</span>
+<span class="w">      </span><span class="s">not</span><span class="nv"> </span><span class="s">invent</span><span class="nv"> </span><span class="s">missing</span><span class="nv"> </span><span class="s">date</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">time</span><span class="nv"> </span><span class="s">components.'</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Any</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">any_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">datetime</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">date</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PartialDate</span>
+<span class="w">  </span><span class="nt">previous_record_id</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">previous_record_id</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The native identifier of a preceding record that the described record</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">succeeds or replaces in the same system or dataset.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use previous_record_version to distinguish the preceding version where records</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">share a persistent identifier. This relationship concerns record succession,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">not an assertion that the predecessor was retrieved as a source.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">previous_record_version</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">previous_record_version</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The version designation of the preceding record that the described</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record succeeds or replaces in the same system or dataset.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use with previous_record_id when needed to distinguish the preceding record.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">A previous version may be specified without a previous_record_id when the identifier</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">is unchanged and the context makes the identity clear.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">source_record_ids</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">source_record_ids</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Native identifiers of upstream concrete records from which the described</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record was derived through retrieval, ingest, or transformation.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute is a lightweight alternative to describing source record provenance</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in detail using RetrievalSource objects. Prefer qualified identifiers or provide</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">enough context for each identifier to be interpreted unambiguously. Identifiers</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">alone may not distinguish versions or particular serializations.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use InformationEntity.source_record_metadata for structured metadata about source</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">records used to produce the anchor record, or record_retrieval_sources to associate</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">particular source records with the resources and retrieval activities that supplied</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">them. Avoid duplicating information already captured in those structures.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">record_contributions</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_contributions</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Specific contributions made by human or software agents to the production,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">review, or administrative management of the described record.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Examples include writing a file, validating the resulting representation, or</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">managing its release. Use information-level Contributions for the creation or</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">assessment of the underlying information content.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The attachment of a Contribution here establishes its record-level context.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Contribution.contribution_made_to takes an InformationEntity, not a RecordMetadata</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">object; do not use it to identify the concrete record as if it were the underlying</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">information entity.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Contribution</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">record_status_info</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_status_info</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Information about the administrative or technical status of the described</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record in its home system.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Multiple RecordStatus objects may capture historical and current states and</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">transitions, or different independent dimensions of status. These concern the</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">concrete record, not the scientific validity of the information it conveys.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordStatus</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">record_retrieval_sources</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_retrieval_sources</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The resources through which information used in producing the described</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record was retrieved, together with metadata about the relevant retrieval steps</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and source roles.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute captures retrieval and transformation provenance at the concrete</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record level. Use information-level provenance to represent activities that</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">generate or assess the underlying knowledge, including the evidence used.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute holds a flat collection of RetrievalSource objects representing</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the direct ingest source or sources, and other known upstream resources. It</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">may capture retrieval activities by the implementing system as well as earlier</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">activities in external systems. Populate details only to the extent that they</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">are known.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The retrieval context is relative to the described record (typically the anchor</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record). A single RetrievalSource may identify a direct ingest source. Additional</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">RetrievalSource objects can be created to describe known upstream sources, with</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or without specifying their order (using RetrievalSource.immediate_upstream_resource).</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RetrievalSource objects may be reused across records if the complete retrieval</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">context they describe applies to each record. A shared resource alone is not</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">sufficient to establish that retrieval contexts are the same.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RetrievalSource</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</code></pre></div>
+</details>
+<h3 id="induced">Induced</h3>
+<details>
+<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A reusable structure that encapsulates provenance, technical, and administrative</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">metadata about a particular concrete record of information, as encoded in a specific</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">form and location on a particular occasion, rather than the information content</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">it conveys.</span>
+<span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Record Metadata</span>
+<span class="nt">comments</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SEPIO distinguishes an InformationEntity from its concrete representations. An enduring</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">information entity, such as a Statement as an InformationEntity, represents abstracted</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">information independently of a particular encoding in a serialized record. Such</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">a Statement may be updated or represented in multiple serializations over time.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Each RecordMetadata object describes one such concrete encoding - which may be text</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">on a web page, an object in a JSON document, a row in a database - not describe</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the enduring information entity itself.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'For</span><span class="nv"> </span><span class="s">example,</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">ClinGen</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">may</span><span class="nv"> </span><span class="s">ingest</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">ClinVar</span><span class="nv"> </span><span class="s">variant</span><span class="nv"> </span><span class="s">classification</span><span class="nv"> </span><span class="s">statement,</span>
+<span class="w">  </span><span class="s">normalize</span><span class="nv"> </span><span class="s">identifiers,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">serialize</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">result</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">local</span><span class="nv"> </span><span class="s">record.</span><span class="nv"> </span><span class="s">Separate</span><span class="nv"> </span><span class="s">RecordMetadata</span>
+<span class="w">  </span><span class="s">objects</span><span class="nv"> </span><span class="s">describe</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">ClinGen</span><span class="nv"> </span><span class="s">anchor</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">particular</span><span class="nv"> </span><span class="s">ClinVar</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">record.</span>
+<span class="w">  </span><span class="s">If</span><span class="nv"> </span><span class="s">ClinGen</span><span class="nv"> </span><span class="s">instead</span><span class="nv"> </span><span class="s">evaluates</span><span class="nv"> </span><span class="s">evidence</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">generate</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">new</span><span class="nv"> </span><span class="s">classification</span><span class="nv"> </span><span class="s">statement,</span>
+<span class="w">  </span><span class="s">that</span><span class="nv"> </span><span class="s">knowledge-generation</span><span class="nv"> </span><span class="s">activity</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">information-level</span><span class="nv"> </span><span class="s">provenance,</span><span class="nv"> </span><span class="s">distinct</span><span class="nv"> </span><span class="s">from</span>
+<span class="w">  </span><span class="s">any</span><span class="nv"> </span><span class="s">associated</span><span class="nv"> </span><span class="s">record-level</span><span class="nv"> </span><span class="s">retrieval</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">serialization</span><span class="nv"> </span><span class="s">activities.</span><span class="nv">        </span><span class="s">'</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Each new serialization constitutes a new concrete record, even if it is content-</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and byte-identical to an earlier serialization. Metadata about the underlying information,</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">such as when a claim was first generated, belongs on the InformationEntity rather</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">than on its RecordMetadata object.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Terminology:</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="se">''</span><span class="s">anchor</span><span class="nv"> </span><span class="s">record</span><span class="se">''</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">local</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">whose</span><span class="nv"> </span><span class="s">provenance</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">being</span>
+<span class="w">  </span><span class="s">represented.</span><span class="nv"> </span><span class="s">The</span><span class="nv"> </span><span class="se">''</span><span class="s">described</span><span class="nv"> </span><span class="s">record</span><span class="se">''</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">particular</span><span class="nv"> </span><span class="s">concrete</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">given</span>
+<span class="w">  </span><span class="s">RecordMetadata</span><span class="nv"> </span><span class="s">object</span><span class="nv"> </span><span class="s">describes,</span><span class="nv"> </span><span class="s">whether</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">anchor</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">upstream</span>
+<span class="w">  </span><span class="s">source</span><span class="nv"> </span><span class="s">record.</span><span class="nv"> </span><span class="s">A</span><span class="nv"> </span><span class="se">''</span><span class="s">source</span><span class="nv"> </span><span class="s">record</span><span class="se">''</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">upstream</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">information</span>
+<span class="w">  </span><span class="s">was</span><span class="nv"> </span><span class="s">obtained.</span><span class="nv"> </span><span class="se">''</span><span class="s">Local</span><span class="se">''</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="se">''</span><span class="s">external</span><span class="se">''</span><span class="nv"> </span><span class="s">records</span><span class="nv"> </span><span class="s">reside</span><span class="nv"> </span><span class="s">within</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">outside</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">current</span>
+<span class="w">  </span><span class="s">implementing</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">dataset,</span><span class="nv"> </span><span class="s">respectively;</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="se">''</span><span class="s">external</span><span class="se">''</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">necessarily</span>
+<span class="w">  </span><span class="s">a</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">record.'</span>
+<span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
+<span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Utility</span>
+<span class="nt">attributes</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">record_description</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_description</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A free-text overview of the described record and its provenance,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">technical, or administrative metadata.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use this attribute in lieu of or to supplement structured record metadata, including</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">details not otherwise represented by the fields of RecordMetadata.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">record_identifier</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_identifier</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The native identifier of the described record in the system or dataset</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">that maintains it.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This is distinct from the logical 'id' of the InformationEntity in the implementing</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">system. A native identifier may be useful for the anchor record when it differs</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">from that logical 'id', and is particularly useful for identifying an upstream</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">source record.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A native identifier may persist across versions and serializations and need</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">not uniquely identify the concrete representation or the RecordMetadata object.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Use record_version, record_resource, record_dataset, record_format, record_urls,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and date_record_serialized as appropriate to disambiguate the described record.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">For instance, ClinVar may use the same accession and version for equivalent</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">information exported on different dates or in different formats.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">record_version</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_version</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The designation of the version of the described record, as assigned</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in its home system.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Record versions are distinct from resource and dataset versions. An unchanged</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record version may appear in multiple dataset releases or concrete serializations.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">record_name</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_name</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A human-readable name or title assigned to the described record by</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">its home system.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">record_resource</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_resource</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The InformationResource in which the described record is maintained</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or made available.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The local resource may be implicit in the implementing context (i.e. in a RecordMetadata</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">object describing the local record). For an external record, identify the resource</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">explicitly when known. Identify the relevant version or release of the resource</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">when available and applicable.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationResource</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">record_dataset</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_dataset</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The specific DataSet containing the described record.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The local dataset may be implicit in the implementing context. When the described</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record comes from a different dataset, identify that dataset and its relevant</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">version or release when known. A dataset version need not coincide with the</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">version of the resource or of the individual record.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataSet</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">record_format</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_format</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The format in which the described record is serialized.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Values may be textual format names (e.g. JSON, XML, CSV), media types (e.g.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">application/json), or Coding objects. Profiles may define controlled vocabularies.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Use record_specified_by for a method or specification followed in producing</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the representation, rather than the format itself.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Any</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">any_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Coding</span>
+<span class="w">  </span><span class="nt">record_urls</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_urls</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">URLs identifying locations at which the described record is made</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">available or presented.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">These URLs concern the described record (e.g. for a ClinVar RCV web page for</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a variant classification statement), rather than general entry points for the</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">InformationResource or the particular access URL used in a retrieval activity.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Prefer URLs that identify the relevant version or representation when available.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">uri</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">record_serialized_by</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_serialized_by</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An Agent responsible for producing the particular serialization of</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the described record.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The human or software agents responsible for serializing a record need not be</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the agents who originally generated or assessed the information it conveys.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Agent</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">record_specified_by</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_specified_by</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A Method specifying a procedure or requirements followed in producing</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the particular serialization of the described record.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Examples include a data transformation specification or instructions for producing</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a representation conforming to an exchange schema. Methods used to generate</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or assess the underlying scientific information belong in information-level</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">provenance.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Method</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">date_record_serialized</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">date_record_serialized</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The date or date and time when the particular concrete representation</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">described by this RecordMetadata object was produced.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A subsequent serialization is a new record creation event even if the content</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and bytes are unchanged. This date is distinct from the date the underlying</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">information was authored, the native identifier was first assigned, or an existing</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">source serialization was retrieved.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Use</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">most</span><span class="nv"> </span><span class="s">precise</span><span class="nv"> </span><span class="s">known</span><span class="nv"> </span><span class="s">value:</span><span class="nv"> </span><span class="s">datetime</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">date</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">time,</span><span class="nv"> </span><span class="s">date</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span>
+<span class="w">      </span><span class="s">complete</span><span class="nv"> </span><span class="s">calendar</span><span class="nv"> </span><span class="s">date,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">PartialDate</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">known</span><span class="nv"> </span><span class="s">year</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">year</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">month.</span><span class="nv"> </span><span class="s">Do</span>
+<span class="w">      </span><span class="s">not</span><span class="nv"> </span><span class="s">invent</span><span class="nv"> </span><span class="s">missing</span><span class="nv"> </span><span class="s">date</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">time</span><span class="nv"> </span><span class="s">components.'</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Any</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">any_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">datetime</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">date</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PartialDate</span>
+<span class="w">  </span><span class="nt">date_record_last_reviewed</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">date_record_last_reviewed</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The date or date and time when the described record was most recently</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">reviewed in a technical or administrative capacity.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">For example, a reviewer may verify that identifiers were normalized correctly,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">that a transformation faithfully represents its source, or that the record conforms</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to a schema. Review of the scientific validity of the information itself is</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">an information-level assessment, rather than a record-level review.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Use</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">most</span><span class="nv"> </span><span class="s">precise</span><span class="nv"> </span><span class="s">known</span><span class="nv"> </span><span class="s">value:</span><span class="nv"> </span><span class="s">datetime</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">date</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">time,</span><span class="nv"> </span><span class="s">date</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span>
+<span class="w">      </span><span class="s">complete</span><span class="nv"> </span><span class="s">calendar</span><span class="nv"> </span><span class="s">date,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">PartialDate</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">known</span><span class="nv"> </span><span class="s">year</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">year</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">month.</span><span class="nv"> </span><span class="s">Do</span>
+<span class="w">      </span><span class="s">not</span><span class="nv"> </span><span class="s">invent</span><span class="nv"> </span><span class="s">missing</span><span class="nv"> </span><span class="s">date</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">time</span><span class="nv"> </span><span class="s">components.'</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Any</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">any_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">datetime</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">date</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PartialDate</span>
+<span class="w">  </span><span class="nt">previous_record_id</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">previous_record_id</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The native identifier of a preceding record that the described record</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">succeeds or replaces in the same system or dataset.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use previous_record_version to distinguish the preceding version where records</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">share a persistent identifier. This relationship concerns record succession,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">not an assertion that the predecessor was retrieved as a source.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">previous_record_version</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">previous_record_version</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The version designation of the preceding record that the described</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record succeeds or replaces in the same system or dataset.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use with previous_record_id when needed to distinguish the preceding record.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">A previous version may be specified without a previous_record_id when the identifier</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">is unchanged and the context makes the identity clear.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">source_record_ids</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">source_record_ids</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Native identifiers of upstream concrete records from which the described</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record was derived through retrieval, ingest, or transformation.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute is a lightweight alternative to describing source record provenance</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in detail using RetrievalSource objects. Prefer qualified identifiers or provide</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">enough context for each identifier to be interpreted unambiguously. Identifiers</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">alone may not distinguish versions or particular serializations.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use InformationEntity.source_record_metadata for structured metadata about source</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">records used to produce the anchor record, or record_retrieval_sources to associate</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">particular source records with the resources and retrieval activities that supplied</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">them. Avoid duplicating information already captured in those structures.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">record_contributions</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_contributions</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Specific contributions made by human or software agents to the production,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">review, or administrative management of the described record.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Examples include writing a file, validating the resulting representation, or</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">managing its release. Use information-level Contributions for the creation or</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">assessment of the underlying information content.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The attachment of a Contribution here establishes its record-level context.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Contribution.contribution_made_to takes an InformationEntity, not a RecordMetadata</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">object; do not use it to identify the concrete record as if it were the underlying</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">information entity.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Contribution</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">record_status_info</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_status_info</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Information about the administrative or technical status of the described</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record in its home system.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Multiple RecordStatus objects may capture historical and current states and</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">transitions, or different independent dimensions of status. These concern the</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">concrete record, not the scientific validity of the information it conveys.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordStatus</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">record_retrieval_sources</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_retrieval_sources</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The resources through which information used in producing the described</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record was retrieved, together with metadata about the relevant retrieval steps</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and source roles.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute captures retrieval and transformation provenance at the concrete</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record level. Use information-level provenance to represent activities that</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">generate or assess the underlying knowledge, including the evidence used.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute holds a flat collection of RetrievalSource objects representing</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the direct ingest source or sources, and other known upstream resources. It</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">may capture retrieval activities by the implementing system as well as earlier</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">activities in external systems. Populate details only to the extent that they</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">are known.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The retrieval context is relative to the described record (typically the anchor</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record). A single RetrievalSource may identify a direct ingest source. Additional</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">RetrievalSource objects can be created to describe known upstream sources, with</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or without specifying their order (using RetrievalSource.immediate_upstream_resource).</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RetrievalSource objects may be reused across records if the complete retrieval</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">context they describe applies to each record. A shared resource alone is not</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">sufficient to establish that retrieval contexts are the same.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RetrievalSource</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</code></pre></div>
+</details>
+</article>
+</div>
+<script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+</main>
+<footer class="md-footer">
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-footer-copyright">
+        
+        Made with
+        <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+          Material for MkDocs
+        </a>
+        with emoji by
+        <a href="https://github.com/twitter/twemoji" rel="noopener" target="_blank">
+          Twemoji
+        </a>
+</div>
+<div class="md-social">
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<div class="md-progress" data-md-component="progress" role="progressbar"></div>
+<script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["content.tabs.link", "header.autohide", "navigation.expand", "navigation.instant", "navigation.instant.progress", "navigation.tracking", "search.suggest", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+<script src="../../../assets/pymdownx-extras/extra-loader-B5CKpNQx.js"></script>
+</body>
+</html>

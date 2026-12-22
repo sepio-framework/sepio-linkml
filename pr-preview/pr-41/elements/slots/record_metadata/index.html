@@ -501,7 +501,7 @@
 <ul>
 <li>This attribute describes the local serialization (the anchor record), rather than the abstract information content it conveys. It can capture how, when, and by whom the record was serialized, its format and location, its version and lifecycle status, and the provenance of its derivation from upstream records.</li>
 <li>For example, when ClinGen ingests a ClinVar classification and represents it in its own system, record_metadata describes the ClinGen serialization. Use source_record_metadata to describe the particular ClinVar record used to produce it.</li>
-<li>Information-level provenance describes the generation, assessment, and use of the underlying information. Retrieving and normalizing an existing classification without generating a new claim is a record-level activity; evaluating evidence to make a new classification is an information-level activity. A workflow may involve both.</li>
+<li>Information-level provenance describes the generation, assessment, and use of the underlying, enduring information. Retrieving and normalizing an existing classification without generating a new claim is a record-level activity; evaluating evidence to make a new classification is an information-level activity. A workflow may involve both.</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/slot/record_metadata">sepio_linkml:slot/record_metadata</a></p>
 <!-- no inheritance hierarchy -->
@@ -606,9 +606,10 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">its own system, record_metadata describes the ClinGen serialization. Use source_record_metadata</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">to describe the particular ClinVar record used to produce it.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Information-level provenance describes the generation, assessment, and use of the</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">underlying information. Retrieving and normalizing an existing classification without</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">generating a new claim is a record-level activity; evaluating evidence to make a</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">new classification is an information-level activity. A workflow may involve both.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">underlying, enduring information. Retrieving and normalizing an existing classification</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">without generating a new claim is a record-level activity; evaluating evidence to</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">make a new classification is an information-level activity. A workflow may involve</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">both.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>

@@ -197,10 +197,6 @@
          <lastmod>2026-12-22</lastmod>
     </url>
     <url>
-         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/dataset/</loc>
-         <lastmod>2026-12-22</lastmod>
-    </url>
-    <url>
          <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/date/</loc>
          <lastmod>2026-12-22</lastmod>
     </url>
@@ -377,11 +373,11 @@
          <lastmod>2026-12-22</lastmod>
     </url>
     <url>
-         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/previous_record_version/</loc>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/previous_record_status/</loc>
          <lastmod>2026-12-22</lastmod>
     </url>
     <url>
-         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/previous_status/</loc>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/previous_record_version/</loc>
          <lastmod>2026-12-22</lastmod>
     </url>
     <url>
@@ -394,6 +390,14 @@
     </url>
     <url>
          <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/qualifier/</loc>
+         <lastmod>2026-12-22</lastmod>
+    </url>
+    <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/record_contributions/</loc>
+         <lastmod>2026-12-22</lastmod>
+    </url>
+    <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/record_dataset/</loc>
          <lastmod>2026-12-22</lastmod>
     </url>
     <url>
@@ -417,6 +421,10 @@
          <lastmod>2026-12-22</lastmod>
     </url>
     <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/record_resource/</loc>
+         <lastmod>2026-12-22</lastmod>
+    </url>
+    <url>
          <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/record_serialized_by/</loc>
          <lastmod>2026-12-22</lastmod>
     </url>
@@ -425,7 +433,27 @@
          <lastmod>2026-12-22</lastmod>
     </url>
     <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/record_status/</loc>
+         <lastmod>2026-12-22</lastmod>
+    </url>
+    <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/record_status_contributions/</loc>
+         <lastmod>2026-12-22</lastmod>
+    </url>
+    <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/record_status_end/</loc>
+         <lastmod>2026-12-22</lastmod>
+    </url>
+    <url>
          <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/record_status_info/</loc>
+         <lastmod>2026-12-22</lastmod>
+    </url>
+    <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/record_status_start/</loc>
+         <lastmod>2026-12-22</lastmod>
+    </url>
+    <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/record_status_type/</loc>
          <lastmod>2026-12-22</lastmod>
     </url>
     <url>
@@ -442,10 +470,6 @@
     </url>
     <url>
          <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/reported_in/</loc>
-         <lastmod>2026-12-22</lastmod>
-    </url>
-    <url>
-         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/resource/</loc>
          <lastmod>2026-12-22</lastmod>
     </url>
     <url>
@@ -501,27 +525,11 @@
          <lastmod>2026-12-22</lastmod>
     </url>
     <url>
-         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/status/</loc>
-         <lastmod>2026-12-22</lastmod>
-    </url>
-    <url>
-         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/status_end/</loc>
-         <lastmod>2026-12-22</lastmod>
-    </url>
-    <url>
          <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/status_initiated_by/</loc>
          <lastmod>2026-12-22</lastmod>
     </url>
     <url>
          <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/status_specified_by/</loc>
-         <lastmod>2026-12-22</lastmod>
-    </url>
-    <url>
-         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/status_start/</loc>
-         <lastmod>2026-12-22</lastmod>
-    </url>
-    <url>
-         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/status_type/</loc>
          <lastmod>2026-12-22</lastmod>
     </url>
     <url>

@@ -756,10 +756,10 @@ slots:
       source_record_metadata to describe the particular ClinVar record used to produce
       it.
     - Information-level provenance describes the generation, assessment, and use of
-      the underlying information. Retrieving and normalizing an existing classification
-      without generating a new claim is a record-level activity; evaluating evidence
-      to make a new classification is an information-level activity. A workflow may
-      involve both.
+      the underlying, enduring information. Retrieving and normalizing an existing
+      classification without generating a new claim is a record-level activity; evaluating
+      evidence to make a new classification is an information-level activity. A workflow
+      may involve both.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:record_metadata
@@ -778,17 +778,17 @@ slots:
       concrete records that were used in producing the local record representing the
       Information Entity.
     comments:
-    - Use this attribute to describe actual source records, not merely other records
-      known to convey equivalent information. Source records are often external to
-      the current system or dataset, but may also be records within it that supplied
-      inputs.
+    - Use this attribute to describe actual source records used to geenrate the information
+      reported in the anchor record, not merely other records known to convey equivalent
+      information. Source records are often external to the current system or dataset,
+      but may also be records within it that supplied inputs.
     - In the ClinGen example, this attribute may describe the ClinVar record or records
       from which the local representation was derived, including their identifiers,
       versions, serialization metadata, and administrative status where known.
     - This is a lightweight way to capture source record metadata without requiring
       a full account of the retrieval and transformation process. Use the record_identifier
       and resource or dataset context to distinguish source records where possible.
-      For identifiers alone, source_record_ids on the record_metadata object provides
+      For identifiers alone, source_record_ids on the RecordMetadata object provides
       a shorter alternative. Avoid duplicating metadata unnecessarily.
     from_schema: https://w3id.org/sepio-model
     status: Draft
@@ -2726,7 +2726,7 @@ slots:
     multivalued: false
   recordMetadata__record_description:
     name: recordMetadata__record_description
-    description: A free-text description of the described record and its provenance,
+    description: A free-text overview of the described record and its provenance,
       technical, or administrative metadata.
     comments:
     - Use this attribute in lieu of or to supplement structured record metadata, including
@@ -2796,25 +2796,27 @@ slots:
     range: string
     required: false
     multivalued: false
-  recordMetadata__resource:
-    name: recordMetadata__resource
-    description: The InformationResource maintaining or providing the described record.
+  recordMetadata__record_resource:
+    name: recordMetadata__record_resource
+    description: The InformationResource in which the described record is maintained
+      or made available.
     comments:
-    - The local resource may be implicit in the implementing context. For an external
-      record, identify the resource explicitly when known. Identify the relevant version
-      or release of the resource when available and applicable.
+    - The local resource may be implicit in the implementing context (i.e. in a RecordMetadata
+      object describing the local record). For an external record, identify the resource
+      explicitly when known. Identify the relevant version or release of the resource
+      when available and applicable.
     from_schema: https://w3id.org/sepio-model
     status: Draft
-    slot_uri: sepio-model:resource
-    alias: resource
+    slot_uri: sepio-model:record_resource
+    alias: record_resource
     owner: RecordMetadata
     domain_of:
     - RecordMetadata
     range: InformationResource
     required: false
     multivalued: false
-  recordMetadata__dataset:
-    name: recordMetadata__dataset
+  recordMetadata__record_dataset:
+    name: recordMetadata__record_dataset
     description: The specific DataSet containing the described record.
     comments:
     - The local dataset may be implicit in the implementing context. When the described
@@ -2823,8 +2825,8 @@ slots:
       version of the resource or of the individual record.
     from_schema: https://w3id.org/sepio-model
     status: Draft
-    slot_uri: sepio-model:dataset
-    alias: dataset
+    slot_uri: sepio-model:record_dataset
+    alias: record_dataset
     owner: RecordMetadata
     domain_of:
     - RecordMetadata
@@ -2859,9 +2861,11 @@ slots:
     description: URLs identifying locations at which the described record is made
       available or presented.
     comments:
-    - These URLs concern the described record, rather than general entry points for
-      the InformationResource or the particular access URL used in a retrieval activity.
-      Prefer URLs that identify the relevant version or representation when available.
+    - These URLs concern the described record (e.g. for a ClinVar RCV web page for
+      a record of a Variant Pathogenicity Statement), rather than general entry points
+      for the InformationResource or the particular access URL used in a retrieval
+      activity. Prefer URLs that identify the relevant version or representation when
+      available.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:record_urls
@@ -3005,13 +3009,12 @@ slots:
     description: Native identifiers of upstream concrete records from which the described
       record was derived through retrieval, ingest, or transformation.
     comments:
-    - This attribute is a lightweight alternative to describing source records in
-      detail. Prefer qualified identifiers or provide enough resource and dataset
-      context for each identifier to be interpreted unambiguously. Identifiers alone
-      may not distinguish versions or particular serializations.
-    - Use structured source_record_metadata on the InformationEntity when further
-      metadata about the sources of the anchor record is needed. A list of identifiers
-      alone does not describe how the records were retrieved or transformed.
+    - This attribute is a lightweight alternative to describing source record provenance
+      in detail using  a RetreivalSource object. Prefer qualified identifiers or provide
+      enough resource and dataset context for each identifier to be interpreted unambiguously.  Identifiers
+      alone may not distinguish versions or particular serializations.
+    - 'Use structured source_record_metadata on the InformationEntity when further
+      metadata about external records that soruces the anchor record is needed. '
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:source_record_ids
@@ -3022,8 +3025,8 @@ slots:
     range: string
     required: false
     multivalued: true
-  recordMetadata__contributions:
-    name: recordMetadata__contributions
+  recordMetadata__record_contributions:
+    name: recordMetadata__record_contributions
     description: Specific contributions made by human or software agents to the production,
       review, or administrative management of the described record.
     comments:
@@ -3036,8 +3039,8 @@ slots:
       information entity.
     from_schema: https://w3id.org/sepio-model
     status: Draft
-    slot_uri: sepio-model:contributions
-    alias: contributions
+    slot_uri: sepio-model:record_contributions
+    alias: record_contributions
     owner: RecordMetadata
     domain_of:
     - RecordMetadata
@@ -3081,8 +3084,8 @@ slots:
     range: string
     required: false
     multivalued: false
-  recordStatus__status_type:
-    name: recordStatus__status_type
+  recordStatus__record_status_type:
+    name: recordStatus__record_status_type
     description: The dimension or category of administrative or technical status being
       described.
     comments:
@@ -3091,8 +3094,8 @@ slots:
       may apply to the same record concurrently. Profiles may define appropriate vocabularies.
     from_schema: https://w3id.org/sepio-model
     status: Draft
-    slot_uri: sepio-model:status_type
-    alias: status_type
+    slot_uri: sepio-model:record_status_type
+    alias: record_status_type
     owner: RecordStatus
     domain_of:
     - RecordStatus
@@ -3104,8 +3107,8 @@ slots:
     any_of:
     - range: string
     - range: Coding
-  recordStatus__status:
-    name: recordStatus__status
+  recordStatus__record_status:
+    name: recordStatus__record_status
     description: A term indicating the administrative or technical status of the described
       record.
     comments:
@@ -3116,8 +3119,8 @@ slots:
       structured status value where appropriate.
     from_schema: https://w3id.org/sepio-model
     status: Draft
-    slot_uri: sepio-model:status
-    alias: status
+    slot_uri: sepio-model:record_status
+    alias: record_status
     owner: RecordStatus
     domain_of:
     - RecordStatus
@@ -3129,8 +3132,8 @@ slots:
     any_of:
     - range: string
     - range: Coding
-  recordStatus__status_start:
-    name: recordStatus__status_start
+  recordStatus__record_status_start:
+    name: recordStatus__record_status_start
     description: The date or date and time when the indicated status was assigned
       or became effective for the described record.
     comments:
@@ -3139,8 +3142,8 @@ slots:
       not invent missing date or time components.'
     from_schema: https://w3id.org/sepio-model
     status: Draft
-    slot_uri: sepio-model:status_start
-    alias: status_start
+    slot_uri: sepio-model:record_status_start
+    alias: record_status_start
     owner: RecordStatus
     domain_of:
     - RecordStatus
@@ -3153,8 +3156,8 @@ slots:
     - range: datetime
     - range: date
     - range: PartialDate
-  recordStatus__status_end:
-    name: recordStatus__status_end
+  recordStatus__record_status_end:
+    name: recordStatus__record_status_end
     description: The date or date and time when the indicated status ceased to apply
       to the described record.
     comments:
@@ -3165,8 +3168,8 @@ slots:
       not invent missing date or time components.'
     from_schema: https://w3id.org/sepio-model
     status: Draft
-    slot_uri: sepio-model:status_end
-    alias: status_end
+    slot_uri: sepio-model:record_status_end
+    alias: record_status_end
     owner: RecordStatus
     domain_of:
     - RecordStatus
@@ -3198,8 +3201,8 @@ slots:
     range: boolean
     required: false
     multivalued: false
-  recordStatus__previous_status:
-    name: recordStatus__previous_status
+  recordStatus__previous_record_status:
+    name: recordStatus__previous_record_status
     description: The status of the described record immediately before the transition
       to the status indicated by this object, within the same status dimension.
     comments:
@@ -3208,8 +3211,8 @@ slots:
       intervals and their metadata when needed.
     from_schema: https://w3id.org/sepio-model
     status: Draft
-    slot_uri: sepio-model:previous_status
-    alias: previous_status
+    slot_uri: sepio-model:previous_record_status
+    alias: previous_record_status
     owner: RecordStatus
     domain_of:
     - RecordStatus
@@ -3249,8 +3252,8 @@ slots:
     range: Method
     required: false
     multivalued: true
-  recordStatus__contributions:
-    name: recordStatus__contributions
+  recordStatus__record_status_contributions:
+    name: recordStatus__record_status_contributions
     description: Specific contributions by agents to the assignment, review, change,
       or administrative management of the indicated record status.
     comments:
@@ -3259,8 +3262,8 @@ slots:
       underlying scientific information rather than its record status.
     from_schema: https://w3id.org/sepio-model
     status: Draft
-    slot_uri: sepio-model:contributions
-    alias: contributions
+    slot_uri: sepio-model:record_status_contributions
+    alias: record_status_contributions
     owner: RecordStatus
     domain_of:
     - RecordStatus
@@ -3910,10 +3913,10 @@ classes:
           Use source_record_metadata to describe the particular ClinVar record used
           to produce it.
         - Information-level provenance describes the generation, assessment, and use
-          of the underlying information. Retrieving and normalizing an existing classification
-          without generating a new claim is a record-level activity; evaluating evidence
-          to make a new classification is an information-level activity. A workflow
-          may involve both.
+          of the underlying, enduring information. Retrieving and normalizing an existing
+          classification without generating a new claim is a record-level activity;
+          evaluating evidence to make a new classification is an information-level
+          activity. A workflow may involve both.
         status: Draft
         range: RecordMetadata
         required: false
@@ -3924,10 +3927,11 @@ classes:
           concrete records that were used in producing the local record representing
           the Information Entity.
         comments:
-        - Use this attribute to describe actual source records, not merely other records
-          known to convey equivalent information. Source records are often external
-          to the current system or dataset, but may also be records within it that
-          supplied inputs.
+        - Use this attribute to describe actual source records used to geenrate the
+          information reported in the anchor record, not merely other records known
+          to convey equivalent information. Source records are often external to the
+          current system or dataset, but may also be records within it that supplied
+          inputs.
         - In the ClinGen example, this attribute may describe the ClinVar record or
           records from which the local representation was derived, including their
           identifiers, versions, serialization metadata, and administrative status
@@ -3935,7 +3939,7 @@ classes:
         - This is a lightweight way to capture source record metadata without requiring
           a full account of the retrieval and transformation process. Use the record_identifier
           and resource or dataset context to distinguish source records where possible.
-          For identifiers alone, source_record_ids on the record_metadata object provides
+          For identifiers alone, source_record_ids on the RecordMetadata object provides
           a shorter alternative. Avoid duplicating metadata unnecessarily.
         status: Draft
         range: RecordMetadata
@@ -6122,28 +6126,28 @@ classes:
     comments:
     - SEPIO distinguishes an InformationEntity from its concrete representations.
       An enduring information entity, such as a data record at the information level,
-      represents information independently of a particular encoding. It may be updated
-      or represented in multiple serializations over time. Each RecordMetadata object
-      describes one concrete representation, such as text on a web page, an object
-      in a JSON document, a row in a database, or a handwritten note, not the enduring
-      information entity itself.
-    - Each new serialization constitutes a new concrete record, even if it is content-
-      and byte-identical to an earlier serialization. Metadata about the underlying
-      information, such as when a claim was first generated, belongs on the InformationEntity
-      rather than on its RecordMetadata object.
-    - 'Terminology: the anchor record is the local record whose provenance is being
-      represented. The described record is the particular concrete record that a given
-      RecordMetadata object describes, whether it is the anchor record or an upstream
-      record. A source record is an upstream record from which information was obtained.
-      Local and external records reside within or outside the current implementing
-      system or dataset, respectively; an external record is not necessarily a source
-      record.'
-    - For example, a ClinGen system may ingest a ClinVar classification, normalize
+      represents information independently of a particular encoding in a serialized
+      record. It may be updated or represented in multiple serializations over time.
+      Each RecordMetadata object describes one concrete representation, such as text
+      on a web page, an object in a JSON document, a row in a database,  or even a
+      handwritten note - not the enduring information entity itself.
+    - 'For example, a ClinGen system may ingest a ClinVar classification, normalize
       identifiers, and serialize the result as a local record. Separate RecordMetadata
       objects describe the ClinGen anchor record and the particular ClinVar source
       record. If ClinGen instead evaluates evidence to generate a new classification,
       that knowledge-generation activity is information-level provenance, distinct
-      from any associated record-level retrieval and serialization activities.
+      from any associated record-level retrieval and serialization activities.        '
+    - Each new serialization constitutes a new concrete record, even if it is content-
+      and byte-identical to an earlier serialization. Metadata about the underlying
+      information, such as when a claim was first generated, belongs on the InformationEntity
+      rather than on its RecordMetadata object.
+    - 'Terminology: the ''anchor record'' is the local record whose provenance is
+      being represented. The ''described record'' is the particular concrete record
+      that a given RecordMetadata object describes, whether it is the anchor record
+      or an upstream source record. A ''source record'' is an upstream record from
+      which information was obtained. ''Local'' and ''external'' records reside within
+      or outside the current implementing system or dataset, respectively; an ''external''
+      record is not necessarily a source record.'
     from_schema: https://w3id.org/sepio-model
     status: Draft
     is_a: Utility
@@ -6152,8 +6156,8 @@ classes:
     - recordMetadata__record_identifier
     - recordMetadata__record_version
     - recordMetadata__record_name
-    - recordMetadata__resource
-    - recordMetadata__dataset
+    - recordMetadata__record_resource
+    - recordMetadata__record_dataset
     - recordMetadata__record_format
     - recordMetadata__record_urls
     - recordMetadata__record_serialized_by
@@ -6163,12 +6167,12 @@ classes:
     - recordMetadata__previous_record_id
     - recordMetadata__previous_record_version
     - recordMetadata__source_record_ids
-    - recordMetadata__contributions
+    - recordMetadata__record_contributions
     - recordMetadata__record_status_info
     attributes:
       record_description:
         name: record_description
-        description: A free-text description of the described record and its provenance,
+        description: A free-text overview of the described record and its provenance,
           technical, or administrative metadata.
         comments:
         - Use this attribute in lieu of or to supplement structured record metadata,
@@ -6214,20 +6218,21 @@ classes:
         range: string
         required: false
         multivalued: false
-      resource:
-        name: resource
-        description: The InformationResource maintaining or providing the described
-          record.
+      record_resource:
+        name: record_resource
+        description: The InformationResource in which the described record is maintained
+          or made available.
         comments:
-        - The local resource may be implicit in the implementing context. For an external
-          record, identify the resource explicitly when known. Identify the relevant
-          version or release of the resource when available and applicable.
+        - The local resource may be implicit in the implementing context (i.e. in
+          a RecordMetadata object describing the local record). For an external record,
+          identify the resource explicitly when known. Identify the relevant version
+          or release of the resource when available and applicable.
         status: Draft
         range: InformationResource
         required: false
         multivalued: false
-      dataset:
-        name: dataset
+      record_dataset:
+        name: record_dataset
         description: The specific DataSet containing the described record.
         comments:
         - The local dataset may be implicit in the implementing context. When the
@@ -6258,10 +6263,11 @@ classes:
         description: URLs identifying locations at which the described record is made
           available or presented.
         comments:
-        - These URLs concern the described record, rather than general entry points
-          for the InformationResource or the particular access URL used in a retrieval
-          activity. Prefer URLs that identify the relevant version or representation
-          when available.
+        - These URLs concern the described record (e.g. for a ClinVar RCV web page
+          for a record of a Variant Pathogenicity Statement), rather than general
+          entry points for the InformationResource or the particular access URL used
+          in a retrieval activity. Prefer URLs that identify the relevant version
+          or representation when available.
         status: Draft
         range: uri
         required: false
@@ -6359,19 +6365,19 @@ classes:
         description: Native identifiers of upstream concrete records from which the
           described record was derived through retrieval, ingest, or transformation.
         comments:
-        - This attribute is a lightweight alternative to describing source records
-          in detail. Prefer qualified identifiers or provide enough resource and dataset
-          context for each identifier to be interpreted unambiguously. Identifiers
-          alone may not distinguish versions or particular serializations.
-        - Use structured source_record_metadata on the InformationEntity when further
-          metadata about the sources of the anchor record is needed. A list of identifiers
-          alone does not describe how the records were retrieved or transformed.
+        - This attribute is a lightweight alternative to describing source record
+          provenance in detail using  a RetreivalSource object. Prefer qualified identifiers
+          or provide enough resource and dataset context for each identifier to be
+          interpreted unambiguously.  Identifiers alone may not distinguish versions
+          or particular serializations.
+        - 'Use structured source_record_metadata on the InformationEntity when further
+          metadata about external records that soruces the anchor record is needed. '
         status: Draft
         range: string
         required: false
         multivalued: true
-      contributions:
-        name: contributions
+      record_contributions:
+        name: record_contributions
         description: Specific contributions made by human or software agents to the
           production, review, or administrative management of the described record.
         comments:
@@ -6420,15 +6426,15 @@ classes:
     is_a: Utility
     slots:
     - recordStatus__description
-    - recordStatus__status_type
-    - recordStatus__status
-    - recordStatus__status_start
-    - recordStatus__status_end
+    - recordStatus__record_status_type
+    - recordStatus__record_status
+    - recordStatus__record_status_start
+    - recordStatus__record_status_end
     - recordStatus__is_current_status
-    - recordStatus__previous_status
+    - recordStatus__previous_record_status
     - recordStatus__status_initiated_by
     - recordStatus__status_specified_by
-    - recordStatus__contributions
+    - recordStatus__record_status_contributions
     attributes:
       description:
         name: description
@@ -6441,8 +6447,8 @@ classes:
         range: string
         required: false
         multivalued: false
-      status_type:
-        name: status_type
+      record_status_type:
+        name: record_status_type
         description: The dimension or category of administrative or technical status
           being described.
         comments:
@@ -6457,8 +6463,8 @@ classes:
         any_of:
         - range: string
         - range: Coding
-      status:
-        name: status
+      record_status:
+        name: record_status
         description: A term indicating the administrative or technical status of the
           described record.
         comments:
@@ -6474,8 +6480,8 @@ classes:
         any_of:
         - range: string
         - range: Coding
-      status_start:
-        name: status_start
+      record_status_start:
+        name: record_status_start
         description: The date or date and time when the indicated status was assigned
           or became effective for the described record.
         comments:
@@ -6490,8 +6496,8 @@ classes:
         - range: datetime
         - range: date
         - range: PartialDate
-      status_end:
-        name: status_end
+      record_status_end:
+        name: record_status_end
         description: The date or date and time when the indicated status ceased to
           apply to the described record.
         comments:
@@ -6523,8 +6529,8 @@ classes:
         range: boolean
         required: false
         multivalued: false
-      previous_status:
-        name: previous_status
+      previous_record_status:
+        name: previous_record_status
         description: The status of the described record immediately before the transition
           to the status indicated by this object, within the same status dimension.
         comments:
@@ -6554,8 +6560,8 @@ classes:
         range: Method
         required: false
         multivalued: true
-      contributions:
-        name: contributions
+      record_status_contributions:
+        name: record_status_contributions
         description: Specific contributions by agents to the assignment, review, change,
           or administrative management of the indicated record status.
         comments:
@@ -6647,6 +6653,6 @@ classes:
     class_uri: linkml:Any
 metamodel_version: 1.12.0
 source_file: sepio_linkml.yaml
-source_file_date: '2026-12-22T01:21:22'
+source_file_date: '2026-12-22T02:18:04'
 source_file_size: 616
 

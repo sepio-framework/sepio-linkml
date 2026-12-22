@@ -649,7 +649,7 @@
 <summary>Implementation Guidance</summary>
 * This attribute describes the local serialization (the anchor record), rather than the abstract information content it conveys. It can capture how, when, and by whom the record was serialized, its format and location, its version and lifecycle status, and the provenance of its derivation from upstream records.<br/>
 * For example, when ClinGen ingests a ClinVar classification and represents it in its own system, record_metadata describes the ClinGen serialization. Use source_record_metadata to describe the particular ClinVar record used to produce it.<br/>
-* Information-level provenance describes the generation, assessment, and use of the underlying information. Retrieving and normalizing an existing classification without generating a new claim is a record-level activity; evaluating evidence to make a new classification is an information-level activity. A workflow may involve both.<br/>
+* Information-level provenance describes the generation, assessment, and use of the underlying, enduring information. Retrieving and normalizing an existing classification without generating a new claim is a record-level activity; evaluating evidence to make a new classification is an information-level activity. A workflow may involve both.<br/>
 </details>
 <p><a href="../../slots/source_record_metadata/">source_record_metadata</a> --&gt; <a href="../RecordMetadata/">RecordMetadata</a> [*] <br/></p>
 <blockquote>
@@ -658,9 +658,9 @@
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
 <summary>Implementation Guidance</summary>
-* Use this attribute to describe actual source records, not merely other records known to convey equivalent information. Source records are often external to the current system or dataset, but may also be records within it that supplied inputs.<br/>
+* Use this attribute to describe actual source records used to geenrate the information reported in the anchor record, not merely other records known to convey equivalent information. Source records are often external to the current system or dataset, but may also be records within it that supplied inputs.<br/>
 * In the ClinGen example, this attribute may describe the ClinVar record or records from which the local representation was derived, including their identifiers, versions, serialization metadata, and administrative status where known.<br/>
-* This is a lightweight way to capture source record metadata without requiring a full account of the retrieval and transformation process. Use the record_identifier and resource or dataset context to distinguish source records where possible. For identifiers alone, source_record_ids on the record_metadata object provides a shorter alternative. Avoid duplicating metadata unnecessarily.<br/>
+* This is a lightweight way to capture source record metadata without requiring a full account of the retrieval and transformation process. Use the record_identifier and resource or dataset context to distinguish source records where possible. For identifiers alone, source_record_ids on the RecordMetadata object provides a shorter alternative. Avoid duplicating metadata unnecessarily.<br/>
 </details>
 <p><a href="../../slots/id/">id</a> --&gt; <a href="../../types/String/">String</a> [1] <br/></p>
 <blockquote>
@@ -1010,8 +1010,6 @@
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Document</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationEntity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordStatus</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Contribution</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
@@ -1213,10 +1211,10 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">source_record_metadata to describe the particular ClinVar record used to produce</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">it.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Information-level provenance describes the generation, assessment, and use of</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the underlying information. Retrieving and normalizing an existing classification</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">without generating a new claim is a record-level activity; evaluating evidence</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to make a new classification is an information-level activity. A workflow may</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">involve both.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the underlying, enduring information. Retrieving and normalizing an existing</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">classification without generating a new claim is a record-level activity; evaluating</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">evidence to make a new classification is an information-level activity. A workflow</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">may involve both.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -1232,17 +1230,17 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">concrete records that were used in producing the local record representing the</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Information Entity.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use this attribute to describe actual source records, not merely other records</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">known to convey equivalent information. Source records are often external to</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the current system or dataset, but may also be records within it that supplied</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">inputs.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use this attribute to describe actual source records used to geenrate the information</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">reported in the anchor record, not merely other records known to convey equivalent</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">information. Source records are often external to the current system or dataset,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">but may also be records within it that supplied inputs.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">In the ClinGen example, this attribute may describe the ClinVar record or records</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">from which the local representation was derived, including their identifiers,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">versions, serialization metadata, and administrative status where known.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This is a lightweight way to capture source record metadata without requiring</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a full account of the retrieval and transformation process. Use the record_identifier</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and resource or dataset context to distinguish source records where possible.</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">For identifiers alone, source_record_ids on the record_metadata object provides</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">For identifiers alone, source_record_ids on the RecordMetadata object provides</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a shorter alternative. Avoid duplicating metadata unnecessarily.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>

@@ -499,8 +499,8 @@
 <p><em>Native identifiers of upstream concrete records from which the described record was derived through retrieval, ingest, or transformation.</em></p>
 <h2 id="comments">Comments</h2>
 <ul>
-<li>This attribute is a lightweight alternative to describing source records in detail. Prefer qualified identifiers or provide enough resource and dataset context for each identifier to be interpreted unambiguously. Identifiers alone may not distinguish versions or particular serializations.</li>
-<li>Use structured source_record_metadata on the InformationEntity when further metadata about the sources of the anchor record is needed. A list of identifiers alone does not describe how the records were retrieved or transformed.</li>
+<li>This attribute is a lightweight alternative to describing source record provenance in detail using  a RetreivalSource object. Prefer qualified identifiers or provide enough resource and dataset context for each identifier to be interpreted unambiguously.  Identifiers alone may not distinguish versions or particular serializations.</li>
+<li>Use structured source_record_metadata on the InformationEntity when further metadata about external records that soruces the anchor record is needed. </li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/slot/source_record_ids">sepio_linkml:slot/source_record_ids</a></p>
 <!-- no inheritance hierarchy -->
@@ -561,13 +561,12 @@
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Native identifiers of upstream concrete records from which the described</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">record was derived through retrieval, ingest, or transformation.</span>
 <span class="nt">comments</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute is a lightweight alternative to describing source records in detail.</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Prefer qualified identifiers or provide enough resource and dataset context for</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">each identifier to be interpreted unambiguously. Identifiers alone may not distinguish</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">versions or particular serializations.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use structured source_record_metadata on the InformationEntity when further metadata</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">about the sources of the anchor record is needed. A list of identifiers alone does</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">not describe how the records were retrieved or transformed.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute is a lightweight alternative to describing source record provenance</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">in detail using  a RetreivalSource object. Prefer qualified identifiers or provide</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">enough resource and dataset context for each identifier to be interpreted unambiguously.  Identifiers</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">alone may not distinguish versions or particular serializations.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Use</span><span class="nv"> </span><span class="s">structured</span><span class="nv"> </span><span class="s">source_record_metadata</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">InformationEntity</span><span class="nv"> </span><span class="s">when</span><span class="nv"> </span><span class="s">further</span><span class="nv"> </span><span class="s">metadata</span>
+<span class="w">  </span><span class="s">about</span><span class="nv"> </span><span class="s">external</span><span class="nv"> </span><span class="s">records</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">soruces</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">anchor</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">needed.</span><span class="nv"> </span><span class="s">'</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>

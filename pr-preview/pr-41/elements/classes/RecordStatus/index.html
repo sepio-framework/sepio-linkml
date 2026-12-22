@@ -333,43 +333,61 @@
       Utility &lt;|-- RecordStatus
         click Utility href "../Utility"
 
-      RecordStatus : contributions
-
-
-
-
-    RecordStatus --&gt; "*" Contribution : contributions
-    click Contribution href "../Contribution"
-
-
       RecordStatus : description
 
       RecordStatus : is_current_status
 
-      RecordStatus : previous_status
+      RecordStatus : previous_record_status
 
 
 
 
-    RecordStatus --&gt; "0..1" Any : previous_status
+    RecordStatus --&gt; "0..1" Any : previous_record_status
     click Any href "../Any"
 
 
-      RecordStatus : status
+      RecordStatus : record_status
 
 
 
 
-    RecordStatus --&gt; "0..1" Any : status
+    RecordStatus --&gt; "0..1" Any : record_status
     click Any href "../Any"
 
 
-      RecordStatus : status_end
+      RecordStatus : record_status_contributions
 
 
 
 
-    RecordStatus --&gt; "0..1" Any : status_end
+    RecordStatus --&gt; "*" Contribution : record_status_contributions
+    click Contribution href "../Contribution"
+
+
+      RecordStatus : record_status_end
+
+
+
+
+    RecordStatus --&gt; "0..1" Any : record_status_end
+    click Any href "../Any"
+
+
+      RecordStatus : record_status_start
+
+
+
+
+    RecordStatus --&gt; "0..1" Any : record_status_start
+    click Any href "../Any"
+
+
+      RecordStatus : record_status_type
+
+
+
+
+    RecordStatus --&gt; "0..1" Any : record_status_type
     click Any href "../Any"
 
 
@@ -391,24 +409,6 @@
     click Method href "../Method"
 
 
-      RecordStatus : status_start
-
-
-
-
-    RecordStatus --&gt; "0..1" Any : status_start
-    click Any href "../Any"
-
-
-      RecordStatus : status_type
-
-
-
-
-    RecordStatus --&gt; "0..1" Any : status_type
-    click Any href "../Any"
-
-
 </code></pre>
 <h2 id="inheritance">Inheritance</h2>
 <ul>
@@ -428,7 +428,7 @@
 * Use this attribute in lieu of or to complement a structured status value, including details not otherwise captured in the RecordStatus object.<br/>
 </details>
 <hr/>
-<p><a href="../../slots/status_type/">status_type</a> --&gt; <a href="../Any/">Any</a> or <br/><a href="../../types/String/">String</a> or <br/><a href="../Coding/">Coding</a> [0..1] <br/></p>
+<p><a href="../../slots/record_status_type/">record_status_type</a> --&gt; <a href="../Any/">Any</a> or <br/><a href="../../types/String/">String</a> or <br/><a href="../Coding/">Coding</a> [0..1] <br/></p>
 <blockquote>
 <p>The dimension or category of administrative or technical status being described.</p>
 </blockquote>
@@ -437,7 +437,7 @@
 * Examples include lifecycle status, review status, publication status, and validation status. Use this attribute to distinguish independent status dimensions that may apply to the same record concurrently. Profiles may define appropriate vocabularies.<br/>
 </details>
 <hr/>
-<p><a href="../../slots/status/">status</a> --&gt; <a href="../Any/">Any</a> or <br/><a href="../../types/String/">String</a> or <br/><a href="../Coding/">Coding</a> [0..1] <br/></p>
+<p><a href="../../slots/record_status/">record_status</a> --&gt; <a href="../Any/">Any</a> or <br/><a href="../../types/String/">String</a> or <br/><a href="../Coding/">Coding</a> [0..1] <br/></p>
 <blockquote>
 <p>A term indicating the administrative or technical status of the described record.</p>
 </blockquote>
@@ -446,7 +446,7 @@
 * Use a term appropriate to the implementing system and status_type (e.g. provisional, approved, archived, or validation failed). Core permits textual values and Coding objects; profiles can define specific controlled vocabularies or enumerations and constrain their use. A textual description may be provided instead of a structured status value where appropriate.<br/>
 </details>
 <hr/>
-<p><a href="../../slots/status_start/">status_start</a> --&gt; <a href="../Any/">Any</a> or <br/><a href="../../types/Datetime/">Datetime</a> or <br/><a href="../../slots/date/">date</a> or <br/><a href="../../types/PartialDate/">PartialDate</a> [0..1] <br/></p>
+<p><a href="../../slots/record_status_start/">record_status_start</a> --&gt; <a href="../Any/">Any</a> or <br/><a href="../../types/Datetime/">Datetime</a> or <br/><a href="../../slots/date/">date</a> or <br/><a href="../../types/PartialDate/">PartialDate</a> [0..1] <br/></p>
 <blockquote>
 <p>The date or date and time when the indicated status was assigned or became effective for the described record.</p>
 </blockquote>
@@ -455,7 +455,7 @@
 * Use the most precise known value: datetime for a date and time, date for a complete calendar date, or PartialDate for a known year or year and month. Do not invent missing date or time components.<br/>
 </details>
 <hr/>
-<p><a href="../../slots/status_end/">status_end</a> --&gt; <a href="../Any/">Any</a> or <br/><a href="../../types/Datetime/">Datetime</a> or <br/><a href="../../slots/date/">date</a> or <br/><a href="../../types/PartialDate/">PartialDate</a> [0..1] <br/></p>
+<p><a href="../../slots/record_status_end/">record_status_end</a> --&gt; <a href="../Any/">Any</a> or <br/><a href="../../types/Datetime/">Datetime</a> or <br/><a href="../../slots/date/">date</a> or <br/><a href="../../types/PartialDate/">PartialDate</a> [0..1] <br/></p>
 <blockquote>
 <p>The date or date and time when the indicated status ceased to apply to the described record.</p>
 </blockquote>
@@ -474,7 +474,7 @@
 * True indicates that the status currently applies; false indicates that it does not. Omission indicates that current status has not been specified. Do not mark a known ended status as current. Distinct status dimensions may have concurrent current values; profiles may define more specific consistency requirements.<br/>
 </details>
 <hr/>
-<p><a href="../../slots/previous_status/">previous_status</a> --&gt; <a href="../Any/">Any</a> or <br/><a href="../../types/String/">String</a> or <br/><a href="../Coding/">Coding</a> [0..1] <br/></p>
+<p><a href="../../slots/previous_record_status/">previous_record_status</a> --&gt; <a href="../Any/">Any</a> or <br/><a href="../../types/String/">String</a> or <br/><a href="../Coding/">Coding</a> [0..1] <br/></p>
 <blockquote>
 <p>The status of the described record immediately before the transition to the status indicated by this object, within the same status dimension.</p>
 </blockquote>
@@ -493,7 +493,7 @@
 <p>A Method specifying a procedure or criteria followed in determining or assigning the indicated status of the described record.</p>
 </blockquote>
 <hr/>
-<p><a href="../../slots/contributions/">contributions</a> --&gt; <a href="../Contribution/">Contribution</a> [*] <br/></p>
+<p><a href="../../slots/record_status_contributions/">record_status_contributions</a> --&gt; <a href="../Contribution/">Contribution</a> [*] <br/></p>
 <blockquote>
 <p>Specific contributions by agents to the assignment, review, change, or administrative management of the indicated record status.</p>
 </blockquote>
@@ -581,8 +581,8 @@
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">  </span><span class="nt">status_type</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">status_type</span>
+<span class="w">  </span><span class="nt">record_status_type</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_status_type</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The dimension or category of administrative or technical status being</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">described.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
@@ -600,8 +600,8 @@
 <span class="w">    </span><span class="nt">any_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Coding</span>
-<span class="w">  </span><span class="nt">status</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">status</span>
+<span class="w">  </span><span class="nt">record_status</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_status</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A term indicating the administrative or technical status of the described</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
@@ -621,8 +621,8 @@
 <span class="w">    </span><span class="nt">any_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Coding</span>
-<span class="w">  </span><span class="nt">status_start</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">status_start</span>
+<span class="w">  </span><span class="nt">record_status_start</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_status_start</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The date or date and time when the indicated status was assigned</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or became effective for the described record.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
@@ -641,8 +641,8 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">datetime</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">date</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PartialDate</span>
-<span class="w">  </span><span class="nt">status_end</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">status_end</span>
+<span class="w">  </span><span class="nt">record_status_end</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_status_end</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The date or date and time when the indicated status ceased to apply</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to the described record.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
@@ -680,8 +680,8 @@
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">boolean</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">  </span><span class="nt">previous_status</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">previous_status</span>
+<span class="w">  </span><span class="nt">previous_record_status</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">previous_record_status</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The status of the described record immediately before the transition</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to the status indicated by this object, within the same status dimension.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
@@ -723,8 +723,8 @@
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Method</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">  </span><span class="nt">contributions</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">contributions</span>
+<span class="w">  </span><span class="nt">record_status_contributions</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_status_contributions</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Specific contributions by agents to the assignment, review, change,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or administrative management of the indicated record status.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
@@ -733,9 +733,8 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">underlying scientific information rather than its record status.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationEntity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordStatus</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Contribution</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
@@ -777,8 +776,8 @@
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">  </span><span class="nt">status_type</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">status_type</span>
+<span class="w">  </span><span class="nt">record_status_type</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_status_type</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The dimension or category of administrative or technical status being</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">described.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
@@ -797,8 +796,8 @@
 <span class="w">    </span><span class="nt">any_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Coding</span>
-<span class="w">  </span><span class="nt">status</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">status</span>
+<span class="w">  </span><span class="nt">record_status</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_status</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A term indicating the administrative or technical status of the described</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
@@ -819,8 +818,8 @@
 <span class="w">    </span><span class="nt">any_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Coding</span>
-<span class="w">  </span><span class="nt">status_start</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">status_start</span>
+<span class="w">  </span><span class="nt">record_status_start</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_status_start</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The date or date and time when the indicated status was assigned</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or became effective for the described record.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
@@ -840,8 +839,8 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">datetime</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">date</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PartialDate</span>
-<span class="w">  </span><span class="nt">status_end</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">status_end</span>
+<span class="w">  </span><span class="nt">record_status_end</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_status_end</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The date or date and time when the indicated status ceased to apply</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to the described record.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
@@ -881,8 +880,8 @@
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">boolean</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">  </span><span class="nt">previous_status</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">previous_status</span>
+<span class="w">  </span><span class="nt">previous_record_status</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">previous_record_status</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The status of the described record immediately before the transition</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to the status indicated by this object, within the same status dimension.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
@@ -927,8 +926,8 @@
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Method</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">  </span><span class="nt">contributions</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">contributions</span>
+<span class="w">  </span><span class="nt">record_status_contributions</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_status_contributions</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Specific contributions by agents to the assignment, review, change,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or administrative management of the indicated record status.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
@@ -937,10 +936,9 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">underlying scientific information rather than its record status.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordStatus</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationEntity</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordStatus</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Contribution</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>

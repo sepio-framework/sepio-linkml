@@ -754,10 +754,6 @@
 <td>One or more data items that are included in the StudyResult because they pertain to the 'focus' of the result. This can be data that directly describe this 'focus' (e.g. the population frequency of an allele focus), or be metadata about how data about the 'focus' were generated (e.g. the quality measures for the sequencing run used to determine this allele frequency).</td>
 </tr>
 <tr>
-<td><a href="slots/dataset/">dataset</a></td>
-<td>The specific DataSet containing the described record.</td>
-</tr>
-<tr>
 <td><a href="slots/date/">date</a></td>
 <td>The date or date and time at which the Activity was completed.</td>
 </tr>
@@ -934,12 +930,12 @@
 <td>The native identifier of a preceding record that the described record succeeds or replaces in the same system or dataset.</td>
 </tr>
 <tr>
-<td><a href="slots/previous_record_version/">previous_record_version</a></td>
-<td>The version designation of the preceding record that the described record succeeds or replaces in the same system or dataset.</td>
+<td><a href="slots/previous_record_status/">previous_record_status</a></td>
+<td>The status of the described record immediately before the transition to the status indicated by this object, within the same status dimension.</td>
 </tr>
 <tr>
-<td><a href="slots/previous_status/">previous_status</a></td>
-<td>The status of the described record immediately before the transition to the status indicated by this object, within the same status dimension.</td>
+<td><a href="slots/previous_record_version/">previous_record_version</a></td>
+<td>The version designation of the preceding record that the described record succeeds or replaces in the same system or dataset.</td>
 </tr>
 <tr>
 <td><a href="slots/proposition/">proposition</a></td>
@@ -954,8 +950,16 @@
 <td>An additional piece of information that extends or refines the meaning of a Statement's core subject - predicate - object 'triple' - by providing additional detail, or constraining the statement to apply in a particular context.</td>
 </tr>
 <tr>
+<td><a href="slots/record_contributions/">record_contributions</a></td>
+<td>Specific contributions made by human or software agents to the production, review, or administrative management of the described record.</td>
+</tr>
+<tr>
+<td><a href="slots/record_dataset/">record_dataset</a></td>
+<td>The specific DataSet containing the described record.</td>
+</tr>
+<tr>
 <td><a href="slots/record_description/">record_description</a></td>
-<td>A free-text description of the described record and its provenance, technical, or administrative metadata.</td>
+<td>A free-text overview of the described record and its provenance, technical, or administrative metadata.</td>
 </tr>
 <tr>
 <td><a href="slots/record_format/">record_format</a></td>
@@ -974,6 +978,10 @@
 <td>A human-readable name or title assigned to the described record.</td>
 </tr>
 <tr>
+<td><a href="slots/record_resource/">record_resource</a></td>
+<td>The InformationResource in which the described record is maintained or made available.</td>
+</tr>
+<tr>
 <td><a href="slots/record_serialized_by/">record_serialized_by</a></td>
 <td>An Agent responsible for producing the particular serialization of the described record.</td>
 </tr>
@@ -982,8 +990,28 @@
 <td>A Method specifying a procedure or requirements followed in producing the particular serialization of the described record.</td>
 </tr>
 <tr>
+<td><a href="slots/record_status/">record_status</a></td>
+<td>A term indicating the administrative or technical status of the described record.</td>
+</tr>
+<tr>
+<td><a href="slots/record_status_contributions/">record_status_contributions</a></td>
+<td>Specific contributions by agents to the assignment, review, change, or administrative management of the indicated record status.</td>
+</tr>
+<tr>
+<td><a href="slots/record_status_end/">record_status_end</a></td>
+<td>The date or date and time when the indicated status ceased to apply to the described record.</td>
+</tr>
+<tr>
 <td><a href="slots/record_status_info/">record_status_info</a></td>
 <td>Information about the administrative or technical status of the described record in its home system.</td>
+</tr>
+<tr>
+<td><a href="slots/record_status_start/">record_status_start</a></td>
+<td>The date or date and time when the indicated status was assigned or became effective for the described record.</td>
+</tr>
+<tr>
+<td><a href="slots/record_status_type/">record_status_type</a></td>
+<td>The dimension or category of administrative or technical status being described.</td>
 </tr>
 <tr>
 <td><a href="slots/record_urls/">record_urls</a></td>
@@ -1000,10 +1028,6 @@
 <tr>
 <td><a href="slots/reported_in/">reported_in</a></td>
 <td>A DataSource (e.g. a Document, DataSet, or InformationResource) in which the information represented by the Information Entity is reported.</td>
-</tr>
-<tr>
-<td><a href="slots/resource/">resource</a></td>
-<td>The InformationResource maintaining or providing the described record.</td>
 </tr>
 <tr>
 <td><a href="slots/resource_id/">resource_id</a></td>
@@ -1058,28 +1082,12 @@
 <td>A natural-language expression of what a Statement asserts to be true.</td>
 </tr>
 <tr>
-<td><a href="slots/status/">status</a></td>
-<td>A term indicating the administrative or technical status of the described record.</td>
-</tr>
-<tr>
-<td><a href="slots/status_end/">status_end</a></td>
-<td>The date or date and time when the indicated status ceased to apply to the described record.</td>
-</tr>
-<tr>
 <td><a href="slots/status_initiated_by/">status_initiated_by</a></td>
 <td>The Agent responsible for initiating the assignment of or transition to the indicated status.</td>
 </tr>
 <tr>
 <td><a href="slots/status_specified_by/">status_specified_by</a></td>
 <td>A Method specifying a procedure or criteria followed in determining or assigning the indicated status of the described record.</td>
-</tr>
-<tr>
-<td><a href="slots/status_start/">status_start</a></td>
-<td>The date or date and time when the indicated status was assigned or became effective for the described record.</td>
-</tr>
-<tr>
-<td><a href="slots/status_type/">status_type</a></td>
-<td>The dimension or category of administrative or technical status being described.</td>
 </tr>
 <tr>
 <td><a href="slots/strength/">strength</a></td>

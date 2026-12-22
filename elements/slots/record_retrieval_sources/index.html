@@ -501,7 +501,7 @@
 <ul>
 <li>This attribute captures retrieval and transformation provenance at the concrete record level. Use information-level provenance to represent activities that generate or assess the underlying knowledge, including the evidence used.</li>
 <li>This attribute holds a flat collection of RetrievalSource objects representing the direct ingest source or sources, and other known upstream resources. It may capture retrieval activities by the implementing system as well as earlier activities in external systems. Populate details only to the extent that they are known.</li>
-<li>The retrieval context is relative to the described record (typically the anchor record). A single RetrievalSource may identify a direct ingest source. Additional RetrievalSource objects can  be created to describe known upstream sources without, and  the order in which records were retrieved form them (using immediate_upstream_resource).</li>
+<li>The retrieval context is relative to the described record (typically the anchor record). A single RetrievalSource may identify a direct ingest source. Additional RetrievalSource objects can be created to describe known upstream sources, with or without specifying their order (using RetrievalSource.immediate_upstream_resource).</li>
 <li>RetrievalSource objects may be reused across records if the complete retrieval context they describe applies to each record. A shared resource alone is not sufficient to establish that retrieval contexts are the same.</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/slot/record_retrieval_sources">sepio_linkml:slot/record_retrieval_sources</a></p>
@@ -573,8 +573,8 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">external systems. Populate details only to the extent that they are known.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The retrieval context is relative to the described record (typically the anchor</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">record). A single RetrievalSource may identify a direct ingest source. Additional</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">RetrievalSource objects can  be created to describe known upstream sources without,</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and  the order in which records were retrieved form them (using immediate_upstream_resource).</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">RetrievalSource objects can be created to describe known upstream sources, with</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or without specifying their order (using RetrievalSource.immediate_upstream_resource).</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RetrievalSource objects may be reused across records if the complete retrieval context</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">they describe applies to each record. A shared resource alone is not sufficient</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">to establish that retrieval contexts are the same.</span>

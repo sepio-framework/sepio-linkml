@@ -496,11 +496,11 @@
 
 
 <h1 id="slot-reported_in">Slot: reported_in</h1>
-<p><em>A DataSource (e.g. a Document, DataSet, or InformationResource) in which the information represented by the Information Entity is reported.</em></p>
+<p><em>A DataSource (e.g. a Document, DataSet, or InformationResource) in which the information represented by the InformationEntity is reported.</em></p>
 <h2 id="comments">Comments</h2>
 <ul>
-<li>This attribute identifies where information is reported, regardless of whether information from that source was retrieved or curated and used in creating or assessing the Information Entity. For example, a Statement may cite a publication that expresses the same claim, even if it was not used in generating the Statement.</li>
-<li>For a Data Item, this might be a publication with a table or figure that reports its value. Use this attribute for sources known to report the information itself, rather than sources that only report evidence for it.</li>
+<li>This attribute identifies where information is reported, regardless of whether information from that source was retrieved or curated and used in creating or assessing the InformationEntity. For example, a Statement may cite a publication that expresses the same claim, even if it was not used in generating the Statement.</li>
+<li>For a DataItem, this might be a publication with a table or figure that reports its value. Use this attribute for sources known to report the information itself, rather than sources that only report evidence for it.</li>
 <li>Unlike 'sources' and the more specific evidence source properties, reported_in does not assert that information from the identified source was actually used. A source that both reports the information and was used may be captured in both reported_in and the appropriate source property.</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/slot/reported_in">sepio_linkml:slot/reported_in</a></p>
@@ -533,12 +533,12 @@
 </tr>
 <tr>
 <td><a href="../../classes/TextPassage/">TextPassage</a></td>
-<td>An Information Entity representing a bounded sequence of characters reproduce...</td>
+<td>An InformationEntity representing a bounded sequence of characters reproduced...</td>
 <td>yes</td>
 </tr>
 <tr>
 <td><a href="../../classes/DataItem/">DataItem</a></td>
-<td>An Information Entity representing an individual piece of data, generated or ...</td>
+<td>An InformationEntity representing an individual piece of data, generated or a...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -600,13 +600,13 @@
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reported_in</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A DataSource (e.g. a Document, DataSet, or InformationResource) in which</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the information represented by the Information Entity is reported.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the information represented by the InformationEntity is reported.</span>
 <span class="nt">comments</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute identifies where information is reported, regardless of whether information</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">from that source was retrieved or curated and used in creating or assessing the</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Information Entity. For example, a Statement may cite a publication that expresses</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">InformationEntity. For example, a Statement may cite a publication that expresses</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the same claim, even if it was not used in generating the Statement.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">For a Data Item, this might be a publication with a table or figure that reports</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">For a DataItem, this might be a publication with a table or figure that reports</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">its value. Use this attribute for sources known to report the information itself,</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">rather than sources that only report evidence for it.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Unlike 'sources' and the more specific evidence source properties, reported_in does</span>

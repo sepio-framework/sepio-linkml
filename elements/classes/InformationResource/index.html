@@ -465,7 +465,7 @@
 <details>
 <summary>Implementation Guidance</summary>
 * This slot identifies the local object, rather than the underlying resource as identified by an external authority. Use resource_id to capture the resource's version-independent business identifier, such as an InfoRes identifier.<br/>
-* Multiple objects representing different versions or releases of the same resource must have distinct logical identifiers within the implementing system, even though they share a resource_id. An external identifier may be reused as the logical id only if it satisfies the local uniqueness requirements.<br/>
+* Multiple objects representing different versions or releases of the same resource must have distinct logical identifiers within the implementing system, even though they share a resource_id. An external identifier may be reused as the logical 'id' only if it satisfies the local uniqueness requirements.<br/>
 </details>
 <p><a href="../../slots/identifiers/">identifiers</a> --&gt; <a href="../../types/String/">String</a> [*] <br/></p>
 <blockquote>
@@ -475,7 +475,7 @@
 <details>
 <summary>Implementation Guidance</summary>
 * Preferred values for this attribute are CURIEs or URIs - so the system that provisioned the identifier is clear.<br/>
-* A given real world entity - e.g. a genetic variant - may have many business identifiers defined by different systems, which can be captured in the "identifiers" property to indicate that they represent the same thing.<br/>
+* A given real world entity - e.g. a genetic variant - may have many business identifiers defined by different systems, which can be captured in the 'identifiers' property to indicate that they represent the same thing.<br/>
 * Unprefixed accessions are also permitted. Profiles may require URIs or CURIEs where appropriate.<br/>
 </details>
 <p><a href="../../slots/type/">type</a> --&gt; <a href="../../types/String/">String</a> [1] <br/></p>
@@ -608,7 +608,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Multiple objects representing different versions or releases of the same resource</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">must have distinct logical identifiers within the implementing system, even</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">though they share a resource_id. An external identifier may be reused as the</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">logical id only if it satisfies the local uniqueness requirements.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">logical 'id' only if it satisfies the local uniqueness requirements.</span>
 <span class="w">  </span><span class="nt">label</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">label</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The preferred version-independent name of the InformationResource,</span>
@@ -762,7 +762,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Multiple objects representing different versions or releases of the same resource</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">must have distinct logical identifiers within the implementing system, even</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">though they share a resource_id. An external identifier may be reused as the</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">logical id only if it satisfies the local uniqueness requirements.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">logical 'id' only if it satisfies the local uniqueness requirements.</span>
 <span class="w">  </span><span class="nt">label</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">label</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The preferred version-independent name of the InformationResource,</span>
@@ -897,7 +897,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Multiple objects representing different versions or releases of the same resource</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">must have distinct logical identifiers within the implementing system, even</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">though they share a resource_id. An external identifier may be reused as the</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">logical id only if it satisfies the local uniqueness requirements.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">logical 'id' only if it satisfies the local uniqueness requirements.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -919,7 +919,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Preferred values for this attribute are CURIEs or URIs - so the system that</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">provisioned the identifier is clear.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A given real world entity - e.g. a genetic variant - may have many business</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">identifiers defined by different systems, which can be captured in the "identifiers"</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">identifiers defined by different systems, which can be captured in the 'identifiers'</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">property to indicate that they represent the same thing.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Unprefixed accessions are also permitted. Profiles may require URIs or CURIEs</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">where appropriate.</span>

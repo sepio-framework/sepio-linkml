@@ -500,8 +500,8 @@
 <h2 id="comments">Comments</h2>
 <ul>
 <li>Use RecordMetadata objects to identify and describe the particular source records, including native identifiers, versions, format, and other record-level metadata. If multiple records from the same retrieval context supplied inputs, they may be captured together here.</li>
-<li>Use record_resource and record_dataset on a source RecordMetadata object when needed to distinguish its context; avoid repeating source_resource and source_dataset when the context is already unambiguous. Do not duplicate these source records in InformationEntity.source_record_metadata simply because their metadata is available through the retrieval structure.</li>
-<li>It is not necessary to populate record_retrieval_sources recursively on source records to construct a retrieval chain. Use the flat collection on the described record and immediate_upstream_resource for that purpose.</li>
+<li>Use RecordMetadata.record_resource and RecordMetadata.record_dataset for a source record when needed to distinguish its context; avoid repeating source_resource and source_dataset when the context is already unambiguous. Do not duplicate these source records in InformationEntity.source_record_metadata simply because their metadata is available through the retrieval structure.</li>
+<li>It is not necessary to populate RecordMetadata.record_retrieval_sources recursively on source records to construct a retrieval chain. Use the flat collection on the described record and immediate_upstream_resource for that purpose.</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/slot/source_records">sepio_linkml:slot/source_records</a></p>
 <!-- no inheritance hierarchy -->
@@ -566,13 +566,14 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">including native identifiers, versions, format, and other record-level metadata.</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">If multiple records from the same retrieval context supplied inputs, they may be</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">captured together here.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use record_resource and record_dataset on a source RecordMetadata object when needed</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">to distinguish its context; avoid repeating source_resource and source_dataset when</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the context is already unambiguous. Do not duplicate these source records in InformationEntity.source_record_metadata</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">simply because their metadata is available through the retrieval structure.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">It is not necessary to populate record_retrieval_sources recursively on source records</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">to construct a retrieval chain. Use the flat collection on the described record</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and immediate_upstream_resource for that purpose.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use RecordMetadata.record_resource and RecordMetadata.record_dataset for a source</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">record when needed to distinguish its context; avoid repeating source_resource and</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">source_dataset when the context is already unambiguous. Do not duplicate these source</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">records in InformationEntity.source_record_metadata simply because their metadata</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">is available through the retrieval structure.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">It is not necessary to populate RecordMetadata.record_retrieval_sources recursively</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">on source records to construct a retrieval chain. Use the flat collection on the</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">described record and immediate_upstream_resource for that purpose.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>

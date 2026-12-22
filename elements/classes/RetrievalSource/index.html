@@ -326,7 +326,7 @@
 <li>A RetrievalSource describes a resource as it participates in a particular retrieval context/event,  rather than describing the resource itself. The described record is the concrete record whose RecordMetadata references the RetrievalSource, typically the anchor record in the local dataset.</li>
 <li>The focus of this structure is the retrieval, movement, and transformation of information in concrete records (e.g. extraction, transformation, and loading of existing data), not the scientific or reasoning processes through which the underlying information was first generated or assessed. A workflow involving both information retrieval and generation of new knowledge may require both record-level and information-level provenance.</li>
 <li>The model supports progressively detailed provenance. Implementers may identify just the direct ingest source, identify additional known upstream sources without asserting their order, reconstruct a known linear retrieval path, or supply additional details for individual steps. The same flat collection of RetrievalSource objects supports each level of detail; the collection itself does not specify an order.</li>
-<li>An illustrative case is ClinGen importing and normalizing a ClinVar classification. The local ClinGen record's RecordMetadata can reference a RetrievalSource identifying ClinVar as the direct ingest source and, when known, describe the source dataset, ClinVar source record, access URL, retrieval date, and retrieving agents and methods.</li>
+<li>An illustrative case is ClinGen importing and normalizing a ClinVar variant classification statement. The local ClinGen record's RecordMetadata can reference a RetrievalSource identifying ClinVar as the direct ingest source and, when known, describe the source dataset, ClinVar source record, access URL, retrieval date, and retrieving agents and methods.</li>
 <li>Where records share the same retrieval context, implementers may represent it once using a reusable RetrievalSource object and reference it from each relevant record. Reuse is appropriate only when all reported details, including the source role, direct ingest designation, upstream relationships, and any source record identifiers, apply to each referencing record. Profiles may specify how such objects are packaged, represented, and resolved; Core does not prescribe inlining or reference serialization.</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/class/RetrievalSource">sepio_linkml:class/RetrievalSource</a></p>
@@ -453,7 +453,7 @@
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* Reference the resource generally or a particular version or release when known. Use the InformationResource's logical id to identify the intended instance unambiguously. The resource_id of an InformationResource, such as an InfoRes identifier, may remain the same across its versions or releases.<br/>
+* Reference the resource generally or a particular version or release when known. Use the InformationResource's logical 'id' to identify the intended instance unambiguously. The resource_id of an InformationResource, such as an InfoRes identifier, may remain the same across its versions or releases.<br/>
 * This is distinct from record_resource on RecordMetadata, which identifies the resource in which the record described by that RecordMetadata is maintained or made available.<br/>
 </details>
 <hr/>
@@ -484,7 +484,7 @@
 <details>
 <summary>Implementation Guidance</summary>
 * This relationship is specific to the information involved in this retrieval context. It does not assert a general sourcing relationship for all information provided by the resource. Use InformationResource.upstream_resources for general resource-level sourcing relationships.<br/>
-* To reconstruct a linear retrieval chain, start at a RetrievalSource marked as a direct ingest source and find the RetrievalSource in the same described record's record_retrieval_sources collection whose source_resource matches the immediate_upstream_resource. Repeat for each known step. For example, if a local system imports a claim through an aggregator that obtained it from ClinVar, the aggregator's RetrievalSource can identify ClinVar as its immediate upstream resource, with a separate RetrievalSource object describing ClinVar.<br/>
+* To reconstruct a linear retrieval chain, start at a RetrievalSource marked as a direct ingest source and find the RetrievalSource in the same described record's RecordMetadata.record_retrieval_sources collection whose source_resource matches the immediate_upstream_resource. Repeat for each known step. For example, if a local system imports a claim through an aggregator that obtained it from ClinVar, the aggregator's RetrievalSource can identify ClinVar as its immediate upstream resource, with a separate RetrievalSource object describing ClinVar.<br/>
 * This single-valued attribute supports linear chains and identification of one known immediate upstream resource. It cannot fully express multiple upstream inputs to a single step or disambiguate repeated occurrences of the same resource instance in a chain. More complex retrieval graphs may require a specialized profile or future model extension. These cross-object consistency conditions are not automatically enforced by the Core schema.<br/>
 </details>
 <hr/>
@@ -504,8 +504,8 @@
 <details>
 <summary>Implementation Guidance</summary>
 * Use RecordMetadata objects to identify and describe the particular source records, including native identifiers, versions, format, and other record-level metadata. If multiple records from the same retrieval context supplied inputs, they may be captured together here.<br/>
-* Use record_resource and record_dataset on a source RecordMetadata object when needed to distinguish its context; avoid repeating source_resource and source_dataset when the context is already unambiguous. Do not duplicate these source records in InformationEntity.source_record_metadata simply because their metadata is available through the retrieval structure.<br/>
-* It is not necessary to populate record_retrieval_sources recursively on source records to construct a retrieval chain. Use the flat collection on the described record and immediate_upstream_resource for that purpose.<br/>
+* Use RecordMetadata.record_resource and RecordMetadata.record_dataset for a source record when needed to distinguish its context; avoid repeating source_resource and source_dataset when the context is already unambiguous. Do not duplicate these source records in InformationEntity.source_record_metadata simply because their metadata is available through the retrieval structure.<br/>
+* It is not necessary to populate RecordMetadata.record_retrieval_sources recursively on source records to construct a retrieval chain. Use the flat collection on the described record and immediate_upstream_resource for that purpose.<br/>
 </details>
 <hr/>
 <p><a href="../../slots/source_access_url/">source_access_url</a> --&gt; <a href="../../types/Uri/">Uri</a> [0..1] <br/></p>
@@ -622,10 +622,11 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">asserting their order, reconstruct a known linear retrieval path, or supply additional</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">details for individual steps. The same flat collection of RetrievalSource objects</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">supports each level of detail; the collection itself does not specify an order.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An illustrative case is ClinGen importing and normalizing a ClinVar classification.</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">The local ClinGen record's RecordMetadata can reference a RetrievalSource identifying</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">ClinVar as the direct ingest source and, when known, describe the source dataset,</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">ClinVar source record, access URL, retrieval date, and retrieving agents and methods.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An illustrative case is ClinGen importing and normalizing a ClinVar variant classification</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">statement. The local ClinGen record's RecordMetadata can reference a RetrievalSource</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">identifying ClinVar as the direct ingest source and, when known, describe the source</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">dataset, ClinVar source record, access URL, retrieval date, and retrieving agents</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and methods.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Where records share the same retrieval context, implementers may represent it once</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">using a reusable RetrievalSource object and reference it from each relevant record.</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Reuse is appropriate only when all reported details, including the source role,</span>
@@ -679,9 +680,9 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">context described by this RetrievalSource.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Reference the resource generally or a particular version or release when known.</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Use the InformationResource's logical id to identify the intended instance unambiguously.</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">The resource_id of an InformationResource, such as an InfoRes identifier, may</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">remain the same across its versions or releases.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Use the InformationResource's logical 'id' to identify the intended instance</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">unambiguously. The resource_id of an InformationResource, such as an InfoRes</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">identifier, may remain the same across its versions or releases.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This is distinct from record_resource on RecordMetadata, which identifies the</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">resource in which the record described by that RecordMetadata is maintained</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or made available.</span>
@@ -744,11 +745,11 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">resource-level sourcing relationships.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">To reconstruct a linear retrieval chain, start at a RetrievalSource marked as</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a direct ingest source and find the RetrievalSource in the same described record's</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record_retrieval_sources collection whose source_resource matches the immediate_upstream_resource.</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Repeat for each known step. For example, if a local system imports a claim through</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">an aggregator that obtained it from ClinVar, the aggregator's RetrievalSource</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">can identify ClinVar as its immediate upstream resource, with a separate RetrievalSource</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">object describing ClinVar.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata.record_retrieval_sources collection whose source_resource matches</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the immediate_upstream_resource. Repeat for each known step. For example, if</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a local system imports a claim through an aggregator that obtained it from ClinVar,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the aggregator's RetrievalSource can identify ClinVar as its immediate upstream</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">resource, with a separate RetrievalSource object describing ClinVar.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This single-valued attribute supports linear chains and identification of one</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">known immediate upstream resource. It cannot fully express multiple upstream</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">inputs to a single step or disambiguate repeated occurrences of the same resource</span>
@@ -788,14 +789,14 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">including native identifiers, versions, format, and other record-level metadata.</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">If multiple records from the same retrieval context supplied inputs, they may</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">be captured together here.</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use record_resource and record_dataset on a source RecordMetadata object when</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">needed to distinguish its context; avoid repeating source_resource and source_dataset</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">when the context is already unambiguous. Do not duplicate these source records</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in InformationEntity.source_record_metadata simply because their metadata is</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">available through the retrieval structure.</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">It is not necessary to populate record_retrieval_sources recursively on source</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">records to construct a retrieval chain. Use the flat collection on the described</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record and immediate_upstream_resource for that purpose.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use RecordMetadata.record_resource and RecordMetadata.record_dataset for a source</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record when needed to distinguish its context; avoid repeating source_resource</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and source_dataset when the context is already unambiguous. Do not duplicate</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">these source records in InformationEntity.source_record_metadata simply because</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">their metadata is available through the retrieval structure.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">It is not necessary to populate RecordMetadata.record_retrieval_sources recursively</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">on source records to construct a retrieval chain. Use the flat collection on</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the described record and immediate_upstream_resource for that purpose.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -919,10 +920,11 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">asserting their order, reconstruct a known linear retrieval path, or supply additional</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">details for individual steps. The same flat collection of RetrievalSource objects</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">supports each level of detail; the collection itself does not specify an order.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An illustrative case is ClinGen importing and normalizing a ClinVar classification.</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">The local ClinGen record's RecordMetadata can reference a RetrievalSource identifying</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">ClinVar as the direct ingest source and, when known, describe the source dataset,</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">ClinVar source record, access URL, retrieval date, and retrieving agents and methods.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An illustrative case is ClinGen importing and normalizing a ClinVar variant classification</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">statement. The local ClinGen record's RecordMetadata can reference a RetrievalSource</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">identifying ClinVar as the direct ingest source and, when known, describe the source</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">dataset, ClinVar source record, access URL, retrieval date, and retrieving agents</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and methods.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Where records share the same retrieval context, implementers may represent it once</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">using a reusable RetrievalSource object and reference it from each relevant record.</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Reuse is appropriate only when all reported details, including the source role,</span>
@@ -978,9 +980,9 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">context described by this RetrievalSource.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Reference the resource generally or a particular version or release when known.</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Use the InformationResource's logical id to identify the intended instance unambiguously.</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">The resource_id of an InformationResource, such as an InfoRes identifier, may</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">remain the same across its versions or releases.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Use the InformationResource's logical 'id' to identify the intended instance</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">unambiguously. The resource_id of an InformationResource, such as an InfoRes</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">identifier, may remain the same across its versions or releases.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This is distinct from record_resource on RecordMetadata, which identifies the</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">resource in which the record described by that RecordMetadata is maintained</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or made available.</span>
@@ -1046,11 +1048,11 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">resource-level sourcing relationships.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">To reconstruct a linear retrieval chain, start at a RetrievalSource marked as</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a direct ingest source and find the RetrievalSource in the same described record's</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record_retrieval_sources collection whose source_resource matches the immediate_upstream_resource.</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Repeat for each known step. For example, if a local system imports a claim through</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">an aggregator that obtained it from ClinVar, the aggregator's RetrievalSource</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">can identify ClinVar as its immediate upstream resource, with a separate RetrievalSource</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">object describing ClinVar.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata.record_retrieval_sources collection whose source_resource matches</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the immediate_upstream_resource. Repeat for each known step. For example, if</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a local system imports a claim through an aggregator that obtained it from ClinVar,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the aggregator's RetrievalSource can identify ClinVar as its immediate upstream</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">resource, with a separate RetrievalSource object describing ClinVar.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This single-valued attribute supports linear chains and identification of one</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">known immediate upstream resource. It cannot fully express multiple upstream</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">inputs to a single step or disambiguate repeated occurrences of the same resource</span>
@@ -1092,14 +1094,14 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">including native identifiers, versions, format, and other record-level metadata.</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">If multiple records from the same retrieval context supplied inputs, they may</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">be captured together here.</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use record_resource and record_dataset on a source RecordMetadata object when</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">needed to distinguish its context; avoid repeating source_resource and source_dataset</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">when the context is already unambiguous. Do not duplicate these source records</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in InformationEntity.source_record_metadata simply because their metadata is</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">available through the retrieval structure.</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">It is not necessary to populate record_retrieval_sources recursively on source</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">records to construct a retrieval chain. Use the flat collection on the described</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record and immediate_upstream_resource for that purpose.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use RecordMetadata.record_resource and RecordMetadata.record_dataset for a source</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record when needed to distinguish its context; avoid repeating source_resource</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and source_dataset when the context is already unambiguous. Do not duplicate</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">these source records in InformationEntity.source_record_metadata simply because</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">their metadata is available through the retrieval structure.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">It is not necessary to populate RecordMetadata.record_retrieval_sources recursively</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">on source records to construct a retrieval chain. Use the flat collection on</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the described record and immediate_upstream_resource for that purpose.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>

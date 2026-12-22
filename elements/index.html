@@ -600,7 +600,7 @@
 </tr>
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="classes/Contribution/">Contribution</a></td>
-<td>An action or actions taken by a particular agent in the creation, modification, assessment, or deprecation of some entity (e.g. a Statement, Evidence Line, DataSet, Publication, etc.).</td>
+<td>An action or actions taken by a particular agent in the creation, modification, assessment, or deprecation of some entity (e.g. a Statement, EvidenceLine, DataSet, publication, etc.).</td>
 </tr>
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="classes/Agent/">Agent</a></td>
@@ -620,7 +620,7 @@
 </tr>
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="classes/DataItem/">DataItem</a></td>
-<td>An Information Entity representing an individual piece of data, generated or acquired through methods which reliably produce truthful information about something.</td>
+<td>An InformationEntity representing an individual piece of data, generated or acquired through methods which reliably produce truthful information about something.</td>
 </tr>
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="classes/DataSet/">DataSet</a></td>
@@ -648,7 +648,7 @@
 </tr>
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="classes/TextPassage/">TextPassage</a></td>
-<td>An Information Entity representing a bounded sequence of characters reproduced from the source text.</td>
+<td>An InformationEntity representing a bounded sequence of characters reproduced from the source text.</td>
 </tr>
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="classes/InformationResource/">InformationResource</a></td>
@@ -735,7 +735,7 @@
 </tr>
 <tr>
 <td><a href="slots/component_result/">component_result</a></td>
-<td>Another StudyResult comprised of data items about the same focus as its parent Result, but based on a more narrowly scoped analysis of the foundational data (e.g. an analysis based on data about a subset of the parent Result's full study population).</td>
+<td>Another StudyResult comprised of data items about the same focus as its parent StudyResult, but based on a more narrowly scoped analysis of the foundational data (e.g. an analysis based on data about a subset of the parent StudyResult's full study population).</td>
 </tr>
 <tr>
 <td><a href="slots/confidence_interval/">confidence_interval</a></td>
@@ -747,7 +747,7 @@
 </tr>
 <tr>
 <td><a href="slots/contributions/">contributions</a></td>
-<td>Specific actions taken by an Agent toward the creation, modification, validation, or deprecation of an Information Entity.</td>
+<td>Specific actions taken by an Agent toward the creation, modification, validation, or deprecation of an InformationEntity.</td>
 </tr>
 <tr>
 <td><a href="slots/contributor/">contributor</a></td>
@@ -763,7 +763,7 @@
 </tr>
 <tr>
 <td><a href="slots/date_authored/">date_authored</a></td>
-<td>Indicates when the information content expressed in the Information Entity was generated.</td>
+<td>Indicates when the information content expressed in the InformationEntity was generated.</td>
 </tr>
 <tr>
 <td><a href="slots/date_record_last_reviewed/">date_record_last_reviewed</a></td>
@@ -775,7 +775,7 @@
 </tr>
 <tr>
 <td><a href="slots/derived_from/">derived_from</a></td>
-<td>Another Information Entity from which this Information Entity is derived, in whole or in part.</td>
+<td>Another InformationEntity from which this InformationEntity is derived, in whole or in part.</td>
 </tr>
 <tr>
 <td><a href="slots/description/">description</a></td>
@@ -787,7 +787,7 @@
 </tr>
 <tr>
 <td><a href="slots/direction_of_evidence_provided/">direction_of_evidence_provided</a></td>
-<td>The direction of the evidence-based assessment that the Evidence Line provides with respect to its target Proposition (supports, disputes, or neutral).</td>
+<td>The direction of the evidence-based assessment that the EvidenceLine provides with respect to its target Proposition (supports, disputes, or neutral).</td>
 </tr>
 <tr>
 <td><a href="slots/doi/">doi</a></td>
@@ -799,7 +799,7 @@
 </tr>
 <tr>
 <td><a href="slots/evidence_item_sources/">evidence_item_sources</a></td>
-<td>A DataSource from which information was curated or retrieved and evaluated as evidence in building the Evidence Line.</td>
+<td>A DataSource from which information was curated or retrieved and evaluated as evidence in building the EvidenceLine.</td>
 </tr>
 <tr>
 <td><a href="slots/evidence_sources/">evidence_sources</a></td>
@@ -827,7 +827,7 @@
 </tr>
 <tr>
 <td><a href="slots/has_evidence_items/">has_evidence_items</a></td>
-<td>An EvidenceItem that was evaluated as evidence in building the argument represented by the Evidence Line.</td>
+<td>An EvidenceItem that was evaluated as evidence in building the argument represented by the EvidenceLine.</td>
 </tr>
 <tr>
 <td><a href="slots/has_evidence_lines/">has_evidence_lines</a></td>
@@ -903,11 +903,11 @@
 </tr>
 <tr>
 <td><a href="slots/negated/">negated</a></td>
-<td>A boolean flag set to 'true' to represent a negation of the proposition expressed by the subject, predicate, object, and qualifier(s) of the Statement (e.g. that "Variant X is NOT pathogenic for Disease Y")</td>
+<td>A boolean flag set to 'true' to represent a negation of the proposition expressed by the 'subject', 'predicate', 'object', and 'qualifier' values of the Statement (e.g. that "Variant X is NOT pathogenic for Disease Y")</td>
 </tr>
 <tr>
 <td><a href="slots/object/">object</a></td>
-<td>An Entity or concept that is related to the subject of a Statement via its predicate.</td>
+<td>An Entity or concept that is related to the 'subject' of a Statement via its 'predicate'.</td>
 </tr>
 <tr>
 <td><a href="slots/output/">output</a></td>
@@ -931,7 +931,7 @@
 </tr>
 <tr>
 <td><a href="slots/predicate/">predicate</a></td>
-<td>The relationship declared to hold between the subject and the object of the Statement.</td>
+<td>The relationship declared to hold between the 'subject' and the 'object' of the Statement.</td>
 </tr>
 <tr>
 <td><a href="slots/prefix_text/">prefix_text</a></td>
@@ -983,7 +983,7 @@
 </tr>
 <tr>
 <td><a href="slots/record_metadata/">record_metadata</a></td>
-<td>Provenance, technical, or administrative metadata about the particular concrete record representing the Information Entity in the current implementing system or dataset.</td>
+<td>Provenance, technical, or administrative metadata about the particular concrete record representing the InformationEntity in the current implementing system or dataset.</td>
 </tr>
 <tr>
 <td><a href="slots/record_name/">record_name</a></td>
@@ -1043,7 +1043,7 @@
 </tr>
 <tr>
 <td><a href="slots/reported_in/">reported_in</a></td>
-<td>A DataSource (e.g. a Document, DataSet, or InformationResource) in which the information represented by the Information Entity is reported.</td>
+<td>A DataSource (e.g. a Document, DataSet, or InformationResource) in which the information represented by the InformationEntity is reported.</td>
 </tr>
 <tr>
 <td><a href="slots/resource_id/">resource_id</a></td>
@@ -1071,7 +1071,7 @@
 </tr>
 <tr>
 <td><a href="slots/score_of_evidence_provided/">score_of_evidence_provided</a></td>
-<td>A quantitative score indicating the strength of support that an Evidence Line is determined to provide for or against its target Proposition, evaluated relative to the direction indicated by the direction_of_evidence_provided value.</td>
+<td>A quantitative score indicating the strength of support that an EvidenceLine is determined to provide for or against its target Proposition, evaluated relative to the direction indicated by the direction_of_evidence_provided value.</td>
 </tr>
 <tr>
 <td><a href="slots/section/">section</a></td>
@@ -1095,7 +1095,7 @@
 </tr>
 <tr>
 <td><a href="slots/source_record_metadata/">source_record_metadata</a></td>
-<td>Provenance, technical, or administrative metadata about upstream concrete records that were used in producing the local record representing the Information Entity.</td>
+<td>Provenance, technical, or administrative metadata about upstream concrete records that were used in producing the local record representing the InformationEntity.</td>
 </tr>
 <tr>
 <td><a href="slots/source_record_urls/">source_record_urls</a></td>
@@ -1115,11 +1115,11 @@
 </tr>
 <tr>
 <td><a href="slots/sources/">sources</a></td>
-<td>A DataSource from which information was curated or retrieved and used to obtain, generate, or assess the Information Entity.</td>
+<td>A DataSource from which information was curated or retrieved and used to obtain, generate, or assess the InformationEntity.</td>
 </tr>
 <tr>
 <td><a href="slots/specified_by/">specified_by</a></td>
-<td>A Method specifying all or part of the process that led to creation of the Information Entity.</td>
+<td>A Method specifying all or part of the process that led to creation of the InformationEntity.</td>
 </tr>
 <tr>
 <td><a href="slots/start_offset/">start_offset</a></td>
@@ -1143,11 +1143,11 @@
 </tr>
 <tr>
 <td><a href="slots/strength_of_evidence_provided/">strength_of_evidence_provided</a></td>
-<td>The strength of support that an Evidence Line is determined to provide for or against its target Proposition, evaluated relative to the direction indicated by the direction_of_evidence_provided.</td>
+<td>The strength of support that an EvidenceLine is determined to provide for or against its target Proposition, evaluated relative to the direction indicated by the direction_of_evidence_provided.</td>
 </tr>
 <tr>
 <td><a href="slots/study_group/">study_group</a></td>
-<td>A description of a specific group or population of subjects interrogated in the ResearchStudy that produced the data captured in the StudyResult.</td>
+<td>A description of a specific group or population of subjects interrogated in the research study that produced the data captured in the StudyResult.</td>
 </tr>
 <tr>
 <td><a href="slots/subject/">subject</a></td>
@@ -1167,11 +1167,11 @@
 </tr>
 <tr>
 <td><a href="slots/supporting_method_types/">supporting_method_types</a></td>
-<td>Types of methodological approaches that were executed to directly or indirectly support creation of the Information Entity.</td>
+<td>Types of methodological approaches that were executed to directly or indirectly support creation of the InformationEntity.</td>
 </tr>
 <tr>
 <td><a href="slots/supporting_methods/">supporting_methods</a></td>
-<td>A Method specifying a procedure that was executed to directly or indirectly support creation of the Information Entity.</td>
+<td>A Method specifying a procedure that was executed to directly or indirectly support creation of the InformationEntity.</td>
 </tr>
 <tr>
 <td><a href="slots/system/">system</a></td>
@@ -1187,7 +1187,7 @@
 </tr>
 <tr>
 <td><a href="slots/target_proposition/">target_proposition</a></td>
-<td>The possible fact against which evidence items contained in an Evidence Line were collectively evaluated, in determining the overall strength and direction of support they provide. For example, in an ACMG Guideline-based assessment of variant pathogenicity, the support provided by distinct lines of evidence are assessed against a target proposition that some variant is pathogenic for a specific disease.</td>
+<td>The possible fact against which evidence items contained in an EvidenceLine were collectively evaluated, in determining the overall strength and direction of support they provide. For example, in an ACMG Guideline-based assessment of variant pathogenicity, the support provided by distinct lines of evidence are assessed against a target proposition that some variant is pathogenic for a specific disease.</td>
 </tr>
 <tr>
 <td><a href="slots/text/">text</a></td>
@@ -1223,11 +1223,11 @@
 </tr>
 <tr>
 <td><a href="slots/value_operator/">value_operator</a></td>
-<td>A logical operator defining how the listed Characteristic values are interpreted as a criterion for StudyGroup membership.</td>
+<td>A logical operator defining how the listed Characteristic.values are interpreted as a criterion for StudyGroup membership.</td>
 </tr>
 <tr>
 <td><a href="slots/values/">values</a></td>
-<td>The specific value or values of the indicated trait or role that define a criterion for group membership (e.g. east Asian, female, adolescent, cancer). The value_operator specifies how the values are interpreted, including values that must be absent.</td>
+<td>The specific value or values of the indicated trait or role that define a criterion for group membership (e.g. east Asian, female, adolescent, cancer). The value_operator specifies how the 'values' are interpreted, including values that must be absent.</td>
 </tr>
 <tr>
 <td><a href="slots/variability_measures/">variability_measures</a></td>
@@ -1258,7 +1258,7 @@
 </tr>
 <tr>
 <td><a href="enums/LogicalOperatorEnum/">LogicalOperatorEnum</a></td>
-<td>An operator that defines how listed Characteristic values are interpreted as a criterion for membership in a StudyGroup.</td>
+<td>An operator that defines how listed Characteristic.values are interpreted as a criterion for membership in a StudyGroup.</td>
 </tr>
 <tr>
 <td><a href="enums/ResourceRoleEnum/">ResourceRoleEnum</a></td>

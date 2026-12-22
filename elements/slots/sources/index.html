@@ -496,13 +496,13 @@
 
 
 <h1 id="slot-sources">Slot: sources</h1>
-<p><em>A DataSource from which information was curated or retrieved and used to obtain, generate, or assess the Information Entity.</em></p>
+<p><em>A DataSource from which information was curated or retrieved and used to obtain, generate, or assess the InformationEntity.</em></p>
 <h2 id="comments">Comments</h2>
 <ul>
-<li>This attribute may identify sources from which the information represented by the Information Entity was obtained, or sources from which evidence used to generate or assess that information was obtained.</li>
-<li>Use sources when information from the source was actually used to obtain, generate, or assess the Information Entity, including when it is not known whether the retrieved information was the information itself or evidence supporting it. Use reported_in for sources known to report the information, without implying that they were used.</li>
-<li>For a Statement, use evidence_sources when it is known that a source provided information used as evidence in generating or assessing the Statement.</li>
-<li>Use RecordMetadata.record_retrieval_sources for provenance of the retrieval and transformation of particular concrete records of an Information Entity. This is distinct from, and may complement, information-level provenance that describes how the underlying information represented was generated.</li>
+<li>This attribute may identify sources from which the information represented by the InformationEntity was obtained, or sources from which evidence used to generate or assess that information was obtained.</li>
+<li>Use 'sources' when information from the source was actually used to obtain, generate, or assess the InformationEntity, including when it is not known whether the retrieved information was the information itself or evidence supporting it. Use reported_in for sources known to report the information, without implying that they were used.</li>
+<li>For a Statement, use Statement.evidence_sources when it is known that a source provided information used as evidence in generating or assessing the Statement.</li>
+<li>Use RecordMetadata.record_retrieval_sources for provenance of the retrieval and transformation of particular concrete records of an InformationEntity. This is distinct from, and may complement, information-level provenance that describes how the underlying information represented was generated.</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/slot/sources">sepio_linkml:slot/sources</a></p>
 <!-- no inheritance hierarchy -->
@@ -534,12 +534,12 @@
 </tr>
 <tr>
 <td><a href="../../classes/TextPassage/">TextPassage</a></td>
-<td>An Information Entity representing a bounded sequence of characters reproduce...</td>
+<td>An InformationEntity representing a bounded sequence of characters reproduced...</td>
 <td>yes</td>
 </tr>
 <tr>
 <td><a href="../../classes/DataItem/">DataItem</a></td>
-<td>An Information Entity representing an individual piece of data, generated or ...</td>
+<td>An InformationEntity representing an individual piece of data, generated or a...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -601,21 +601,21 @@
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sources</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A DataSource from which information was curated or retrieved and used</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">to obtain, generate, or assess the Information Entity.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">to obtain, generate, or assess the InformationEntity.</span>
 <span class="nt">comments</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute may identify sources from which the information represented by the</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Information Entity was obtained, or sources from which evidence used to generate</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">InformationEntity was obtained, or sources from which evidence used to generate</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or assess that information was obtained.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use sources when information from the source was actually used to obtain, generate,</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or assess the Information Entity, including when it is not known whether the retrieved</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use 'sources' when information from the source was actually used to obtain, generate,</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or assess the InformationEntity, including when it is not known whether the retrieved</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">information was the information itself or evidence supporting it. Use reported_in</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">for sources known to report the information, without implying that they were used.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">For a Statement, use evidence_sources when it is known that a source provided information</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">used as evidence in generating or assessing the Statement.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">For a Statement, use Statement.evidence_sources when it is known that a source provided</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">information used as evidence in generating or assessing the Statement.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use RecordMetadata.record_retrieval_sources for provenance of the retrieval and</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">transformation of particular concrete records of an Information Entity. This is</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">distinct from, and may complement, information-level provenance that describes how</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the underlying information represented was generated.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">transformation of particular concrete records of an InformationEntity. This is distinct</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">from, and may complement, information-level provenance that describes how the underlying</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">information represented was generated.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>

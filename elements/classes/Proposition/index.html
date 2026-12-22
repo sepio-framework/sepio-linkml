@@ -333,7 +333,7 @@
 <h2 id="comments">Comments</h2>
 <ul>
 <li>Propositions are taken to represent the semantic content of sentences or larger lexical entities formulated in some natural or artificial language.  As abstract entities, Propositions capture a 'sharable' piece of meaning that can be put forth as true or false in many different Statement instances made by different Agents on different occasions.  Their identity and existence are independent of space and time, and of whether they are ever asserted to be true by some agent.</li>
-<li>Propositions may be used in two contexts in this model: (1) in Statements to represent the possible fact that is put forth as true, or  that is subjected to an assessment of the level of evidence supporting it; (2) in Evidence Lines to represent the possible fact that an argument built from evidence items is evaluated against.</li>
+<li>Propositions may be used in two contexts in this model: (1) in Statements to represent the possible fact that is put forth as true, or  that is subjected to an assessment of the level of evidence supporting it; (2) in EvidenceLines to represent the possible fact that an argument built from evidence items is evaluated against.</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/class/Proposition">sepio_linkml:class/Proposition</a></p>
 <pre class="mermaid"><code> classDiagram
@@ -424,26 +424,26 @@
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* While the Core Information Model is domain-agnostic, and supports Propositions about any type of Entity, for most VA use cases, the subject will be  some type of genetic variation. But data creators may want to make statements about other entities or concepts that represent evidence for a statement about variation (e.g. a statement that a gene is valid for some disease is one type of evidence that may support the pathogenicity of a variant that affects that gene).<br/>
+* While the Core Information Model is domain-agnostic, and supports Propositions about any type of Entity, for most VA use cases, the 'subject' will be some type of genetic variation. But data creators may want to make statements about other entities or concepts that represent evidence for a statement about variation (e.g. a statement that a gene is valid for some disease is one type of evidence that may support the pathogenicity of a variant that affects that gene).<br/>
 * Use an Entity if the Proposition describes a specific entity in the dataset, or a Coding object if it describes a concept from a terminology or code system.<br/>
 </details>
 <hr/>
 <p><a href="../../slots/predicate/">predicate</a> --&gt; <a href="../Coding/">Coding</a> [1] <br/></p>
 <blockquote>
-<p>The relationship declared to hold between the subject and the object of the Proposition.</p>
+<p>The relationship declared to hold between the 'subject' and the 'object' of the Proposition.</p>
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* When applied to represent a particular type of Proposition (via 'Profiling'), implementers can define a value set of predicates for the relationships relevant in the domain - ideally using terms from community ontologies or terminologies. For example, in a  'Variant Pathogenicity Statement' Profile, the predicate value set might include terms from the GENO ontology defining  'pathogenic for condition', 'benign for condition', and 'uncertain significance for condition' relationships (GENO:0000840, GENO:0000843, GENO:0000845).<br/>
+* When applied to represent a particular type of Proposition (via 'Profiling'), implementers can define a value set of predicates for the relationships relevant in the domain - ideally using terms from community ontologies or terminologies. For example, in a  'Variant Pathogenicity Statement' Profile, the 'predicate' value set might include terms from the GENO ontology defining  'pathogenic for condition', 'benign for condition', and 'uncertain significance for condition' relationships (GENO:0000840, GENO:0000843, GENO:0000845).<br/>
 </details>
 <hr/>
 <p><a href="../../slots/object/">object</a> --&gt; <a href="../Any/">Any</a> or <br/><a href="../Entity/">Entity</a> or <br/><a href="../Coding/">Coding</a> [1] <br/></p>
 <blockquote>
-<p>An Entity or concept that is related to the subject of a Proposition via its predicate.</p>
+<p>An Entity or concept that is related to the 'subject' of a Proposition via its 'predicate'.</p>
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* The object of a Proposition can be any Entity or concept that is related to the subject, e.g. for Genetic Variation subjects this is often a disease, drug, gene, molecular consequence, functional impact on gene or protein.<br/>
+* The 'object' of a Proposition can be any Entity or concept that is related to the 'subject', e.g. for Genetic Variation subjects this is often a disease, drug, gene, molecular consequence, functional impact on gene or protein.<br/>
 * Use an Entity if the Proposition describes a specific entity in the dataset, or a Coding object if it describes a concept from a terminology or code system.<br/>
 </details>
 <hr/>
@@ -453,13 +453,13 @@
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* The qualifier attribute allows representation of more complex, n-ary propositions that may not be accommodated by a simple subject-predicate-object (SPO) triple. For example, if a triple asserts that 'Variant X' - predicts sensitivity to - 'Treatment Y', a qualifier can be used to indicate that this applies in the context of a particular 'Disease Z'. Qualifiers can also add information that quantifies aspects of a Statement - e.g. for an SPO triple asserting that a 'Variant X'- causes - 'Phenotype Y', a qualifier can be used to add frequency/penetrance information that quantifies the percentage of carriers in which the phenotype is observed to manifest. Profiles of specific proposition types may define more than one qualifier, as needed to capture different types of qualifying information.<br/>
-* The SEPIO core model specifies use of a key-value 'Qualifier' object to capture the meaning and value of each type of qualifying information relevant for a given type of Statement. But in practice, profiles for specific Proposition types may choose to define one or more specializations of the generic 'qualifier' property as named attributes. This makes the data more succinct and parsable, and allows specific constraints to be applied and validated for different qualifiers. For example, a VariantPathogenicityStatement profile may define a named 'alleleOriginQualifier' attribute that is required, and a named 'geneContextQualifier' attribute that is optional - both of which conceptually specialize the core-im 'qualifier' property. Under this approach, the core 'qualifier' acts as a placeholder to seed such specializations, but is not used directly in profiles.<br/>
+* The 'qualifier' attribute allows representation of more complex, n-ary propositions that may not be accommodated by a simple subject-predicate-object (SPO) triple. For example, if a triple asserts that 'Variant X' - predicts sensitivity to - 'Treatment Y', a qualifier can be used to indicate that this applies in the context of a particular 'Disease Z'. Qualifiers can also add information that quantifies aspects of a Statement - e.g. for an SPO triple asserting that a 'Variant X'- causes - 'Phenotype Y', a qualifier can be used to add frequency/penetrance information that quantifies the percentage of carriers in which the phenotype is observed to manifest. Profiles of specific proposition types may define more than one qualifier, as needed to capture different types of qualifying information.<br/>
+* The SEPIO core model specifies use of a key-value Qualifier object to capture the meaning and value of each type of qualifying information relevant for a given type of Statement. But in practice, profiles for specific Proposition types may choose to define one or more specializations of the generic 'qualifier' property as named attributes. This makes the data more succinct and parsable, and allows specific constraints to be applied and validated for different qualifiers. For example, a VariantPathogenicityStatement profile may define a named allele_origin_qualifier attribute that is required, and a named gene_context_qualifier attribute that is optional - both of which conceptually specialize the core-im 'qualifier' property. Under this approach, the core 'qualifier' acts as a placeholder to seed such specializations, but is not used directly in profiles.<br/>
 </details>
 <hr/>
 <p><a href="../../slots/negated/">negated</a> --&gt; <a href="../../types/Boolean/">Boolean</a> [0..1] <br/></p>
 <blockquote>
-<p>A boolean flag set to 'true' to represent a negation of the proposition expressed by the subject, predicate, object, and qualifier(s) (e.g. that "Variant X is NOT pathogenic for Disease Y")</p>
+<p>A boolean flag set to 'true' to represent a negation of the proposition expressed by the 'subject', 'predicate', 'object', and 'qualifier' values (e.g. that "Variant X is NOT pathogenic for Disease Y")</p>
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
@@ -474,7 +474,7 @@
 <p>Inherited from: <a href="../Entity/">Entity</a></p>
 <details>
 <summary>Implementation Guidance</summary>
-* Note that it is common for implementers to create their own internal logical ids - typically a serially or randomly generated value like a UUID that is assigned to the data object as it is created in a system. But an implementer may choose to reuse an existing, globally unique id from an external system or authority for this purpose (e.g. an HGNC id for a Gene object) - as long as it is unique within the implementing system, and can be used to reference the identified object in this context.<br/>
+* Note that it is common for implementers to create their own internal logical 'id' values - typically a serially or randomly generated value like a UUID that is assigned to the data object as it is created in a system. But an implementer may choose to reuse an existing, globally unique id from an external system or authority for this purpose (e.g. an HGNC identifier for a gene object) - as long as it is unique within the implementing system, and can be used to reference the identified object in this context.<br/>
 </details>
 <p><a href="../../slots/identifiers/">identifiers</a> --&gt; <a href="../../types/String/">String</a> [*] <br/></p>
 <blockquote>
@@ -484,7 +484,7 @@
 <details>
 <summary>Implementation Guidance</summary>
 * Preferred values for this attribute are CURIEs or URIs - so the system that provisioned the identifier is clear.<br/>
-* A given real world entity - e.g. a genetic variant - may have many business identifiers defined by different systems, which can be captured in the "identifiers" property to indicate that they represent the same thing.<br/>
+* A given real world entity - e.g. a genetic variant - may have many business identifiers defined by different systems, which can be captured in the 'identifiers' property to indicate that they represent the same thing.<br/>
 * Unprefixed accessions are also permitted. Profiles may require URIs or CURIEs where appropriate.<br/>
 </details>
 <p><a href="../../slots/type/">type</a> --&gt; <a href="../../types/String/">String</a> [1] <br/></p>
@@ -586,7 +586,7 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">time, and of whether they are ever asserted to be true by some agent.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Propositions</span><span class="nv"> </span><span class="s">may</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">used</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">two</span><span class="nv"> </span><span class="s">contexts</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">model:</span><span class="nv"> </span><span class="s">(1)</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">Statements</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">represent</span>
 <span class="w">  </span><span class="s">the</span><span class="nv"> </span><span class="s">possible</span><span class="nv"> </span><span class="s">fact</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">put</span><span class="nv"> </span><span class="s">forth</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">true,</span><span class="nv"> </span><span class="s">or</span><span class="nv">  </span><span class="s">that</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">subjected</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">assessment</span>
-<span class="w">  </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">level</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">evidence</span><span class="nv"> </span><span class="s">supporting</span><span class="nv"> </span><span class="s">it;</span><span class="nv"> </span><span class="s">(2)</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">Evidence</span><span class="nv"> </span><span class="s">Lines</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">represent</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">possible</span>
+<span class="w">  </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">level</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">evidence</span><span class="nv"> </span><span class="s">supporting</span><span class="nv"> </span><span class="s">it;</span><span class="nv"> </span><span class="s">(2)</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">EvidenceLines</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">represent</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">possible</span>
 <span class="w">  </span><span class="s">fact</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">argument</span><span class="nv"> </span><span class="s">built</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">evidence</span><span class="nv"> </span><span class="s">items</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">evaluated</span><span class="nv"> </span><span class="s">against.'</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
@@ -609,9 +609,9 @@
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The Entity or concept about which the Proposition is made.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">While the Core Information Model is domain-agnostic, and supports Propositions</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">about any type of Entity, for most VA use cases, the subject will be  some type</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of genetic variation. But data creators may want to make statements about other</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">entities or concepts that represent evidence for a statement about variation</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">about any type of Entity, for most VA use cases, the 'subject' will be some</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">type of genetic variation. But data creators may want to make statements about</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">other entities or concepts that represent evidence for a statement about variation</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">(e.g. a statement that a gene is valid for some disease is one type of evidence</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">that may support the pathogenicity of a variant that affects that gene).</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use an Entity if the Proposition describes a specific entity in the dataset,</span>
@@ -629,13 +629,13 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Coding</span>
 <span class="w">  </span><span class="nt">predicate</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">predicate</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The relationship declared to hold between the subject and the object</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The relationship declared to hold between the 'subject' and the 'object'</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of the Proposition.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">When applied to represent a particular type of Proposition (via 'Profiling'),</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">implementers can define a value set of predicates for the relationships relevant</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in the domain - ideally using terms from community ontologies or terminologies.</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">For example, in a  'Variant Pathogenicity Statement' Profile, the predicate</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">For example, in a  'Variant Pathogenicity Statement' Profile, the 'predicate'</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">value set might include terms from the GENO ontology defining  'pathogenic for</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">condition', 'benign for condition', and 'uncertain significance for condition'</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">relationships (GENO:0000840, GENO:0000843, GENO:0000845).</span>
@@ -649,12 +649,12 @@
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">  </span><span class="nt">object</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">object</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An Entity or concept that is related to the subject of a Proposition</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">via its predicate.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An Entity or concept that is related to the 'subject' of a Proposition</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">via its 'predicate'.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The object of a Proposition can be any Entity or concept that is related to</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the subject, e.g. for Genetic Variation subjects this is often a disease, drug,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">gene, molecular consequence, functional impact on gene or protein.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The 'object' of a Proposition can be any Entity or concept that is related to</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the 'subject', e.g. for Genetic Variation subjects this is often a disease,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">drug, gene, molecular consequence, functional impact on gene or protein.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use an Entity if the Proposition describes a specific entity in the dataset,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or a Coding object if it describes a concept from a terminology or code system.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
@@ -674,7 +674,7 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of a Proposition's core subject - predicate - object 'triple' - by providing</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">additional detail, or constraining the statement to apply in a particular context.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The qualifier attribute allows representation of more complex, n-ary propositions</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The 'qualifier' attribute allows representation of more complex, n-ary propositions</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">that may not be accommodated by a simple subject-predicate-object (SPO) triple.</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">For example, if a triple asserts that 'Variant X' - predicts sensitivity to</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">- 'Treatment Y', a qualifier can be used to indicate that this applies in the</span>
@@ -684,14 +684,14 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">information that quantifies the percentage of carriers in which the phenotype</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">is observed to manifest. Profiles of specific proposition types may define more</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">than one qualifier, as needed to capture different types of qualifying information.</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The SEPIO core model specifies use of a key-value 'Qualifier' object to capture</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The SEPIO core model specifies use of a key-value Qualifier object to capture</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the meaning and value of each type of qualifying information relevant for a</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">given type of Statement. But in practice, profiles for specific Proposition</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">types may choose to define one or more specializations of the generic 'qualifier'</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">property as named attributes. This makes the data more succinct and parsable,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and allows specific constraints to be applied and validated for different qualifiers.</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">For example, a VariantPathogenicityStatement profile may define a named 'alleleOriginQualifier'</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">attribute that is required, and a named 'geneContextQualifier' attribute that</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">For example, a VariantPathogenicityStatement profile may define a named allele_origin_qualifier</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">attribute that is required, and a named gene_context_qualifier attribute that</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">is optional - both of which conceptually specialize the core-im 'qualifier'</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">property. Under this approach, the core 'qualifier' acts as a placeholder to</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">seed such specializations, but is not used directly in profiles.</span>
@@ -706,8 +706,8 @@
 <span class="w">  </span><span class="nt">negated</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">negated</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A boolean flag set to 'true' to represent a negation of the proposition</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">expressed by the subject, predicate, object, and qualifier(s) (e.g. that "Variant</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">X is NOT pathogenic for Disease Y")</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">expressed by the 'subject', 'predicate', 'object', and 'qualifier' values (e.g.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">that "Variant X is NOT pathogenic for Disease Y")</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Along with the 'subject', 'predicate', 'object', and 'qualifier' attributes,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the 'negated' element contributes to the semantics of the possible fact that</span>
@@ -737,7 +737,7 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">time, and of whether they are ever asserted to be true by some agent.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Propositions</span><span class="nv"> </span><span class="s">may</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">used</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">two</span><span class="nv"> </span><span class="s">contexts</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">model:</span><span class="nv"> </span><span class="s">(1)</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">Statements</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">represent</span>
 <span class="w">  </span><span class="s">the</span><span class="nv"> </span><span class="s">possible</span><span class="nv"> </span><span class="s">fact</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">put</span><span class="nv"> </span><span class="s">forth</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">true,</span><span class="nv"> </span><span class="s">or</span><span class="nv">  </span><span class="s">that</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">subjected</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">assessment</span>
-<span class="w">  </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">level</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">evidence</span><span class="nv"> </span><span class="s">supporting</span><span class="nv"> </span><span class="s">it;</span><span class="nv"> </span><span class="s">(2)</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">Evidence</span><span class="nv"> </span><span class="s">Lines</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">represent</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">possible</span>
+<span class="w">  </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">level</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">evidence</span><span class="nv"> </span><span class="s">supporting</span><span class="nv"> </span><span class="s">it;</span><span class="nv"> </span><span class="s">(2)</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">EvidenceLines</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">represent</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">possible</span>
 <span class="w">  </span><span class="s">fact</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">argument</span><span class="nv"> </span><span class="s">built</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">evidence</span><span class="nv"> </span><span class="s">items</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">evaluated</span><span class="nv"> </span><span class="s">against.'</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
@@ -761,9 +761,9 @@
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The Entity or concept about which the Proposition is made.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">While the Core Information Model is domain-agnostic, and supports Propositions</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">about any type of Entity, for most VA use cases, the subject will be  some type</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of genetic variation. But data creators may want to make statements about other</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">entities or concepts that represent evidence for a statement about variation</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">about any type of Entity, for most VA use cases, the 'subject' will be some</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">type of genetic variation. But data creators may want to make statements about</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">other entities or concepts that represent evidence for a statement about variation</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">(e.g. a statement that a gene is valid for some disease is one type of evidence</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">that may support the pathogenicity of a variant that affects that gene).</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use an Entity if the Proposition describes a specific entity in the dataset,</span>
@@ -782,13 +782,13 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Coding</span>
 <span class="w">  </span><span class="nt">predicate</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">predicate</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The relationship declared to hold between the subject and the object</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The relationship declared to hold between the 'subject' and the 'object'</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of the Proposition.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">When applied to represent a particular type of Proposition (via 'Profiling'),</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">implementers can define a value set of predicates for the relationships relevant</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in the domain - ideally using terms from community ontologies or terminologies.</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">For example, in a  'Variant Pathogenicity Statement' Profile, the predicate</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">For example, in a  'Variant Pathogenicity Statement' Profile, the 'predicate'</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">value set might include terms from the GENO ontology defining  'pathogenic for</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">condition', 'benign for condition', and 'uncertain significance for condition'</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">relationships (GENO:0000840, GENO:0000843, GENO:0000845).</span>
@@ -803,12 +803,12 @@
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">  </span><span class="nt">object</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">object</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An Entity or concept that is related to the subject of a Proposition</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">via its predicate.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An Entity or concept that is related to the 'subject' of a Proposition</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">via its 'predicate'.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The object of a Proposition can be any Entity or concept that is related to</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the subject, e.g. for Genetic Variation subjects this is often a disease, drug,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">gene, molecular consequence, functional impact on gene or protein.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The 'object' of a Proposition can be any Entity or concept that is related to</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the 'subject', e.g. for Genetic Variation subjects this is often a disease,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">drug, gene, molecular consequence, functional impact on gene or protein.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use an Entity if the Proposition describes a specific entity in the dataset,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or a Coding object if it describes a concept from a terminology or code system.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
@@ -829,7 +829,7 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of a Proposition's core subject - predicate - object 'triple' - by providing</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">additional detail, or constraining the statement to apply in a particular context.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The qualifier attribute allows representation of more complex, n-ary propositions</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The 'qualifier' attribute allows representation of more complex, n-ary propositions</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">that may not be accommodated by a simple subject-predicate-object (SPO) triple.</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">For example, if a triple asserts that 'Variant X' - predicts sensitivity to</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">- 'Treatment Y', a qualifier can be used to indicate that this applies in the</span>
@@ -839,14 +839,14 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">information that quantifies the percentage of carriers in which the phenotype</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">is observed to manifest. Profiles of specific proposition types may define more</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">than one qualifier, as needed to capture different types of qualifying information.</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The SEPIO core model specifies use of a key-value 'Qualifier' object to capture</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The SEPIO core model specifies use of a key-value Qualifier object to capture</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the meaning and value of each type of qualifying information relevant for a</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">given type of Statement. But in practice, profiles for specific Proposition</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">types may choose to define one or more specializations of the generic 'qualifier'</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">property as named attributes. This makes the data more succinct and parsable,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and allows specific constraints to be applied and validated for different qualifiers.</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">For example, a VariantPathogenicityStatement profile may define a named 'alleleOriginQualifier'</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">attribute that is required, and a named 'geneContextQualifier' attribute that</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">For example, a VariantPathogenicityStatement profile may define a named allele_origin_qualifier</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">attribute that is required, and a named gene_context_qualifier attribute that</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">is optional - both of which conceptually specialize the core-im 'qualifier'</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">property. Under this approach, the core 'qualifier' acts as a placeholder to</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">seed such specializations, but is not used directly in profiles.</span>
@@ -862,8 +862,8 @@
 <span class="w">  </span><span class="nt">negated</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">negated</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A boolean flag set to 'true' to represent a negation of the proposition</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">expressed by the subject, predicate, object, and qualifier(s) (e.g. that "Variant</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">X is NOT pathogenic for Disease Y")</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">expressed by the 'subject', 'predicate', 'object', and 'qualifier' values (e.g.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">that "Variant X is NOT pathogenic for Disease Y")</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Along with the 'subject', 'predicate', 'object', and 'qualifier' attributes,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the 'negated' element contributes to the semantics of the possible fact that</span>
@@ -885,12 +885,12 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">from another.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Note that it is common for implementers to create their own internal logical</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">ids - typically a serially or randomly generated value like a UUID that is assigned</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to the data object as it is created in a system. But an implementer may choose</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to reuse an existing, globally unique id from an external system or authority</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">for this purpose (e.g. an HGNC id for a Gene object) - as long as it is unique</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">within the implementing system, and can be used to reference the identified</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">object in this context.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">'id' values - typically a serially or randomly generated value like a UUID that</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">is assigned to the data object as it is created in a system. But an implementer</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">may choose to reuse an existing, globally unique id from an external system</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or authority for this purpose (e.g. an HGNC identifier for a gene object) -</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">as long as it is unique within the implementing system, and can be used to reference</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the identified object in this context.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -912,7 +912,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Preferred values for this attribute are CURIEs or URIs - so the system that</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">provisioned the identifier is clear.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A given real world entity - e.g. a genetic variant - may have many business</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">identifiers defined by different systems, which can be captured in the "identifiers"</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">identifiers defined by different systems, which can be captured in the 'identifiers'</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">property to indicate that they represent the same thing.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Unprefixed accessions are also permitted. Profiles may require URIs or CURIEs</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">where appropriate.</span>

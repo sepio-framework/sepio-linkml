@@ -323,7 +323,7 @@
 <p><em>Anything that exists, has existed, or will exist.</em></p>
 <h2 id="comments">Comments</h2>
 <ul>
-<li>Entity is the root class of the 'gks-common' core information model. All common classes that have ids and other general metadata like label,  description, type, or extensions descend from this class and inherit its attributes.</li>
+<li>Entity is the root class of the 'gks-common' core information model. All common classes that have an 'id' and other general metadata like 'label', 'description', 'type', or 'extensions' descend from this class and inherit its attributes.</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/class/Entity">sepio_linkml:class/Entity</a></p>
 <pre class="mermaid"><code> classDiagram
@@ -390,7 +390,7 @@
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* Note that it is common for implementers to create their own internal logical ids - typically a serially or randomly generated value like a UUID that is assigned to the data object as it is created in a system. But an implementer may choose to reuse an existing, globally unique id from an external system or authority for this purpose (e.g. an HGNC id for a Gene object) - as long as it is unique within the implementing system, and can be used to reference the identified object in this context.<br/>
+* Note that it is common for implementers to create their own internal logical 'id' values - typically a serially or randomly generated value like a UUID that is assigned to the data object as it is created in a system. But an implementer may choose to reuse an existing, globally unique id from an external system or authority for this purpose (e.g. an HGNC identifier for a gene object) - as long as it is unique within the implementing system, and can be used to reference the identified object in this context.<br/>
 </details>
 <hr/>
 <p><a href="../../slots/identifiers/">identifiers</a> --&gt; <a href="../../types/String/">String</a> [*] <br/></p>
@@ -400,7 +400,7 @@
 <details>
 <summary>Implementation Guidance</summary>
 * Preferred values for this attribute are CURIEs or URIs - so the system that provisioned the identifier is clear.<br/>
-* A given real world entity - e.g. a genetic variant - may have many business identifiers defined by different systems, which can be captured in the "identifiers" property to indicate that they represent the same thing.<br/>
+* A given real world entity - e.g. a genetic variant - may have many business identifiers defined by different systems, which can be captured in the 'identifiers' property to indicate that they represent the same thing.<br/>
 * Unprefixed accessions are also permitted. Profiles may require URIs or CURIEs where appropriate.<br/>
 </details>
 <hr/>
@@ -597,8 +597,8 @@
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
 <span class="nt">comments</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity is the root class of the 'gks-common' core information model. All common</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">classes that have ids and other general metadata like label,  description, type,</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or extensions descend from this class and inherit its attributes.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">classes that have an 'id' and other general metadata like 'label', 'description',</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">'type', or 'extensions' descend from this class and inherit its attributes.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="nt">attributes</span><span class="p">:</span>
@@ -610,12 +610,12 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">from another.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Note that it is common for implementers to create their own internal logical</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">ids - typically a serially or randomly generated value like a UUID that is assigned</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to the data object as it is created in a system. But an implementer may choose</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to reuse an existing, globally unique id from an external system or authority</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">for this purpose (e.g. an HGNC id for a Gene object) - as long as it is unique</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">within the implementing system, and can be used to reference the identified</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">object in this context.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">'id' values - typically a serially or randomly generated value like a UUID that</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">is assigned to the data object as it is created in a system. But an implementer</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">may choose to reuse an existing, globally unique id from an external system</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or authority for this purpose (e.g. an HGNC identifier for a gene object) -</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">as long as it is unique within the implementing system, and can be used to reference</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the identified object in this context.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -636,7 +636,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Preferred values for this attribute are CURIEs or URIs - so the system that</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">provisioned the identifier is clear.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A given real world entity - e.g. a genetic variant - may have many business</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">identifiers defined by different systems, which can be captured in the "identifiers"</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">identifiers defined by different systems, which can be captured in the 'identifiers'</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">property to indicate that they represent the same thing.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Unprefixed accessions are also permitted. Profiles may require URIs or CURIEs</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">where appropriate.</span>
@@ -725,8 +725,8 @@
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
 <span class="nt">comments</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity is the root class of the 'gks-common' core information model. All common</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">classes that have ids and other general metadata like label,  description, type,</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or extensions descend from this class and inherit its attributes.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">classes that have an 'id' and other general metadata like 'label', 'description',</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">'type', or 'extensions' descend from this class and inherit its attributes.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="nt">attributes</span><span class="p">:</span>
@@ -738,12 +738,12 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">from another.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Note that it is common for implementers to create their own internal logical</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">ids - typically a serially or randomly generated value like a UUID that is assigned</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to the data object as it is created in a system. But an implementer may choose</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to reuse an existing, globally unique id from an external system or authority</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">for this purpose (e.g. an HGNC id for a Gene object) - as long as it is unique</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">within the implementing system, and can be used to reference the identified</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">object in this context.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">'id' values - typically a serially or randomly generated value like a UUID that</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">is assigned to the data object as it is created in a system. But an implementer</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">may choose to reuse an existing, globally unique id from an external system</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or authority for this purpose (e.g. an HGNC identifier for a gene object) -</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">as long as it is unique within the implementing system, and can be used to reference</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the identified object in this context.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -765,7 +765,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Preferred values for this attribute are CURIEs or URIs - so the system that</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">provisioned the identifier is clear.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A given real world entity - e.g. a genetic variant - may have many business</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">identifiers defined by different systems, which can be captured in the "identifiers"</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">identifiers defined by different systems, which can be captured in the 'identifiers'</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">property to indicate that they represent the same thing.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Unprefixed accessions are also permitted. Profiles may require URIs or CURIEs</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">where appropriate.</span>

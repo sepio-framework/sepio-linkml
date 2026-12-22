@@ -323,7 +323,7 @@
 <p><em>A reusable structure that encapsulates provenance, technical, and administrative metadata about a particular concrete record of information, as encoded in a specific form and location on a particular occasion, rather than the information content it conveys.</em></p>
 <h2 id="comments">Comments</h2>
 <ul>
-<li>SEPIO distinguishes an InformationEntity from its concrete representations. An enduring information entity, such as a Statement as an Information Entity, represents abstracted information independently of a particular encoding in a serialized record. Such a Statement may be updated or represented in multiple serializations over time. Each RecordMetadata object describes one such  concrete encoding - which may be text on a web page, an object in a JSON document, a row in a  database - not describe the enduring information entity itself.</li>
+<li>SEPIO distinguishes an InformationEntity from its concrete representations. An enduring information entity, such as a Statement as an InformationEntity, represents abstracted information independently of a particular encoding in a serialized record. Such a Statement may be updated or represented in multiple serializations over time. Each RecordMetadata object describes one such concrete encoding - which may be text on a web page, an object in a JSON document, a row in a database - not describe the enduring information entity itself.</li>
 <li>For example, a ClinGen system may ingest a ClinVar variant classification statement, normalize identifiers, and serialize the result as a local record. Separate RecordMetadata objects describe the ClinGen anchor record and the particular ClinVar source record. If ClinGen instead evaluates evidence to generate a new classification statement, that knowledge-generation activity is information-level provenance, distinct from any associated record-level retrieval and serialization activities.        </li>
 <li>Each new serialization constitutes a new concrete record, even if it is content- and byte-identical to an earlier serialization. Metadata about the underlying information, such as when a claim was first generated, belongs on the InformationEntity rather than on its RecordMetadata object.</li>
 <li>Terminology: the 'anchor record' is the local record whose provenance is being represented. The 'described record' is the particular concrete record that a given RecordMetadata object describes, whether it is the anchor record or an upstream source record. A 'source record' is an upstream record from which information was obtained. 'Local' and 'external' records reside within or outside the current implementing system or dataset, respectively; an 'external' record is not necessarily a source record.</li>
@@ -466,7 +466,7 @@
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* This is distinct from the logical id of the InformationEntity in the implementing system. A native identifier may be useful for the anchor record when it differs from that logical id, and is particularly useful for identifying an upstream source record.<br/>
+* This is distinct from the logical 'id' of the InformationEntity in the implementing system. A native identifier may be useful for the anchor record when it differs from that logical 'id', and is particularly useful for identifying an upstream source record.<br/>
 * A native identifier may persist across versions and serializations and need not uniquely identify the concrete representation or the RecordMetadata object. Use record_version, record_resource, record_dataset, record_format, record_urls, and date_record_serialized as appropriate to disambiguate the described record. For instance, ClinVar may use the same accession and version for equivalent information exported on different dates or in different formats.<br/>
 </details>
 <hr/>
@@ -517,7 +517,7 @@
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* These URLs concern the described record (e.g. for a ClinVar RCV web page for a record of a Variant Pathogenicity Statement), rather than general entry points for the InformationResource or the particular access URL used in a retrieval activity. Prefer URLs that identify the relevant version or representation when available.<br/>
+* These URLs concern the described record (e.g. for a ClinVar RCV web page for a variant classification statement), rather than general entry points for the InformationResource or the particular access URL used in a retrieval activity. Prefer URLs that identify the relevant version or representation when available.<br/>
 </details>
 <hr/>
 <p><a href="../../slots/record_serialized_by/">record_serialized_by</a> --&gt; <a href="../Agent/">Agent</a> [*] <br/></p>
@@ -613,7 +613,7 @@
 <summary>Implementation Guidance</summary>
 * This attribute captures retrieval and transformation provenance at the concrete record level. Use information-level provenance to represent activities that generate or assess the underlying knowledge, including the evidence used.<br/>
 * This attribute holds a flat collection of RetrievalSource objects representing the direct ingest source or sources, and other known upstream resources. It may capture retrieval activities by the implementing system as well as earlier activities in external systems. Populate details only to the extent that they are known.<br/>
-* The retrieval context is relative to the described record (typically the anchor record). A single RetrievalSource may identify a direct ingest source. Additional RetrievalSource objects can  be created to describe known upstream sources without, and  the order in which records were retrieved form them (using immediate_upstream_resource).<br/>
+* The retrieval context is relative to the described record (typically the anchor record). A single RetrievalSource may identify a direct ingest source. Additional RetrievalSource objects can be created to describe known upstream sources, with or without specifying their order (using RetrievalSource.immediate_upstream_resource).<br/>
 * RetrievalSource objects may be reused across records if the complete retrieval context they describe applies to each record. A shared resource alone is not sufficient to establish that retrieval contexts are the same.<br/>
 </details>
 <hr/>
@@ -780,11 +780,11 @@
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Record Metadata</span>
 <span class="nt">comments</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SEPIO distinguishes an InformationEntity from its concrete representations. An enduring</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">information entity, such as a Statement as an Information Entity, represents abstracted</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">information entity, such as a Statement as an InformationEntity, represents abstracted</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">information independently of a particular encoding in a serialized record. Such</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">a Statement may be updated or represented in multiple serializations over time.</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Each RecordMetadata object describes one such  concrete encoding - which may be</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">text on a web page, an object in a JSON document, a row in a  database - not describe</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Each RecordMetadata object describes one such concrete encoding - which may be text</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">on a web page, an object in a JSON document, a row in a database - not describe</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the enduring information entity itself.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'For</span><span class="nv"> </span><span class="s">example,</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">ClinGen</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">may</span><span class="nv"> </span><span class="s">ingest</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">ClinVar</span><span class="nv"> </span><span class="s">variant</span><span class="nv"> </span><span class="s">classification</span><span class="nv"> </span><span class="s">statement,</span>
 <span class="w">  </span><span class="s">normalize</span><span class="nv"> </span><span class="s">identifiers,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">serialize</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">result</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">local</span><span class="nv"> </span><span class="s">record.</span><span class="nv"> </span><span class="s">Separate</span><span class="nv"> </span><span class="s">RecordMetadata</span>
@@ -827,9 +827,9 @@
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The native identifier of the described record in the system or dataset</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">that maintains it.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This is distinct from the logical id of the InformationEntity in the implementing</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This is distinct from the logical 'id' of the InformationEntity in the implementing</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">system. A native identifier may be useful for the anchor record when it differs</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">from that logical id, and is particularly useful for identifying an upstream</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">from that logical 'id', and is particularly useful for identifying an upstream</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">source record.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A native identifier may persist across versions and serializations and need</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">not uniquely identify the concrete representation or the RecordMetadata object.</span>
@@ -930,10 +930,9 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">available or presented.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">These URLs concern the described record (e.g. for a ClinVar RCV web page for</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a record of a Variant Pathogenicity Statement), rather than general entry points</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">for the InformationResource or the particular access URL used in a retrieval</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">activity. Prefer URLs that identify the relevant version or representation when</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">available.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a variant classification statement), rather than general entry points for the</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">InformationResource or the particular access URL used in a retrieval activity.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Prefer URLs that identify the relevant version or representation when available.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -1127,8 +1126,8 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">are known.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The retrieval context is relative to the described record (typically the anchor</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record). A single RetrievalSource may identify a direct ingest source. Additional</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">RetrievalSource objects can  be created to describe known upstream sources without,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and  the order in which records were retrieved form them (using immediate_upstream_resource).</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">RetrievalSource objects can be created to describe known upstream sources, with</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or without specifying their order (using RetrievalSource.immediate_upstream_resource).</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RetrievalSource objects may be reused across records if the complete retrieval</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">context they describe applies to each record. A shared resource alone is not</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">sufficient to establish that retrieval contexts are the same.</span>
@@ -1152,11 +1151,11 @@
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Record Metadata</span>
 <span class="nt">comments</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SEPIO distinguishes an InformationEntity from its concrete representations. An enduring</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">information entity, such as a Statement as an Information Entity, represents abstracted</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">information entity, such as a Statement as an InformationEntity, represents abstracted</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">information independently of a particular encoding in a serialized record. Such</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">a Statement may be updated or represented in multiple serializations over time.</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Each RecordMetadata object describes one such  concrete encoding - which may be</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">text on a web page, an object in a JSON document, a row in a  database - not describe</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Each RecordMetadata object describes one such concrete encoding - which may be text</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">on a web page, an object in a JSON document, a row in a database - not describe</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the enduring information entity itself.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'For</span><span class="nv"> </span><span class="s">example,</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">ClinGen</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">may</span><span class="nv"> </span><span class="s">ingest</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">ClinVar</span><span class="nv"> </span><span class="s">variant</span><span class="nv"> </span><span class="s">classification</span><span class="nv"> </span><span class="s">statement,</span>
 <span class="w">  </span><span class="s">normalize</span><span class="nv"> </span><span class="s">identifiers,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">serialize</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">result</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">local</span><span class="nv"> </span><span class="s">record.</span><span class="nv"> </span><span class="s">Separate</span><span class="nv"> </span><span class="s">RecordMetadata</span>
@@ -1200,9 +1199,9 @@
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The native identifier of the described record in the system or dataset</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">that maintains it.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This is distinct from the logical id of the InformationEntity in the implementing</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This is distinct from the logical 'id' of the InformationEntity in the implementing</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">system. A native identifier may be useful for the anchor record when it differs</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">from that logical id, and is particularly useful for identifying an upstream</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">from that logical 'id', and is particularly useful for identifying an upstream</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">source record.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A native identifier may persist across versions and serializations and need</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">not uniquely identify the concrete representation or the RecordMetadata object.</span>
@@ -1309,10 +1308,9 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">available or presented.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">These URLs concern the described record (e.g. for a ClinVar RCV web page for</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a record of a Variant Pathogenicity Statement), rather than general entry points</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">for the InformationResource or the particular access URL used in a retrieval</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">activity. Prefer URLs that identify the relevant version or representation when</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">available.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a variant classification statement), rather than general entry points for the</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">InformationResource or the particular access URL used in a retrieval activity.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Prefer URLs that identify the relevant version or representation when available.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -1516,8 +1514,8 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">are known.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The retrieval context is relative to the described record (typically the anchor</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record). A single RetrievalSource may identify a direct ingest source. Additional</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">RetrievalSource objects can  be created to describe known upstream sources without,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and  the order in which records were retrieved form them (using immediate_upstream_resource).</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">RetrievalSource objects can be created to describe known upstream sources, with</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or without specifying their order (using RetrievalSource.immediate_upstream_resource).</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RetrievalSource objects may be reused across records if the complete retrieval</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">context they describe applies to each record. A shared resource alone is not</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">sufficient to establish that retrieval contexts are the same.</span>

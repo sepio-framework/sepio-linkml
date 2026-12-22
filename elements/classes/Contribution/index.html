@@ -329,7 +329,7 @@
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
 <h1 id="class-contribution-contribution">Class: Contribution (Contribution)</h1>
-<p><em>An action or actions taken by a particular agent in the creation, modification, assessment, or deprecation of some entity (e.g. a Statement, Evidence Line, DataSet, Publication, etc.).</em></p>
+<p><em>An action or actions taken by a particular agent in the creation, modification, assessment, or deprecation of some entity (e.g. a Statement, EvidenceLine, DataSet, publication, etc.).</em></p>
 <h2 id="comments">Comments</h2>
 <ul>
 <li>Contributions are used to organize information about when, where, how (e.g. what roles were played), and on whose behalf these actions were performed.</li>
@@ -463,7 +463,7 @@
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* Note that this must be a single agent (which can be a Person, or an Organization).  If multiple Agents contributed to an entity, a separate Contribution instance MUST be created for each.<br/>
+* Note that this must be a single agent (which can be a person, or an organization).  If multiple Agents contributed to an entity, a separate Contribution instance MUST be created for each.<br/>
 </details>
 <hr/>
 <p><a href="../../slots/activity_type/">activity_type</a> --&gt; <a href="../Coding/">Coding</a> [*] <br/></p>
@@ -527,7 +527,7 @@
 <p>Inherited from: <a href="../Entity/">Entity</a></p>
 <details>
 <summary>Implementation Guidance</summary>
-* Note that it is common for implementers to create their own internal logical ids - typically a serially or randomly generated value like a UUID that is assigned to the data object as it is created in a system. But an implementer may choose to reuse an existing, globally unique id from an external system or authority for this purpose (e.g. an HGNC id for a Gene object) - as long as it is unique within the implementing system, and can be used to reference the identified object in this context.<br/>
+* Note that it is common for implementers to create their own internal logical 'id' values - typically a serially or randomly generated value like a UUID that is assigned to the data object as it is created in a system. But an implementer may choose to reuse an existing, globally unique id from an external system or authority for this purpose (e.g. an HGNC identifier for a gene object) - as long as it is unique within the implementing system, and can be used to reference the identified object in this context.<br/>
 </details>
 <p><a href="../../slots/identifiers/">identifiers</a> --&gt; <a href="../../types/String/">String</a> [*] <br/></p>
 <blockquote>
@@ -537,7 +537,7 @@
 <details>
 <summary>Implementation Guidance</summary>
 * Preferred values for this attribute are CURIEs or URIs - so the system that provisioned the identifier is clear.<br/>
-* A given real world entity - e.g. a genetic variant - may have many business identifiers defined by different systems, which can be captured in the "identifiers" property to indicate that they represent the same thing.<br/>
+* A given real world entity - e.g. a genetic variant - may have many business identifiers defined by different systems, which can be captured in the 'identifiers' property to indicate that they represent the same thing.<br/>
 * Unprefixed accessions are also permitted. Profiles may require URIs or CURIEs where appropriate.<br/>
 </details>
 <p><a href="../../slots/type/">type</a> --&gt; <a href="../../types/String/">String</a> [1] <br/></p>
@@ -682,8 +682,8 @@
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Contribution</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An action or actions taken by a particular agent in the creation, modification,</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">assessment, or deprecation of some entity (e.g. a Statement, Evidence Line, DataSet,</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Publication, etc.).</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">assessment, or deprecation of some entity (e.g. a Statement, EvidenceLine, DataSet,</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">publication, etc.).</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Contribution</span>
 <span class="nt">comments</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Contributions are used to organize information about when, where, how (e.g. what</span>
@@ -700,7 +700,7 @@
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">contributor</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The Agent that made the contribution.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Note that this must be a single agent (which can be a Person, or an Organization).  If</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Note that this must be a single agent (which can be a person, or an organization).  If</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">multiple Agents contributed to an entity, a separate Contribution instance MUST</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">be created for each.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
@@ -750,8 +750,8 @@
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Contribution</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An action or actions taken by a particular agent in the creation, modification,</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">assessment, or deprecation of some entity (e.g. a Statement, Evidence Line, DataSet,</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Publication, etc.).</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">assessment, or deprecation of some entity (e.g. a Statement, EvidenceLine, DataSet,</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">publication, etc.).</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Contribution</span>
 <span class="nt">comments</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Contributions are used to organize information about when, where, how (e.g. what</span>
@@ -768,7 +768,7 @@
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">contributor</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The Agent that made the contribution.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Note that this must be a single agent (which can be a Person, or an Organization).  If</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Note that this must be a single agent (which can be a person, or an organization).  If</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">multiple Agents contributed to an entity, a separate Contribution instance MUST</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">be created for each.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
@@ -920,12 +920,12 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">from another.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Note that it is common for implementers to create their own internal logical</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">ids - typically a serially or randomly generated value like a UUID that is assigned</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to the data object as it is created in a system. But an implementer may choose</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to reuse an existing, globally unique id from an external system or authority</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">for this purpose (e.g. an HGNC id for a Gene object) - as long as it is unique</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">within the implementing system, and can be used to reference the identified</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">object in this context.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">'id' values - typically a serially or randomly generated value like a UUID that</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">is assigned to the data object as it is created in a system. But an implementer</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">may choose to reuse an existing, globally unique id from an external system</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or authority for this purpose (e.g. an HGNC identifier for a gene object) -</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">as long as it is unique within the implementing system, and can be used to reference</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the identified object in this context.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -947,7 +947,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Preferred values for this attribute are CURIEs or URIs - so the system that</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">provisioned the identifier is clear.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A given real world entity - e.g. a genetic variant - may have many business</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">identifiers defined by different systems, which can be captured in the "identifiers"</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">identifiers defined by different systems, which can be captured in the 'identifiers'</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">property to indicate that they represent the same thing.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Unprefixed accessions are also permitted. Profiles may require URIs or CURIEs</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">where appropriate.</span>

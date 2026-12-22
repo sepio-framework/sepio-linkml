@@ -369,7 +369,7 @@
 <hr/>
 <p><a href="../../slots/values/">values</a> --&gt; <a href="../Any/">Any</a> or <br/><a href="../../types/String/">String</a> or <br/><a href="../Coding/">Coding</a> or <br/><a href="../../types/Integer/">Integer</a> or <br/><a href="../../types/Float/">Float</a> or <br/><a href="../../types/Decimal/">Decimal</a> or <br/><a href="../../types/Boolean/">Boolean</a> [1..*] <br/></p>
 <blockquote>
-<p>The specific value or values of the indicated trait or role that define a criterion for group membership (e.g. east Asian, female, adolescent, cancer). The value_operator specifies how the values are interpreted, including values that must be absent.</p>
+<p>The specific value or values of the indicated trait or role that define a criterion for group membership (e.g. east Asian, female, adolescent, cancer). The value_operator specifies how the 'values' are interpreted, including values that must be absent.</p>
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
@@ -378,7 +378,7 @@
 <hr/>
 <p><a href="../../slots/value_operator/">value_operator</a> --&gt; <a href="../../enums/LogicalOperatorEnum/">LogicalOperatorEnum</a> [0..1] <br/></p>
 <blockquote>
-<p>A logical operator defining how the listed Characteristic values are interpreted as a criterion for StudyGroup membership.</p>
+<p>A logical operator defining how the listed Characteristic.values are interpreted as a criterion for StudyGroup membership.</p>
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
@@ -465,7 +465,7 @@
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">values</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The specific value or values of the indicated trait or role that</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">define a criterion for group membership (e.g. east Asian, female, adolescent,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">cancer). The value_operator specifies how the values are interpreted, including</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">cancer). The value_operator specifies how the 'values' are interpreted, including</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">values that must be absent.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Select the value type appropriate to the characteristic, such as a Coding for</span>
@@ -489,7 +489,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">boolean</span>
 <span class="w">  </span><span class="nt">value_operator</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">value_operator</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A logical operator defining how the listed Characteristic values</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A logical operator defining how the listed Characteristic.values</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">are interpreted as a criterion for StudyGroup membership.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'AND</span><span class="nv"> </span><span class="s">requires</span><span class="nv"> </span><span class="s">all</span><span class="nv"> </span><span class="s">listed</span><span class="nv"> </span><span class="s">values</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">present</span><span class="nv"> </span><span class="s">among</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">characteristics</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">a</span>
@@ -543,7 +543,7 @@
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">values</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The specific value or values of the indicated trait or role that</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">define a criterion for group membership (e.g. east Asian, female, adolescent,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">cancer). The value_operator specifies how the values are interpreted, including</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">cancer). The value_operator specifies how the 'values' are interpreted, including</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">values that must be absent.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Select the value type appropriate to the characteristic, such as a Coding for</span>
@@ -568,7 +568,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">boolean</span>
 <span class="w">  </span><span class="nt">value_operator</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">value_operator</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A logical operator defining how the listed Characteristic values</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A logical operator defining how the listed Characteristic.values</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">are interpreted as a criterion for StudyGroup membership.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'AND</span><span class="nv"> </span><span class="s">requires</span><span class="nv"> </span><span class="s">all</span><span class="nv"> </span><span class="s">listed</span><span class="nv"> </span><span class="s">values</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">present</span><span class="nv"> </span><span class="s">among</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">characteristics</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">a</span>

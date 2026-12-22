@@ -500,7 +500,7 @@
 <h2 id="comments">Comments</h2>
 <ul>
 <li>Any type of data item from a Study may be captured in a StudyResult - including raw experimental/observational data, derived calculations or quality measures, provenance information about how the data were generated in the study, or qualitative expert interpretations of the primary study data (e.g. the interpretation of a blood cholesterol value of 250 mg/dL as being 'high', or a Polyphen functional impact score of 0.115 as being 'deleterious').</li>
-<li>The model specifies use of a key-value based 'DataItem' object to capture the meaning and value of each type of data item captured in a given StudyResult. But in practice, profiles for specific StudyResult types may choose to define one or more specializations of the generic 'data_items' property as named attributes. This makes the data more succinct and parsable, and allows specific constraints to be applied and validated for different data items. For example, a PopulaitonAlleleFrequencyStudyResult profile may define a named 'focusAlleleFrequency' attribute that is required, and a named 'focusAlleleCount' attribute that is optional - both of which conceptually specialize the core-im 'data_items' property. Under this approach, the core 'data_items' acts as a placeholder to seed such specializations, but is not used directly in StudyResult profiles.</li>
+<li>The model specifies use of a key-value based DataItem object to capture the meaning and value of each type of data item captured in a given StudyResult. But in practice, profiles for specific StudyResult types may choose to define one or more specializations of the generic data_items property as named attributes. This makes the data more succinct and parsable, and allows specific constraints to be applied and validated for different data items. For example, a PopulationAlleleFrequencyStudyResult profile may define a named focus_allele_frequency attribute that is required, and a named focus_allele_count attribute that is optional - both of which conceptually specialize the core-im data_items property. Under this approach, the core data_items acts as a placeholder to seed such specializations, but is not used directly in StudyResult profiles.</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/slot/data_items">sepio_linkml:slot/data_items</a></p>
 <!-- no inheritance hierarchy -->
@@ -570,16 +570,16 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">interpretations of the primary study data (e.g. the interpretation of a blood cholesterol</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">value of 250 mg/dL as being 'high', or a Polyphen functional impact score of 0.115</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">as being 'deleterious').</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The model specifies use of a key-value based 'DataItem' object to capture the meaning</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The model specifies use of a key-value based DataItem object to capture the meaning</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and value of each type of data item captured in a given StudyResult. But in practice,</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">profiles for specific StudyResult types may choose to define one or more specializations</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">of the generic 'data_items' property as named attributes. This makes the data more</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">of the generic data_items property as named attributes. This makes the data more</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">succinct and parsable, and allows specific constraints to be applied and validated</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">for different data items. For example, a PopulaitonAlleleFrequencyStudyResult profile</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">may define a named 'focusAlleleFrequency' attribute that is required, and a named</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">'focusAlleleCount' attribute that is optional - both of which conceptually specialize</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the core-im 'data_items' property. Under this approach, the core 'data_items' acts</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">as a placeholder to seed such specializations, but is not used directly in StudyResult</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">for different data items. For example, a PopulationAlleleFrequencyStudyResult profile</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">may define a named focus_allele_frequency attribute that is required, and a named</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">focus_allele_count attribute that is optional - both of which conceptually specialize</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the core-im data_items property. Under this approach, the core data_items acts as</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">a placeholder to seed such specializations, but is not used directly in StudyResult</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">profiles.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>

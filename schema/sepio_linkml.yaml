@@ -355,7 +355,7 @@ enums:
   LogicalOperatorEnum:
     name: LogicalOperatorEnum
     definition_uri: https://w3id.org/sepio-model/LogicalOperatorEnum
-    description: An operator that defines how listed Characteristic values are interpreted
+    description: An operator that defines how listed Characteristic.values are interpreted
       as a criterion for membership in a StudyGroup.
     from_schema: https://w3id.org/sepio-model
     permissible_values:
@@ -410,12 +410,12 @@ slots:
       from another.
     comments:
     - Note that it is common for implementers to create their own internal logical
-      ids - typically a serially or randomly generated value like a UUID that is assigned
-      to the data object as it is created in a system. But an implementer may choose
-      to reuse an existing, globally unique id from an external system or authority
-      for this purpose (e.g. an HGNC id for a Gene object) - as long as it is unique
-      within the implementing system, and can be used to reference the identified
-      object in this context.
+      'id' values - typically a serially or randomly generated value like a UUID that
+      is assigned to the data object as it is created in a system. But an implementer
+      may choose to reuse an existing, globally unique id from an external system
+      or authority for this purpose (e.g. an HGNC identifier for a gene object) -
+      as long as it is unique within the implementing system, and can be used to reference
+      the identified object in this context.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:id
@@ -437,7 +437,7 @@ slots:
     - Preferred values for this attribute are CURIEs or URIs - so the system that
       provisioned the identifier is clear.
     - A given real world entity - e.g. a genetic variant - may have many business
-      identifiers defined by different systems, which can be captured in the "identifiers"
+      identifiers defined by different systems, which can be captured in the 'identifiers'
       property to indicate that they represent the same thing.
     - Unprefixed accessions are also permitted. Profiles may require URIs or CURIEs
       where appropriate.
@@ -535,11 +535,11 @@ slots:
     comments:
     - e.g. In the context of a Statement object, this attribute may be used to indicate
       entities/concepts it is about, in lieu of providing a more precise description
-      of what the Statement asserts to be true using subject, predicate, object, and
-      qualifier properties. e.g. the Statement that "BRCA2 c.8023A>G is pathogenic
+      of what the Statement asserts to be true using 'subject', 'predicate', 'object',
+      and 'qualifier' properties. e.g. the Statement that "BRCA2 c.8023A>G is pathogenic
       for Breast Cancer" might be annotated to be about the variant 'BRCA2 c.8023A>G',
       and the disease 'Breast Cancer'.
-    - Use an Entity if the Information Entity describes a specific entity in the dataset,
+    - Use an Entity if the InformationEntity describes a specific entity in the dataset,
       or a Coding object if it describes a concept from a terminology or code system.
     from_schema: https://w3id.org/sepio-model
     status: Draft
@@ -559,10 +559,10 @@ slots:
   informationEntity__contributions:
     name: informationEntity__contributions
     description: Specific actions taken by an Agent toward the creation, modification,
-      validation, or deprecation of an Information Entity.
+      validation, or deprecation of an InformationEntity.
     comments:
     - This attribute holds one or more Contribution objects, which provide structured
-      descriptions of a contribution made to the Information Entity by a particular
+      descriptions of a contribution made to the InformationEntity by a particular
       agent.
     from_schema: https://w3id.org/sepio-model
     status: Draft
@@ -576,8 +576,8 @@ slots:
     multivalued: true
   informationEntity__date_authored:
     name: informationEntity__date_authored
-    description: Indicates when the information content expressed in the Information
-      Entity was generated.
+    description: Indicates when the information content expressed in the InformationEntity
+      was generated.
     comments:
     - The term 'authored' as used in the model refers to the generation of 'information
       content' in the abstract  sense, as opposed to a concrete encoding of this information
@@ -585,7 +585,7 @@ slots:
       when the information content expressed in the Statement was first generated
       by an agent.  Information about when a particular concrete encoding of this
       information was created (e.g. as a row in a table, or an object in a json document)
-      would live in date_record_serialized on the RecordMetadata object describing
+      would live in RecordMetadata.date_record_serialized on the object describing
       that serialization.
     - 'Use the most precise known value: datetime for a date and time, date for a
       complete calendar date, or PartialDate for a known year or year and month. Do
@@ -609,7 +609,7 @@ slots:
   informationEntity__specified_by:
     name: informationEntity__specified_by
     description: A Method specifying all or part of the process that led to creation
-      of the Information Entity.
+      of the InformationEntity.
     comments:
     - Examples - an experimental protocol or data analysis specification that describe
       how data were generated, or an evidence interpretation guideline that describes
@@ -631,11 +631,11 @@ slots:
   informationEntity__supporting_methods:
     name: informationEntity__supporting_methods
     description: A Method specifying a procedure that was executed to directly or
-      indirectly support creation of the Information Entity.
+      indirectly support creation of the InformationEntity.
     comments:
-    - These may include methods that directly produced the Information Entity, or
-      upstream/accessory methods that indirectly support its creation, such as methods
-      used to produce data interpreted as evidence to generate a Statement.
+    - These may include methods that directly produced the InformationEntity, or upstream/accessory
+      methods that indirectly support its creation, such as methods used to produce
+      data interpreted as evidence to generate a Statement.
     - This attribute references specific Method objects, rather than the types of
       methods used (supporting_method_types) or the actual executions of methods (Activity
       objects).
@@ -652,13 +652,12 @@ slots:
   informationEntity__supporting_method_types:
     name: informationEntity__supporting_method_types
     description: Types of methodological approaches that were executed to directly
-      or indirectly support creation of the Information Entity.
+      or indirectly support creation of the InformationEntity.
     comments:
-    - This field captures terms representing TYPES of methods applied, vs the 'specified_by'
-      or 'supporting_methods' attributes which reference specific Method objects.
-      These may include types of methods that directly produced the Information Entity,
-      or upstream/accessory methods that indirectly support creation of the Information
-      Entity.
+    - This field captures terms representing TYPES of methods applied, vs the specified_by
+      or supporting_methods attributes which reference specific Method objects. These
+      may include types of methods that directly produced the InformationEntity, or
+      upstream/accessory methods that indirectly support creation of the InformationEntity.
     - Implementers should define a relevant source or set of method type codes/terms
       to use here, based on the needs of the domain or application.
     from_schema: https://w3id.org/sepio-model
@@ -675,8 +674,8 @@ slots:
     inlined_as_list: true
   informationEntity__derived_from:
     name: informationEntity__derived_from
-    description: Another Information Entity from which this Information Entity is
-      derived, in whole or in part.
+    description: Another InformationEntity from which this InformationEntity is derived,
+      in whole or in part.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:derived_from
@@ -690,13 +689,13 @@ slots:
   informationEntity__reported_in:
     name: informationEntity__reported_in
     description: A DataSource (e.g. a Document, DataSet, or InformationResource) in
-      which the information represented by the Information Entity is reported.
+      which the information represented by the InformationEntity is reported.
     comments:
     - This attribute identifies where information is reported, regardless of whether
       information from that source was retrieved or curated and used in creating or
-      assessing the Information Entity. For example, a Statement may cite a publication
+      assessing the InformationEntity. For example, a Statement may cite a publication
       that expresses the same claim, even if it was not used in generating the Statement.
-    - For a Data Item, this might be a publication with a table or figure that reports
+    - For a DataItem, this might be a publication with a table or figure that reports
       its value. Use this attribute for sources known to report the information itself,
       rather than sources that only report evidence for it.
     - Unlike 'sources' and the more specific evidence source properties, reported_in
@@ -716,22 +715,22 @@ slots:
   informationEntity__sources:
     name: informationEntity__sources
     description: A DataSource from which information was curated or retrieved and
-      used to obtain, generate, or assess the Information Entity.
+      used to obtain, generate, or assess the InformationEntity.
     comments:
     - This attribute may identify sources from which the information represented by
-      the Information Entity was obtained, or sources from which evidence used to
-      generate or assess that information was obtained.
-    - Use sources when information from the source was actually used to obtain, generate,
-      or assess the Information Entity, including when it is not known whether the
-      retrieved information was the information itself or evidence supporting it.
-      Use reported_in for sources known to report the information, without implying
+      the InformationEntity was obtained, or sources from which evidence used to generate
+      or assess that information was obtained.
+    - Use 'sources' when information from the source was actually used to obtain,
+      generate, or assess the InformationEntity, including when it is not known whether
+      the retrieved information was the information itself or evidence supporting
+      it. Use reported_in for sources known to report the information, without implying
       that they were used.
-    - For a Statement, use evidence_sources when it is known that a source provided
-      information used as evidence in generating or assessing the Statement.
+    - For a Statement, use Statement.evidence_sources when it is known that a source
+      provided information used as evidence in generating or assessing the Statement.
     - Use RecordMetadata.record_retrieval_sources for provenance of the retrieval
-      and transformation of particular concrete records of an Information Entity.
-      This is distinct from, and may complement, information-level provenance that
-      describes how the underlying information represented was generated.
+      and transformation of particular concrete records of an InformationEntity. This
+      is distinct from, and may complement, information-level provenance that describes
+      how the underlying information represented was generated.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:sources
@@ -777,25 +776,25 @@ slots:
   informationEntity__record_metadata:
     name: informationEntity__record_metadata
     description: Provenance, technical, or administrative metadata about the particular
-      concrete record representing the Information Entity in the current implementing
+      concrete record representing the InformationEntity in the current implementing
       system or dataset.
     comments:
     - This attribute describes the local serialization (the anchor record), rather
       than the abstract information content it conveys. It can capture how, when,
       and by whom the record was serialized, its format and location, its version
       and lifecycle status, and the provenance of its derivation from upstream records.
-    - For example, when ClinGen ingests a ClinVar classification and represents it
-      in its own system, record_metadata describes the ClinGen serialization. Use
-      source_record_metadata to describe the particular ClinVar record used to produce
-      it.
+    - For example, when ClinGen ingests a ClinVar variant classification statement
+      and represents it in its own system, record_metadata describes the ClinGen serialization.
+      Use source_record_metadata to describe the particular ClinVar record used to
+      produce it.
     - Information-level provenance describes the generation, assessment, and use of
       the underlying, enduring information. Retrieving and normalizing an existing
-      classification without generating a new claim is a record-level activity; evaluating
-      evidence to make a new classification is an information-level activity. A workflow
-      may involve both.
-    - Use record_retrieval_sources within the RecordMetadata object to describe the
-      actual retrieval path and associated metadata for the anchor record, including
-      upstream retrieval steps when known.
+      variant classification statement without generating a new claim is a record-level
+      activity; evaluating evidence to make a new classification statement is an information-level
+      activity. A workflow may involve both.
+    - Use RecordMetadata.record_retrieval_sources to describe the actual retrieval
+      path and associated metadata for the anchor record, including upstream retrieval
+      steps when known.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:record_metadata
@@ -812,7 +811,7 @@ slots:
     name: informationEntity__source_record_metadata
     description: Provenance, technical, or administrative metadata about upstream
       concrete records that were used in producing the local record representing the
-      Information Entity.
+      InformationEntity.
     comments:
     - Use this attribute to describe actual source records used in producing the anchor
       record and the information it reports, not merely other records known to convey
@@ -822,14 +821,14 @@ slots:
       from which the local representation was derived, including their identifiers,
       versions, serialization metadata, and administrative status where known.
     - This is a lightweight way to capture source record metadata without requiring
-      a full account of the retrieval and transformation process. Use record_identifier,
-      record_resource, and record_dataset to distinguish source records where possible.
-      For identifiers alone, use record_metadata.source_record_ids.
-    - When recording retrieval provenance, use record_metadata.record_retrieval_sources
-      and the source_records attributes of its RetrievalSource objects to associate
-      source record metadata with the resources and retrieval activities that supplied
-      it. Do not duplicate the same RecordMetadata in source_record_metadata if the
-      detailed retrieval structure already provides it.
+      a full account of the retrieval and transformation process. Use RecordMetadata.record_identifier,
+      RecordMetadata.record_resource, and RecordMetadata.record_dataset to distinguish
+      source records where possible. For identifiers alone, use RecordMetadata.source_record_ids.
+    - When recording retrieval provenance, use RecordMetadata.record_retrieval_sources
+      and RetrievalSource.source_records on the relevant objects to associate source
+      record metadata with the resources and retrieval activities that supplied it.
+      Do not duplicate the same RecordMetadata in source_record_metadata if the detailed
+      retrieval structure already provides it.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:source_record_metadata
@@ -981,8 +980,8 @@ slots:
     name: textPassage__text
     description: The sequence of characters that constitutes the TextPassage.
     comments:
-    - The text should reproduce the wording of the identified source rather than provide
-      a paraphrase or generated summary. Document any normalization of whitespace,
+    - The 'text' should reproduce the wording of the identified source rather than
+      provide a paraphrase or generated summary. Document any normalization of whitespace,
       line breaks, character encoding, or other processing that affects the representation
       of the source text.
     from_schema: https://w3id.org/sepio-model
@@ -1135,8 +1134,9 @@ slots:
       might have a 95% confidence interval between 0.42 and 0.55, with a p-value of
       0.001.
     - The DataItem used to represent a confidence interval will indicate what type
-      of interval is reported (e.g. '95% CI'), and will contain separate componentDataItems
-      representing the upper and lower bounds of the interval (e.g. '0.42' and '0.55').
+      of interval is reported (e.g. '95% CI'), and will contain separate DataItems
+      connected via component_data_item, representing the upper and lower bounds of
+      the interval (e.g. '0.42' and '0.55').
     from_schema: https://w3id.org/sepio-model
     status: Informative
     slot_uri: sepio-model:confidence_interval
@@ -1471,7 +1471,7 @@ slots:
     name: contribution__contributor
     description: The Agent that made the contribution.
     comments:
-    - Note that this must be a single agent (which can be a Person, or an Organization).  If
+    - Note that this must be a single agent (which can be a person, or an organization).  If
       multiple Agents contributed to an entity, a separate Contribution instance MUST
       be created for each.
     from_schema: https://w3id.org/sepio-model
@@ -1580,7 +1580,7 @@ slots:
     comments:
     - This attribute supports an alternate modeling pattern where the structured semantics
       of the possible fact asserted or evaluated by a Statement are encapsulated in
-      a separate 'Proposition' object. In such a case, the subject-predicate-object-qualifier
+      a separate Proposition object. In such a case, the subject-predicate-object-qualifier
       properties on the Statement are not utilized. A given implementation should
       decide which pattern to follow and drop attributes not required for their approach.
     from_schema: https://w3id.org/sepio-model
@@ -1616,13 +1616,13 @@ slots:
     - range: Coding
   statement__predicate:
     name: statement__predicate
-    description: The relationship declared to hold between the subject and the object
+    description: The relationship declared to hold between the 'subject' and the 'object'
       of the Statement.
     comments:
     - When applied to represent a particular type of Statement (via 'Profiling'),
       implementers can define a value set of predicates for the relationships relevant
       in the domain - ideally using terms from community ontologies or terminologies.
-      For example, in a  'Variant Pathogenicity Statement' Profile, the predicate
+      For example, in a  'Variant Pathogenicity Statement' Profile, the 'predicate'
       value set might include terms from the GENO ontology defining  'pathogenic for
       condition', 'benign for condition', and 'uncertain significance for condition'
       relationships (GENO:0000840, GENO:0000843, GENO:0000845).
@@ -1640,11 +1640,11 @@ slots:
     inlined_as_list: true
   statement__object:
     name: statement__object
-    description: An Entity or concept that is related to the subject of a Statement
-      via its predicate.
+    description: An Entity or concept that is related to the 'subject' of a Statement
+      via its 'predicate'.
     comments:
-    - The object of a Statement can be any Entity or concept that is related to the
-      subject, e.g. for Genetic Variation subjects the object is often a disease,
+    - The 'object' of a Statement can be any Entity or concept that is related to
+      the 'subject', e.g. for Genetic Variation subjects the object is often a disease,
       drug, gene, molecular consequence, functional impact on gene or protein.
     - Use an Entity if the Statement describes a specific entity in the dataset, or
       a Coding object if it describes a concept from a terminology or code system.
@@ -1669,7 +1669,7 @@ slots:
       of a Statement's core subject - predicate - object 'triple' - by providing additional
       detail, or constraining the statement to apply in a particular context.
     comments:
-    - The qualifier attribute allows representation of more complex, n-ary statements
+    - The 'qualifier' attribute allows representation of more complex, n-ary statements
       that may not be accommodated by a simple subject-predicate-object (SPO) triple.
       For example, if an SPO triple asserts that 'Variant X' - predicts sensitivity
       to - 'Treatment Y', a qualifier can be used to indicate that this applies in
@@ -1679,14 +1679,14 @@ slots:
       information that quantifies the percentage of carriers in which the phenotype
       is observed to manifest. Statement profiles may define more than one qualifier,
       as needed to capture different types of qualifying information.
-    - The SEPIO core model specifies use of a key-value 'Qualifier' object to capture
+    - The SEPIO core model specifies use of a key-value Qualifier object to capture
       the meaning and value of each type of qualifying information relevant for a
       given type of Statement. But in practice, profiles for specific Statement types
       may choose to define one or more specializations of the generic 'qualifier'
       property as named attributes. This makes the data more succinct and parsable,
       and allows specific constraints to be applied and validated for different qualifiers.
-      For example, a VariantPathogenicityStatement profile may define a named 'alleleOriginQualifier'
-      attribute that is required, and a named 'geneContextQualifier' attribute that
+      For example, a VariantPathogenicityStatement profile may define a named allele_origin_qualifier
+      attribute that is required, and a named gene_context_qualifier attribute that
       is optional - both of which conceptually specialize the core-im 'qualifier'
       property. Under this approach, the core 'qualifier' acts as a placeholder to
       seed such specializations, but is not used directly in Statement profiles.
@@ -1705,14 +1705,14 @@ slots:
   statement__negated:
     name: statement__negated
     description: A boolean flag set to 'true' to represent a negation of the proposition
-      expressed by the subject, predicate, object, and qualifier(s) of the Statement
-      (e.g. that "Variant X is NOT pathogenic for Disease Y")
+      expressed by the 'subject', 'predicate', 'object', and 'qualifier' values of
+      the Statement (e.g. that "Variant X is NOT pathogenic for Disease Y")
     comments:
     - Along with the 'subject', 'predicate', 'object', and 'qualifier' attributes,
       the 'negated' element contributes to the semantics of the possible fact that
       a Statement assesses or puts forth as true.
     - When proposition semantics are captured in a separate Proposition object, use
-      its negated attribute instead of this attribute on the Statement.
+      Proposition.negated instead of this attribute on the Statement.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:negated
@@ -1728,11 +1728,11 @@ slots:
     description: A term indicating whether the Statement supports, disputes, or remains
       neutral w.r.t. the validity of the Proposition it evaluates.
     comments:
-    - Statements may assess the validity of their Proposition using direction, strength,
-      and score. The direction indicates whether the assessment supports or disputes
+    - Statements may assess the validity of their Proposition using 'direction', 'strength',
+      and 'score'. The 'direction' indicates whether the assessment supports or disputes
       the Proposition, or explicitly yields neither support nor dispute. A neutral
       assessment may result from conflicting or insufficient evidence after evaluation.
-      Omission of direction means that the direction of the assessment has not been
+      Omission of 'direction' means that the direction of the assessment has not been
       reported.
     from_schema: https://w3id.org/sepio-model
     status: Draft
@@ -1774,8 +1774,8 @@ slots:
       necessarily equivalent. A profile should define the applicable vocabulary and
       how its values express strength in the context of the direction of assessment.
       A classification that also conveys direction or other semantics should only
-      be used when appropriate for the strength slot. Use a string for an agreed textual
-      value, or a Coding to capture a term and its code system where appropriate.
+      be used when appropriate for the 'strength' slot. Use a string for an agreed
+      textual value, or a Coding to capture a term and its code system where appropriate.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:strength
@@ -1827,9 +1827,9 @@ slots:
       and familiar in the target community of practice - and can be provided to report
       a statement's conclusion in user-friendly terms. For example, in a Statement
       assessing the proposition that "BRCA2 c.8023A>G is pathogenic for Breast Cancer",
-      and reporting a direction of 'supports' and strength of 'likely', the term  'likely
+      and reporting a 'direction' of 'supports' and 'strength' of 'likely', the term  'likely
       pathogenic' from the ACMG Variant Interpretation Guidelines would be used as
-      a subject classification.
+      the subject_classification.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:subject_classification
@@ -1871,7 +1871,7 @@ slots:
       and strength, where applicable, are based on interpreting one or more evidence
       items.
     comments:
-    - Evidence Lines result from the interpretation of one or more pieces of information
+    - EvidenceLines result from the interpretation of one or more pieces of information
       to build an argument for or against a particular Proposition. These arguments
       have direction (supports, disputes, or neutral) and strength (e.g. strong, moderate,
       weak) relative to the Proposition they are evaluated against. For example, ExAC
@@ -1879,9 +1879,9 @@ slots:
       different populations may be collectively assessed to provide an argument of
       'moderate' strength in 'support of' a proposition that the variant is pathogenic
       for breast cancer.
-    - Evidence Lines are useful in cases where a data provider wants to describe in
+    - EvidenceLines are useful in cases where a data provider wants to describe in
       detail how information was  assessed as evidence to generate and score different
-      arguments for or against a Statement's proposition. Evidence Lines can be omitted
+      arguments for or against a Statement's proposition. EvidenceLines can be omitted
       if such information is not available or needed.
     from_schema: https://w3id.org/sepio-model
     status: Draft
@@ -1923,8 +1923,8 @@ slots:
       used as evidence in generating or assessing the Statement.
     comments:
     - This is a shortcut property that directly links a Statement to sources of information
-      actually used as evidence in assessing its Proposition, without requiring Evidence
-      Lines or Evidence Items to be represented in the data.
+      actually used as evidence in assessing its Proposition, without requiring EvidenceLines
+      or EvidenceItems to be represented in the data.
     - Sources may provide evidence supporting or disputing the Proposition, or evidence
       evaluated as providing neither support nor dispute. Use reported_in for a source
       that merely reports the information expressed by the Statement. A source may
@@ -1984,17 +1984,17 @@ slots:
       expert interpretations of the primary study data (e.g. the interpretation of
       a blood cholesterol value of 250 mg/dL as being 'high', or a Polyphen functional
       impact score of 0.115 as being 'deleterious').
-    - The model specifies use of a key-value based 'DataItem' object to capture the
+    - The model specifies use of a key-value based DataItem object to capture the
       meaning and value of each type of data item captured in a given StudyResult.
       But in practice, profiles for specific StudyResult types may choose to define
-      one or more specializations of the generic 'data_items' property as named attributes.
+      one or more specializations of the generic data_items property as named attributes.
       This makes the data more succinct and parsable, and allows specific constraints
-      to be applied and validated for different data items. For example, a PopulaitonAlleleFrequencyStudyResult
-      profile may define a named 'focusAlleleFrequency' attribute that is required,
-      and a named 'focusAlleleCount' attribute that is optional - both of which conceptually
-      specialize the core-im 'data_items' property. Under this approach, the core
-      'data_items' acts as a placeholder to seed such specializations, but is not
-      used directly in StudyResult profiles.
+      to be applied and validated for different data items. For example, a PopulationAlleleFrequencyStudyResult
+      profile may define a named focus_allele_frequency attribute that is required,
+      and a named focus_allele_count attribute that is optional - both of which conceptually
+      specialize the core-im data_items property. Under this approach, the core data_items
+      acts as a placeholder to seed such specializations, but is not used directly
+      in StudyResult profiles.
     from_schema: https://w3id.org/sepio-model
     status: Informative
     slot_uri: sepio-model:data_items
@@ -2012,7 +2012,7 @@ slots:
       that data indicates a result to be high, normal, or low).
     comments:
     - This attribute allows basic interpretations / classifications to be included
-      in a Study Result, such as binning a data item or items as being in or out of
+      in a StudyResult, such as binning a data item or items as being in or out of
       some normal range.
     from_schema: https://w3id.org/sepio-model
     status: Informative
@@ -2046,16 +2046,16 @@ slots:
   studyResult__component_result:
     name: studyResult__component_result
     description: Another StudyResult comprised of data items about the same focus
-      as its parent Result, but based on a more narrowly scoped analysis of the foundational
-      data (e.g. an analysis based on data about a subset of the parent Result's full
-      study population).
+      as its parent StudyResult, but based on a more narrowly scoped analysis of the
+      foundational data (e.g. an analysis based on data about a subset of the parent
+      StudyResult's full study population).
     comments:
     - This attribute allows data creators to break down a StudyResult into finer-grained
       StudyResult instances with a narrower scope. For example, a StudyResult about
       the frequency of an allele in a global population of individuals can be broken
-      down into separate 'component' Results about distinct subpopulations of individuals
-      in the source data (e.g. frequency of the allele in Asian vs African subpopulations,
-      or male vs female subgroups).
+      down into separate 'component' StudyResults about distinct subpopulations of
+      individuals in the source data (e.g. frequency of the allele in Asian vs African
+      subpopulations, or male vs female subgroups).
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:component_result
@@ -2069,7 +2069,7 @@ slots:
   studyResult__study_group:
     name: studyResult__study_group
     description: A description of a specific group or population of subjects interrogated
-      in the ResearchStudy that produced the data captured in the StudyResult.
+      in the research study that produced the data captured in the StudyResult.
     comments:
     - For example, in a StudyResult holding allele frequency data, this attribute
       points to a StudyGroup object that describes characteristics of the population
@@ -2109,8 +2109,8 @@ slots:
     inlined_as_list: true
   evidenceLine__target_proposition:
     name: evidenceLine__target_proposition
-    description: The possible fact against which evidence items contained in an Evidence
-      Line were collectively evaluated, in determining the overall strength and direction
+    description: The possible fact against which evidence items contained in an EvidenceLine
+      were collectively evaluated, in determining the overall strength and direction
       of support they provide. For example, in an ACMG Guideline-based assessment
       of variant pathogenicity, the support provided by distinct lines of evidence
       are assessed against a target proposition that some variant is pathogenic for
@@ -2138,9 +2138,9 @@ slots:
   evidenceLine__has_evidence_items:
     name: evidenceLine__has_evidence_items
     description: An EvidenceItem that was evaluated as evidence in building the argument
-      represented by the Evidence Line.
+      represented by the EvidenceLine.
     comments:
-    - A given Evidence Line may include one or many evidence items. These are collectively
+    - A given EvidenceLine may include one or many evidence items. These are collectively
       assessed and assigned direction and, where applicable, strength as a single
       argument with respect to a target Proposition.
     - Examples include a DataItem representing an experimental measurement or population
@@ -2162,9 +2162,8 @@ slots:
     multivalued: true
   evidenceLine__direction_of_evidence_provided:
     name: evidenceLine__direction_of_evidence_provided
-    description: The direction of the evidence-based assessment that the Evidence
-      Line provides with respect to its target Proposition (supports, disputes, or
-      neutral).
+    description: The direction of the evidence-based assessment that the EvidenceLine
+      provides with respect to its target Proposition (supports, disputes, or neutral).
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:direction_of_evidence_provided
@@ -2177,13 +2176,13 @@ slots:
     multivalued: false
   evidenceLine__strength_of_evidence_provided:
     name: evidenceLine__strength_of_evidence_provided
-    description: The strength of support that an Evidence Line is determined to provide
+    description: The strength of support that an EvidenceLine is determined to provide
       for or against its target Proposition, evaluated relative to the direction indicated
       by the direction_of_evidence_provided.
     comments:
     - Values of this attribute can be defined for a given profile based on domain/application
       needs, but should be framed in qualitative terms (e.g. 'strong', 'moderate',
-      'weak'). The 'score_of_evidence_provided' attribute can be used to report quantitative
+      'weak'). The score_of_evidence_provided attribute can be used to report quantitative
       assessments of evidence provided.
     - Different assessment frameworks use different qualitative scales, such as 'strong',
       'moderate', and 'supporting'; 'high', 'medium', and 'low'; classification terms
@@ -2192,8 +2191,9 @@ slots:
       necessarily equivalent. A profile should define the applicable vocabulary and
       how its values express strength in the context of the direction of assessment.
       A classification that also conveys direction or other semantics should only
-      be used when appropriate for the strength slot. Use a string for an agreed textual
-      value, or a Coding to capture a term and its code system where appropriate.
+      be used when appropriate for strength_of_evidence_provided. Use a string for
+      an agreed textual value, or a Coding to capture a term and its code system where
+      appropriate.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:strength_of_evidence_provided
@@ -2211,9 +2211,9 @@ slots:
     - range: Coding
   evidenceLine__score_of_evidence_provided:
     name: evidenceLine__score_of_evidence_provided
-    description: A quantitative score indicating the strength of support that an Evidence
-      Line is determined to provide for or against its target Proposition, evaluated
-      relative to the direction indicated by the direction_of_evidence_provided value.
+    description: A quantitative score indicating the strength of support that an EvidenceLine
+      is determined to provide for or against its target Proposition, evaluated relative
+      to the direction indicated by the direction_of_evidence_provided value.
     comments:
     - A given profile or implementation can define a scoring scale and rules that
       meet the needs of their domain or application.
@@ -2230,14 +2230,14 @@ slots:
   evidenceLine__evidence_item_sources:
     name: evidenceLine__evidence_item_sources
     description: A DataSource from which information was curated or retrieved and
-      evaluated as evidence in building the Evidence Line.
+      evaluated as evidence in building the EvidenceLine.
     comments:
-    - This is a shortcut relation that directly links an Evidence Line to sources
-      of its evidence items, without having to represent those evidence items directly.
+    - This is a shortcut relation that directly links an EvidenceLine to sources of
+      its evidence items, without having to represent those evidence items directly.
     - A source referenced here provided information actually evaluated in constructing
-      the Evidence Line. Merely reporting an evidence item, without being used as
-      a source of that item for this Evidence Line, does not warrant a reference in
-      this property.
+      the EvidenceLine. Merely reporting an evidence item, without being used as a
+      source of that item for this EvidenceLine, does not warrant a reference in this
+      property.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:evidence_item_sources
@@ -2267,9 +2267,9 @@ slots:
     description: The Entity or concept about which the Proposition is made.
     comments:
     - While the Core Information Model is domain-agnostic, and supports Propositions
-      about any type of Entity, for most VA use cases, the subject will be  some type
-      of genetic variation. But data creators may want to make statements about other
-      entities or concepts that represent evidence for a statement about variation
+      about any type of Entity, for most VA use cases, the 'subject' will be some
+      type of genetic variation. But data creators may want to make statements about
+      other entities or concepts that represent evidence for a statement about variation
       (e.g. a statement that a gene is valid for some disease is one type of evidence
       that may support the pathogenicity of a variant that affects that gene).
     - Use an Entity if the Proposition describes a specific entity in the dataset,
@@ -2291,13 +2291,13 @@ slots:
     - range: Coding
   proposition__predicate:
     name: proposition__predicate
-    description: The relationship declared to hold between the subject and the object
+    description: The relationship declared to hold between the 'subject' and the 'object'
       of the Proposition.
     comments:
     - When applied to represent a particular type of Proposition (via 'Profiling'),
       implementers can define a value set of predicates for the relationships relevant
       in the domain - ideally using terms from community ontologies or terminologies.
-      For example, in a  'Variant Pathogenicity Statement' Profile, the predicate
+      For example, in a  'Variant Pathogenicity Statement' Profile, the 'predicate'
       value set might include terms from the GENO ontology defining  'pathogenic for
       condition', 'benign for condition', and 'uncertain significance for condition'
       relationships (GENO:0000840, GENO:0000843, GENO:0000845).
@@ -2315,12 +2315,12 @@ slots:
     inlined_as_list: true
   proposition__object:
     name: proposition__object
-    description: An Entity or concept that is related to the subject of a Proposition
-      via its predicate.
+    description: An Entity or concept that is related to the 'subject' of a Proposition
+      via its 'predicate'.
     comments:
-    - The object of a Proposition can be any Entity or concept that is related to
-      the subject, e.g. for Genetic Variation subjects this is often a disease, drug,
-      gene, molecular consequence, functional impact on gene or protein.
+    - The 'object' of a Proposition can be any Entity or concept that is related to
+      the 'subject', e.g. for Genetic Variation subjects this is often a disease,
+      drug, gene, molecular consequence, functional impact on gene or protein.
     - Use an Entity if the Proposition describes a specific entity in the dataset,
       or a Coding object if it describes a concept from a terminology or code system.
     from_schema: https://w3id.org/sepio-model
@@ -2344,7 +2344,7 @@ slots:
       of a Proposition's core subject - predicate - object 'triple' - by providing
       additional detail, or constraining the statement to apply in a particular context.
     comments:
-    - The qualifier attribute allows representation of more complex, n-ary propositions
+    - The 'qualifier' attribute allows representation of more complex, n-ary propositions
       that may not be accommodated by a simple subject-predicate-object (SPO) triple.
       For example, if a triple asserts that 'Variant X' - predicts sensitivity to
       - 'Treatment Y', a qualifier can be used to indicate that this applies in the
@@ -2354,14 +2354,14 @@ slots:
       information that quantifies the percentage of carriers in which the phenotype
       is observed to manifest. Profiles of specific proposition types may define more
       than one qualifier, as needed to capture different types of qualifying information.
-    - The SEPIO core model specifies use of a key-value 'Qualifier' object to capture
+    - The SEPIO core model specifies use of a key-value Qualifier object to capture
       the meaning and value of each type of qualifying information relevant for a
       given type of Statement. But in practice, profiles for specific Proposition
       types may choose to define one or more specializations of the generic 'qualifier'
       property as named attributes. This makes the data more succinct and parsable,
       and allows specific constraints to be applied and validated for different qualifiers.
-      For example, a VariantPathogenicityStatement profile may define a named 'alleleOriginQualifier'
-      attribute that is required, and a named 'geneContextQualifier' attribute that
+      For example, a VariantPathogenicityStatement profile may define a named allele_origin_qualifier
+      attribute that is required, and a named gene_context_qualifier attribute that
       is optional - both of which conceptually specialize the core-im 'qualifier'
       property. Under this approach, the core 'qualifier' acts as a placeholder to
       seed such specializations, but is not used directly in profiles.
@@ -2380,8 +2380,8 @@ slots:
   proposition__negated:
     name: proposition__negated
     description: A boolean flag set to 'true' to represent a negation of the proposition
-      expressed by the subject, predicate, object, and qualifier(s) (e.g. that "Variant
-      X is NOT pathogenic for Disease Y")
+      expressed by the 'subject', 'predicate', 'object', and 'qualifier' values (e.g.
+      that "Variant X is NOT pathogenic for Disease Y")
     comments:
     - Along with the 'subject', 'predicate', 'object', and 'qualifier' attributes,
       the 'negated' element contributes to the semantics of the possible fact that
@@ -2497,11 +2497,11 @@ slots:
   qualifier__name:
     name: qualifier__name
     description: A descriptive name that describes the type of information captured
-      in the Qualifier value.
+      in Qualifier.value.
     comments:
     - Recommended convention is to treat this like the name of an attribute in the
-      model - use snake case syntax, and append 'Qualifier' to the end of the name.
-      e.g. 'diseaseContextQualifier', or 'alleleOriginQualifier'.
+      model - use snake case syntax, and append '_qualifier' to the end of the name.
+      e.g. 'disease_context_qualifier', or 'allele_origin_qualifier'.
     from_schema: https://w3id.org/sepio-model
     status: Informative
     slot_uri: sepio-model:name
@@ -2737,10 +2737,10 @@ slots:
     description: Text occurring immediately before the passage in the source, which
       may help locate it.
     comments:
-    - The prefix and suffix slots capture text immediately adjacent to the passage,
-      helping distinguish repeated occurrences of the same character sequence. They
-      are intended to align with the contextual matching approach of the W3C Text
-      Quote Selector.
+    - The prefix_text and suffix_text slots capture text immediately adjacent to the
+      passage, helping distinguish repeated occurrences of the same character sequence.
+      They are intended to align with the contextual matching approach of the W3C
+      Text Quote Selector.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:prefix_text
@@ -2787,9 +2787,9 @@ slots:
     description: The native identifier of the described record in the system or dataset
       that maintains it.
     comments:
-    - This is distinct from the logical id of the InformationEntity in the implementing
+    - This is distinct from the logical 'id' of the InformationEntity in the implementing
       system. A native identifier may be useful for the anchor record when it differs
-      from that logical id, and is particularly useful for identifying an upstream
+      from that logical 'id', and is particularly useful for identifying an upstream
       source record.
     - A native identifier may persist across versions and serializations and need
       not uniquely identify the concrete representation or the RecordMetadata object.
@@ -2904,10 +2904,9 @@ slots:
       available or presented.
     comments:
     - These URLs concern the described record (e.g. for a ClinVar RCV web page for
-      a record of a Variant Pathogenicity Statement), rather than general entry points
-      for the InformationResource or the particular access URL used in a retrieval
-      activity. Prefer URLs that identify the relevant version or representation when
-      available.
+      a variant classification statement), rather than general entry points for the
+      InformationResource or the particular access URL used in a retrieval activity.
+      Prefer URLs that identify the relevant version or representation when available.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:record_urls
@@ -3127,8 +3126,8 @@ slots:
       are known.
     - The retrieval context is relative to the described record (typically the anchor
       record). A single RetrievalSource may identify a direct ingest source. Additional
-      RetrievalSource objects can  be created to describe known upstream sources without,
-      and  the order in which records were retrieved form them (using immediate_upstream_resource).
+      RetrievalSource objects can be created to describe known upstream sources, with
+      or without specifying their order (using RetrievalSource.immediate_upstream_resource).
     - RetrievalSource objects may be reused across records if the complete retrieval
       context they describe applies to each record. A shared resource alone is not
       sufficient to establish that retrieval contexts are the same.
@@ -3391,9 +3390,9 @@ slots:
       context described by this RetrievalSource.
     comments:
     - Reference the resource generally or a particular version or release when known.
-      Use the InformationResource's logical id to identify the intended instance unambiguously.
-      The resource_id of an InformationResource, such as an InfoRes identifier, may
-      remain the same across its versions or releases.
+      Use the InformationResource's logical 'id' to identify the intended instance
+      unambiguously. The resource_id of an InformationResource, such as an InfoRes
+      identifier, may remain the same across its versions or releases.
     - This is distinct from record_resource on RecordMetadata, which identifies the
       resource in which the record described by that RecordMetadata is maintained
       or made available.
@@ -3462,11 +3461,11 @@ slots:
       resource-level sourcing relationships.
     - To reconstruct a linear retrieval chain, start at a RetrievalSource marked as
       a direct ingest source and find the RetrievalSource in the same described record's
-      record_retrieval_sources collection whose source_resource matches the immediate_upstream_resource.
-      Repeat for each known step. For example, if a local system imports a claim through
-      an aggregator that obtained it from ClinVar, the aggregator's RetrievalSource
-      can identify ClinVar as its immediate upstream resource, with a separate RetrievalSource
-      object describing ClinVar.
+      RecordMetadata.record_retrieval_sources collection whose source_resource matches
+      the immediate_upstream_resource. Repeat for each known step. For example, if
+      a local system imports a claim through an aggregator that obtained it from ClinVar,
+      the aggregator's RetrievalSource can identify ClinVar as its immediate upstream
+      resource, with a separate RetrievalSource object describing ClinVar.
     - This single-valued attribute supports linear chains and identification of one
       known immediate upstream resource. It cannot fully express multiple upstream
       inputs to a single step or disambiguate repeated occurrences of the same resource
@@ -3510,14 +3509,14 @@ slots:
       including native identifiers, versions, format, and other record-level metadata.
       If multiple records from the same retrieval context supplied inputs, they may
       be captured together here.
-    - Use record_resource and record_dataset on a source RecordMetadata object when
-      needed to distinguish its context; avoid repeating source_resource and source_dataset
-      when the context is already unambiguous. Do not duplicate these source records
-      in InformationEntity.source_record_metadata simply because their metadata is
-      available through the retrieval structure.
-    - It is not necessary to populate record_retrieval_sources recursively on source
-      records to construct a retrieval chain. Use the flat collection on the described
-      record and immediate_upstream_resource for that purpose.
+    - Use RecordMetadata.record_resource and RecordMetadata.record_dataset for a source
+      record when needed to distinguish its context; avoid repeating source_resource
+      and source_dataset when the context is already unambiguous. Do not duplicate
+      these source records in InformationEntity.source_record_metadata simply because
+      their metadata is available through the retrieval structure.
+    - It is not necessary to populate RecordMetadata.record_retrieval_sources recursively
+      on source records to construct a retrieval chain. Use the flat collection on
+      the described record and immediate_upstream_resource for that purpose.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:source_records
@@ -3649,7 +3648,7 @@ slots:
     name: characteristic__values
     description: The specific value or values of the indicated trait or role that
       define a criterion for group membership (e.g. east Asian, female, adolescent,
-      cancer). The value_operator specifies how the values are interpreted, including
+      cancer). The value_operator specifies how the 'values' are interpreted, including
       values that must be absent.
     comments:
     - Select the value type appropriate to the characteristic, such as a Coding for
@@ -3677,7 +3676,7 @@ slots:
     - range: boolean
   characteristic__value_operator:
     name: characteristic__value_operator
-    description: A logical operator defining how the listed Characteristic values
+    description: A logical operator defining how the listed Characteristic.values
       are interpreted as a criterion for StudyGroup membership.
     comments:
     - 'AND requires all listed values to be present among the characteristics of a
@@ -3806,7 +3805,7 @@ slots:
     - Multiple objects representing different versions or releases of the same resource
       must have distinct logical identifiers within the implementing system, even
       though they share a resource_id. An external identifier may be reused as the
-      logical id only if it satisfies the local uniqueness requirements.
+      logical 'id' only if it satisfies the local uniqueness requirements.
     from_schema: https://w3id.org/sepio-framework/sepio-linkml
     is_a: entity__id
     domain: InformationResource
@@ -3880,8 +3879,8 @@ classes:
     title: Entity
     comments:
     - Entity is the root class of the 'gks-common' core information model. All common
-      classes that have ids and other general metadata like label,  description, type,
-      or extensions descend from this class and inherit its attributes.
+      classes that have an 'id' and other general metadata like 'label', 'description',
+      'type', or 'extensions' descend from this class and inherit its attributes.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slots:
@@ -3901,12 +3900,12 @@ classes:
           reference one object from another.
         comments:
         - Note that it is common for implementers to create their own internal logical
-          ids - typically a serially or randomly generated value like a UUID that
-          is assigned to the data object as it is created in a system. But an implementer
-          may choose to reuse an existing, globally unique id from an external system
-          or authority for this purpose (e.g. an HGNC id for a Gene object) - as long
-          as it is unique within the implementing system, and can be used to reference
-          the identified object in this context.
+          'id' values - typically a serially or randomly generated value like a UUID
+          that is assigned to the data object as it is created in a system. But an
+          implementer may choose to reuse an existing, globally unique id from an
+          external system or authority for this purpose (e.g. an HGNC identifier for
+          a gene object) - as long as it is unique within the implementing system,
+          and can be used to reference the identified object in this context.
         status: Draft
         identifier: true
         range: string
@@ -3922,7 +3921,7 @@ classes:
         - Preferred values for this attribute are CURIEs or URIs - so the system that
           provisioned the identifier is clear.
         - A given real world entity - e.g. a genetic variant - may have many business
-          identifiers defined by different systems, which can be captured in the "identifiers"
+          identifiers defined by different systems, which can be captured in the 'identifiers'
           property to indicate that they represent the same thing.
         - Unprefixed accessions are also permitted. Profiles may require URIs or CURIEs
           where appropriate.
@@ -4052,11 +4051,11 @@ classes:
       artifacts like books, web pages, data tables, or photographs.
     title: Information Entity
     comments:
-    - As abstract, non-physical entities, Information Entities represent information
+    - As abstract, non-physical entities, InformationEntities represent information
       independent of any specific language, format, or physical/digital medium. They
       can be simultaneously concretized in many distinct physical artifacts (e.g.
       all physical copies of the first edition of "War and Peace" carry the same information
-      content, and thus concretize the same Information Entity).
+      content, and thus concretize the same InformationEntity).
     from_schema: https://w3id.org/sepio-model
     status: Draft
     is_a: Entity
@@ -4088,11 +4087,11 @@ classes:
         comments:
         - e.g. In the context of a Statement object, this attribute may be used to
           indicate entities/concepts it is about, in lieu of providing a more precise
-          description of what the Statement asserts to be true using subject, predicate,
-          object, and qualifier properties. e.g. the Statement that "BRCA2 c.8023A>G
+          description of what the Statement asserts to be true using 'subject', 'predicate',
+          'object', and 'qualifier' properties. e.g. the Statement that "BRCA2 c.8023A>G
           is pathogenic for Breast Cancer" might be annotated to be about the variant
           'BRCA2 c.8023A>G', and the disease 'Breast Cancer'.
-        - Use an Entity if the Information Entity describes a specific entity in the
+        - Use an Entity if the InformationEntity describes a specific entity in the
           dataset, or a Coding object if it describes a concept from a terminology
           or code system.
         status: Draft
@@ -4105,10 +4104,10 @@ classes:
       contributions:
         name: contributions
         description: Specific actions taken by an Agent toward the creation, modification,
-          validation, or deprecation of an Information Entity.
+          validation, or deprecation of an InformationEntity.
         comments:
         - This attribute holds one or more Contribution objects, which provide structured
-          descriptions of a contribution made to the Information Entity by a particular
+          descriptions of a contribution made to the InformationEntity by a particular
           agent.
         status: Draft
         range: Contribution
@@ -4116,8 +4115,8 @@ classes:
         multivalued: true
       date_authored:
         name: date_authored
-        description: Indicates when the information content expressed in the Information
-          Entity was generated.
+        description: Indicates when the information content expressed in the InformationEntity
+          was generated.
         comments:
         - The term 'authored' as used in the model refers to the generation of 'information
           content' in the abstract  sense, as opposed to a concrete encoding of this
@@ -4125,8 +4124,8 @@ classes:
           attribute captures when the information content expressed in the Statement
           was first generated by an agent.  Information about when a particular concrete
           encoding of this information was created (e.g. as a row in a table, or an
-          object in a json document) would live in date_record_serialized on the RecordMetadata
-          object describing that serialization.
+          object in a json document) would live in RecordMetadata.date_record_serialized
+          on the object describing that serialization.
         - 'Use the most precise known value: datetime for a date and time, date for
           a complete calendar date, or PartialDate for a known year or year and month.
           Do not invent missing date or time components.'
@@ -4141,7 +4140,7 @@ classes:
       specified_by:
         name: specified_by
         description: A Method specifying all or part of the process that led to creation
-          of the Information Entity.
+          of the InformationEntity.
         comments:
         - Examples - an experimental protocol or data analysis specification that
           describe how data were generated, or an evidence interpretation guideline
@@ -4158,9 +4157,9 @@ classes:
       supporting_methods:
         name: supporting_methods
         description: A Method specifying a procedure that was executed to directly
-          or indirectly support creation of the Information Entity.
+          or indirectly support creation of the InformationEntity.
         comments:
-        - These may include methods that directly produced the Information Entity,
+        - These may include methods that directly produced the InformationEntity,
           or upstream/accessory methods that indirectly support its creation, such
           as methods used to produce data interpreted as evidence to generate a Statement.
         - This attribute references specific Method objects, rather than the types
@@ -4173,13 +4172,12 @@ classes:
       supporting_method_types:
         name: supporting_method_types
         description: Types of methodological approaches that were executed to directly
-          or indirectly support creation of the Information Entity.
+          or indirectly support creation of the InformationEntity.
         comments:
         - This field captures terms representing TYPES of methods applied, vs the
-          'specified_by' or 'supporting_methods' attributes which reference specific
-          Method objects. These may include types of methods that directly produced
-          the Information Entity, or upstream/accessory methods that indirectly support
-          creation of the Information Entity.
+          specified_by or supporting_methods attributes which reference specific Method
+          objects. These may include types of methods that directly produced the InformationEntity,
+          or upstream/accessory methods that indirectly support creation of the InformationEntity.
         - Implementers should define a relevant source or set of method type codes/terms
           to use here, based on the needs of the domain or application.
         status: Draft
@@ -4188,8 +4186,8 @@ classes:
         multivalued: true
       derived_from:
         name: derived_from
-        description: Another Information Entity from which this Information Entity
-          is derived, in whole or in part.
+        description: Another InformationEntity from which this InformationEntity is
+          derived, in whole or in part.
         status: Draft
         range: InformationEntity
         required: false
@@ -4197,14 +4195,14 @@ classes:
       reported_in:
         name: reported_in
         description: A DataSource (e.g. a Document, DataSet, or InformationResource)
-          in which the information represented by the Information Entity is reported.
+          in which the information represented by the InformationEntity is reported.
         comments:
         - This attribute identifies where information is reported, regardless of whether
           information from that source was retrieved or curated and used in creating
-          or assessing the Information Entity. For example, a Statement may cite a
+          or assessing the InformationEntity. For example, a Statement may cite a
           publication that expresses the same claim, even if it was not used in generating
           the Statement.
-        - For a Data Item, this might be a publication with a table or figure that
+        - For a DataItem, this might be a publication with a table or figure that
           reports its value. Use this attribute for sources known to report the information
           itself, rather than sources that only report evidence for it.
         - Unlike 'sources' and the more specific evidence source properties, reported_in
@@ -4218,20 +4216,21 @@ classes:
       sources:
         name: sources
         description: A DataSource from which information was curated or retrieved
-          and used to obtain, generate, or assess the Information Entity.
+          and used to obtain, generate, or assess the InformationEntity.
         comments:
         - This attribute may identify sources from which the information represented
-          by the Information Entity was obtained, or sources from which evidence used
+          by the InformationEntity was obtained, or sources from which evidence used
           to generate or assess that information was obtained.
-        - Use sources when information from the source was actually used to obtain,
-          generate, or assess the Information Entity, including when it is not known
+        - Use 'sources' when information from the source was actually used to obtain,
+          generate, or assess the InformationEntity, including when it is not known
           whether the retrieved information was the information itself or evidence
           supporting it. Use reported_in for sources known to report the information,
           without implying that they were used.
-        - For a Statement, use evidence_sources when it is known that a source provided
-          information used as evidence in generating or assessing the Statement.
+        - For a Statement, use Statement.evidence_sources when it is known that a
+          source provided information used as evidence in generating or assessing
+          the Statement.
         - Use RecordMetadata.record_retrieval_sources for provenance of the retrieval
-          and transformation of particular concrete records of an Information Entity.
+          and transformation of particular concrete records of an InformationEntity.
           This is distinct from, and may complement, information-level provenance
           that describes how the underlying information represented was generated.
         status: Draft
@@ -4265,7 +4264,7 @@ classes:
       record_metadata:
         name: record_metadata
         description: Provenance, technical, or administrative metadata about the particular
-          concrete record representing the Information Entity in the current implementing
+          concrete record representing the InformationEntity in the current implementing
           system or dataset.
         comments:
         - This attribute describes the local serialization (the anchor record), rather
@@ -4273,18 +4272,18 @@ classes:
           and by whom the record was serialized, its format and location, its version
           and lifecycle status, and the provenance of its derivation from upstream
           records.
-        - For example, when ClinGen ingests a ClinVar classification and represents
-          it in its own system, record_metadata describes the ClinGen serialization.
-          Use source_record_metadata to describe the particular ClinVar record used
-          to produce it.
+        - For example, when ClinGen ingests a ClinVar variant classification statement
+          and represents it in its own system, record_metadata describes the ClinGen
+          serialization. Use source_record_metadata to describe the particular ClinVar
+          record used to produce it.
         - Information-level provenance describes the generation, assessment, and use
           of the underlying, enduring information. Retrieving and normalizing an existing
-          classification without generating a new claim is a record-level activity;
-          evaluating evidence to make a new classification is an information-level
-          activity. A workflow may involve both.
-        - Use record_retrieval_sources within the RecordMetadata object to describe
-          the actual retrieval path and associated metadata for the anchor record,
-          including upstream retrieval steps when known.
+          variant classification statement without generating a new claim is a record-level
+          activity; evaluating evidence to make a new classification statement is
+          an information-level activity. A workflow may involve both.
+        - Use RecordMetadata.record_retrieval_sources to describe the actual retrieval
+          path and associated metadata for the anchor record, including upstream retrieval
+          steps when known.
         status: Draft
         range: RecordMetadata
         required: false
@@ -4293,7 +4292,7 @@ classes:
         name: source_record_metadata
         description: Provenance, technical, or administrative metadata about upstream
           concrete records that were used in producing the local record representing
-          the Information Entity.
+          the InformationEntity.
         comments:
         - Use this attribute to describe actual source records used in producing the
           anchor record and the information it reports, not merely other records known
@@ -4305,11 +4304,11 @@ classes:
           identifiers, versions, serialization metadata, and administrative status
           where known.
         - This is a lightweight way to capture source record metadata without requiring
-          a full account of the retrieval and transformation process. Use record_identifier,
-          record_resource, and record_dataset to distinguish source records where
-          possible. For identifiers alone, use record_metadata.source_record_ids.
-        - When recording retrieval provenance, use record_metadata.record_retrieval_sources
-          and the source_records attributes of its RetrievalSource objects to associate
+          a full account of the retrieval and transformation process. Use RecordMetadata.record_identifier,
+          RecordMetadata.record_resource, and RecordMetadata.record_dataset to distinguish
+          source records where possible. For identifiers alone, use RecordMetadata.source_record_ids.
+        - When recording retrieval provenance, use RecordMetadata.record_retrieval_sources
+          and RetrievalSource.source_records on the relevant objects to associate
           source record metadata with the resources and retrieval activities that
           supplied it. Do not duplicate the same RecordMetadata in source_record_metadata
           if the detailed retrieval structure already provides it.
@@ -4485,7 +4484,7 @@ classes:
   TextPassage:
     name: TextPassage
     definition_uri: https://w3id.org/sepio-model/TextPassage
-    description: An Information Entity representing a bounded sequence of characters
+    description: An InformationEntity representing a bounded sequence of characters
       reproduced from the source text.
     title: Text Passage
     comments:
@@ -4580,10 +4579,10 @@ classes:
         name: text
         description: The sequence of characters that constitutes the TextPassage.
         comments:
-        - The text should reproduce the wording of the identified source rather than
-          provide a paraphrase or generated summary. Document any normalization of
-          whitespace, line breaks, character encoding, or other processing that affects
-          the representation of the source text.
+        - The 'text' should reproduce the wording of the identified source rather
+          than provide a paraphrase or generated summary. Document any normalization
+          of whitespace, line breaks, character encoding, or other processing that
+          affects the representation of the source text.
         status: Draft
         range: string
         required: true
@@ -4617,7 +4616,7 @@ classes:
   DataItem:
     name: DataItem
     definition_uri: https://w3id.org/sepio-model/DataItem
-    description: An Information Entity representing an individual piece of data, generated
+    description: An InformationEntity representing an individual piece of data, generated
       or acquired through methods which reliably produce truthful information about
       something.
     title: Data Item
@@ -4731,8 +4730,8 @@ classes:
           p-value of 0.001.
         - The DataItem used to represent a confidence interval will indicate what
           type of interval is reported (e.g. '95% CI'), and will contain separate
-          componentDataItems representing the upper and lower bounds of the interval
-          (e.g. '0.42' and '0.55').
+          DataItems connected via component_data_item, representing the upper and
+          lower bounds of the interval (e.g. '0.42' and '0.55').
         status: Informative
         range: DataItem
         required: false
@@ -4903,7 +4902,8 @@ classes:
         - Multiple objects representing different versions or releases of the same
           resource must have distinct logical identifiers within the implementing
           system, even though they share a resource_id. An external identifier may
-          be reused as the logical id only if it satisfies the local uniqueness requirements.
+          be reused as the logical 'id' only if it satisfies the local uniqueness
+          requirements.
         is_a: entity__id
       label:
         name: label
@@ -5101,8 +5101,8 @@ classes:
     name: Contribution
     definition_uri: https://w3id.org/sepio-model/Contribution
     description: An action or actions taken by a particular agent in the creation,
-      modification, assessment, or deprecation of some entity (e.g. a Statement, Evidence
-      Line, DataSet, Publication, etc.).
+      modification, assessment, or deprecation of some entity (e.g. a Statement, EvidenceLine,
+      DataSet, publication, etc.).
     title: Contribution
     comments:
     - Contributions are used to organize information about when, where, how (e.g.
@@ -5136,7 +5136,7 @@ classes:
         name: contributor
         description: The Agent that made the contribution.
         comments:
-        - Note that this must be a single agent (which can be a Person, or an Organization).  If
+        - Note that this must be a single agent (which can be a person, or an organization).  If
           multiple Agents contributed to an entity, a separate Contribution instance
           MUST be created for each.
         status: Draft
@@ -5314,7 +5314,7 @@ classes:
         comments:
         - This attribute supports an alternate modeling pattern where the structured
           semantics of the possible fact asserted or evaluated by a Statement are
-          encapsulated in a separate 'Proposition' object. In such a case, the subject-predicate-object-qualifier
+          encapsulated in a separate Proposition object. In such a case, the subject-predicate-object-qualifier
           properties on the Statement are not utilized. A given implementation should
           decide which pattern to follow and drop attributes not required for their
           approach.
@@ -5338,14 +5338,14 @@ classes:
         - range: Coding
       predicate:
         name: predicate
-        description: The relationship declared to hold between the subject and the
-          object of the Statement.
+        description: The relationship declared to hold between the 'subject' and the
+          'object' of the Statement.
         comments:
         - When applied to represent a particular type of Statement (via 'Profiling'),
           implementers can define a value set of predicates for the relationships
           relevant in the domain - ideally using terms from community ontologies or
           terminologies. For example, in a  'Variant Pathogenicity Statement' Profile,
-          the predicate value set might include terms from the GENO ontology defining  'pathogenic
+          the 'predicate' value set might include terms from the GENO ontology defining  'pathogenic
           for condition', 'benign for condition', and 'uncertain significance for
           condition' relationships (GENO:0000840, GENO:0000843, GENO:0000845).
         status: Draft
@@ -5354,12 +5354,13 @@ classes:
         multivalued: false
       object:
         name: object
-        description: An Entity or concept that is related to the subject of a Statement
-          via its predicate.
+        description: An Entity or concept that is related to the 'subject' of a Statement
+          via its 'predicate'.
         comments:
-        - The object of a Statement can be any Entity or concept that is related to
-          the subject, e.g. for Genetic Variation subjects the object is often a disease,
-          drug, gene, molecular consequence, functional impact on gene or protein.
+        - The 'object' of a Statement can be any Entity or concept that is related
+          to the 'subject', e.g. for Genetic Variation subjects the object is often
+          a disease, drug, gene, molecular consequence, functional impact on gene
+          or protein.
         - Use an Entity if the Statement describes a specific entity in the dataset,
           or a Coding object if it describes a concept from a terminology or code
           system.
@@ -5377,7 +5378,7 @@ classes:
           providing additional detail, or constraining the statement to apply in a
           particular context.
         comments:
-        - The qualifier attribute allows representation of more complex, n-ary statements
+        - The 'qualifier' attribute allows representation of more complex, n-ary statements
           that may not be accommodated by a simple subject-predicate-object (SPO)
           triple. For example, if an SPO triple asserts that 'Variant X' - predicts
           sensitivity to - 'Treatment Y', a qualifier can be used to indicate that
@@ -5388,15 +5389,15 @@ classes:
           the percentage of carriers in which the phenotype is observed to manifest.
           Statement profiles may define more than one qualifier, as needed to capture
           different types of qualifying information.
-        - The SEPIO core model specifies use of a key-value 'Qualifier' object to
-          capture the meaning and value of each type of qualifying information relevant
-          for a given type of Statement. But in practice, profiles for specific Statement
+        - The SEPIO core model specifies use of a key-value Qualifier object to capture
+          the meaning and value of each type of qualifying information relevant for
+          a given type of Statement. But in practice, profiles for specific Statement
           types may choose to define one or more specializations of the generic 'qualifier'
           property as named attributes. This makes the data more succinct and parsable,
           and allows specific constraints to be applied and validated for different
           qualifiers. For example, a VariantPathogenicityStatement profile may define
-          a named 'alleleOriginQualifier' attribute that is required, and a named
-          'geneContextQualifier' attribute that is optional - both of which conceptually
+          a named allele_origin_qualifier attribute that is required, and a named
+          gene_context_qualifier attribute that is optional - both of which conceptually
           specialize the core-im 'qualifier' property. Under this approach, the core
           'qualifier' acts as a placeholder to seed such specializations, but is not
           used directly in Statement profiles.
@@ -5407,14 +5408,14 @@ classes:
       negated:
         name: negated
         description: A boolean flag set to 'true' to represent a negation of the proposition
-          expressed by the subject, predicate, object, and qualifier(s) of the Statement
-          (e.g. that "Variant X is NOT pathogenic for Disease Y")
+          expressed by the 'subject', 'predicate', 'object', and 'qualifier' values
+          of the Statement (e.g. that "Variant X is NOT pathogenic for Disease Y")
         comments:
         - Along with the 'subject', 'predicate', 'object', and 'qualifier' attributes,
           the 'negated' element contributes to the semantics of the possible fact
           that a Statement assesses or puts forth as true.
         - When proposition semantics are captured in a separate Proposition object,
-          use its negated attribute instead of this attribute on the Statement.
+          use Proposition.negated instead of this attribute on the Statement.
         status: Draft
         range: boolean
         required: false
@@ -5424,12 +5425,12 @@ classes:
         description: A term indicating whether the Statement supports, disputes, or
           remains neutral w.r.t. the validity of the Proposition it evaluates.
         comments:
-        - Statements may assess the validity of their Proposition using direction,
-          strength, and score. The direction indicates whether the assessment supports
-          or disputes the Proposition, or explicitly yields neither support nor dispute.
-          A neutral assessment may result from conflicting or insufficient evidence
-          after evaluation. Omission of direction means that the direction of the
-          assessment has not been reported.
+        - Statements may assess the validity of their Proposition using 'direction',
+          'strength', and 'score'. The 'direction' indicates whether the assessment
+          supports or disputes the Proposition, or explicitly yields neither support
+          nor dispute. A neutral assessment may result from conflicting or insufficient
+          evidence after evaluation. Omission of 'direction' means that the direction
+          of the assessment has not been reported.
         status: Draft
         range: DirectionEnum
         required: false
@@ -5465,7 +5466,7 @@ classes:
           are not necessarily equivalent. A profile should define the applicable vocabulary
           and how its values express strength in the context of the direction of assessment.
           A classification that also conveys direction or other semantics should only
-          be used when appropriate for the strength slot. Use a string for an agreed
+          be used when appropriate for the 'strength' slot. Use a string for an agreed
           textual value, or a Coding to capture a term and its code system where appropriate.
         status: Draft
         range: Any
@@ -5505,9 +5506,9 @@ classes:
           and familiar in the target community of practice - and can be provided to
           report a statement's conclusion in user-friendly terms. For example, in
           a Statement assessing the proposition that "BRCA2 c.8023A>G is pathogenic
-          for Breast Cancer", and reporting a direction of 'supports' and strength
+          for Breast Cancer", and reporting a 'direction' of 'supports' and 'strength'
           of 'likely', the term  'likely pathogenic' from the ACMG Variant Interpretation
-          Guidelines would be used as a subject classification.
+          Guidelines would be used as the subject_classification.
         status: Draft
         range: Coding
         required: false
@@ -5533,7 +5534,7 @@ classes:
           Its direction and strength, where applicable, are based on interpreting
           one or more evidence items.
         comments:
-        - Evidence Lines result from the interpretation of one or more pieces of information
+        - EvidenceLines result from the interpretation of one or more pieces of information
           to build an argument for or against a particular Proposition. These arguments
           have direction (supports, disputes, or neutral) and strength (e.g. strong,
           moderate, weak) relative to the Proposition they are evaluated against.
@@ -5541,9 +5542,9 @@ classes:
           c.8023A>G variant in different populations may be collectively assessed
           to provide an argument of 'moderate' strength in 'support of' a proposition
           that the variant is pathogenic for breast cancer.
-        - Evidence Lines are useful in cases where a data provider wants to describe
+        - EvidenceLines are useful in cases where a data provider wants to describe
           in detail how information was  assessed as evidence to generate and score
-          different arguments for or against a Statement's proposition. Evidence Lines
+          different arguments for or against a Statement's proposition. EvidenceLines
           can be omitted if such information is not available or needed.
         status: Draft
         range: EvidenceLine
@@ -5575,7 +5576,7 @@ classes:
         comments:
         - This is a shortcut property that directly links a Statement to sources of
           information actually used as evidence in assessing its Proposition, without
-          requiring Evidence Lines or Evidence Items to be represented in the data.
+          requiring EvidenceLines or EvidenceItems to be represented in the data.
         - Sources may provide evidence supporting or disputing the Proposition, or
           evidence evaluated as providing neither support nor dispute. Use reported_in
           for a source that merely reports the information expressed by the Statement.
@@ -5684,16 +5685,16 @@ classes:
           qualitative expert interpretations of the primary study data (e.g. the interpretation
           of a blood cholesterol value of 250 mg/dL as being 'high', or a Polyphen
           functional impact score of 0.115 as being 'deleterious').
-        - The model specifies use of a key-value based 'DataItem' object to capture
+        - The model specifies use of a key-value based DataItem object to capture
           the meaning and value of each type of data item captured in a given StudyResult.
           But in practice, profiles for specific StudyResult types may choose to define
-          one or more specializations of the generic 'data_items' property as named
+          one or more specializations of the generic data_items property as named
           attributes. This makes the data more succinct and parsable, and allows specific
           constraints to be applied and validated for different data items. For example,
-          a PopulaitonAlleleFrequencyStudyResult profile may define a named 'focusAlleleFrequency'
-          attribute that is required, and a named 'focusAlleleCount' attribute that
-          is optional - both of which conceptually specialize the core-im 'data_items'
-          property. Under this approach, the core 'data_items' acts as a placeholder
+          a PopulationAlleleFrequencyStudyResult profile may define a named focus_allele_frequency
+          attribute that is required, and a named focus_allele_count attribute that
+          is optional - both of which conceptually specialize the core-im data_items
+          property. Under this approach, the core data_items acts as a placeholder
           to seed such specializations, but is not used directly in StudyResult profiles.
         status: Informative
         range: DataItem
@@ -5706,7 +5707,7 @@ classes:
           made (e.g. that data indicates a result to be high, normal, or low).
         comments:
         - This attribute allows basic interpretations / classifications to be included
-          in a Study Result, such as binning a data item or items as being in or out
+          in a StudyResult, such as binning a data item or items as being in or out
           of some normal range.
         status: Informative
         range: Coding
@@ -5728,14 +5729,14 @@ classes:
       component_result:
         name: component_result
         description: Another StudyResult comprised of data items about the same focus
-          as its parent Result, but based on a more narrowly scoped analysis of the
-          foundational data (e.g. an analysis based on data about a subset of the
-          parent Result's full study population).
+          as its parent StudyResult, but based on a more narrowly scoped analysis
+          of the foundational data (e.g. an analysis based on data about a subset
+          of the parent StudyResult's full study population).
         comments:
         - This attribute allows data creators to break down a StudyResult into finer-grained
           StudyResult instances with a narrower scope. For example, a StudyResult
           about the frequency of an allele in a global population of individuals can
-          be broken down into separate 'component' Results about distinct subpopulations
+          be broken down into separate 'component' StudyResults about distinct subpopulations
           of individuals in the source data (e.g. frequency of the allele in Asian
           vs African subpopulations, or male vs female subgroups).
         status: Draft
@@ -5745,7 +5746,7 @@ classes:
       study_group:
         name: study_group
         description: A description of a specific group or population of subjects interrogated
-          in the ResearchStudy that produced the data captured in the StudyResult.
+          in the research study that produced the data captured in the StudyResult.
         comments:
         - For example, in a StudyResult holding allele frequency data, this attribute
           points to a StudyGroup object that describes characteristics of the population
@@ -5763,7 +5764,7 @@ classes:
       for or against the target proposition.
     title: Evidence Line
     comments:
-    - Evidence Lines are used to capture various pieces of information (i.e. 'evidence
+    - EvidenceLines are used to capture various pieces of information (i.e. 'evidence
       items') that are assessed together as an argument for or against some 'target
       proposition' - and to report the direction (supports, disputes, or neutral)
       and strength (e.g. strong, moderate, weak) of the resulting assessment. For
@@ -5772,13 +5773,13 @@ classes:
       be collectively assessed to build an EvidenceLine making an argument of 'moderate'
       strength that 'supports' a target proposition that the variant is pathogenic
       for Breast Cancer.
-    - Evidence Lines are flexible with respect to the granularity of arguments they
+    - EvidenceLines are flexible with respect to the granularity of arguments they
       support, and the scope of evidence items they can collectively assess. Narrow
-      scoping will bucket available evidence into many, fine-grained Evidence Lines
+      scoping will bucket available evidence into many, fine-grained EvidenceLines
       that make the most atomic independently meaningful arguments possible. The ACMG
       Variant Pathogenicity Interpretation Guidelines are an example of a fairly fine-grained
       evidence interpretation framework. Broader scoping approaches may organize the
-      same available evidence into fewer Evidence Lines that build and assess less
+      same available evidence into fewer EvidenceLines that build and assess less
       atomic arguments based on a wider and more diverse set of evidence items.  For
       example, CIViC curators assess the strength and direction of evidence items
       at the level of *all information reported in a publication for a specific study*
@@ -5788,16 +5789,16 @@ classes:
     - This CIViC EID5682 record (https://civicdb.org/evidence/5682/summary) is a clear
       example of this - illustrating how ACMG-curated evidence assessed at a finer-grained
       level would lend itself to SEPIO representations that create a larger number
-      of more atomic Evidence Lines, as compared to how CIViC-curated evidence from
+      of more atomic EvidenceLines, as compared to how CIViC-curated evidence from
       the same source or publication would be represented. We see here that CIViC
       evidence assessments are performed at the level of all results reported in PMID:23143947
-      - which SEPIO would capture as a single Evidence Line that assigns a strength
+      - which SEPIO would capture as a single EvidenceLine that assigns a strength
       (level C) and direction (supports) to the collective argument made by this evidence.
       However, as detailed in the free-text summary of this EID, the more fine-grained
       ACMG framework breaks out and separately assesses two arguments here - one based
       on criterion PP1 (disease co-segregation evidence), and one based on criterion
       PP4 (highly specific gene-phenotype information) - which SEPIO would capture
-      as two distinct Evidence Lines.
+      as two distinct EvidenceLines.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     is_a: InformationEntity
@@ -5849,7 +5850,7 @@ classes:
       target_proposition:
         name: target_proposition
         description: The possible fact against which evidence items contained in an
-          Evidence Line were collectively evaluated, in determining the overall strength
+          EvidenceLine were collectively evaluated, in determining the overall strength
           and direction of support they provide. For example, in an ACMG Guideline-based
           assessment of variant pathogenicity, the support provided by distinct lines
           of evidence are assessed against a target proposition that some variant
@@ -5872,11 +5873,11 @@ classes:
       has_evidence_items:
         name: has_evidence_items
         description: An EvidenceItem that was evaluated as evidence in building the
-          argument represented by the Evidence Line.
+          argument represented by the EvidenceLine.
         comments:
-        - A given Evidence Line may include one or many evidence items. These are
-          collectively assessed and assigned direction and, where applicable, strength
-          as a single argument with respect to a target Proposition.
+        - A given EvidenceLine may include one or many evidence items. These are collectively
+          assessed and assigned direction and, where applicable, strength as a single
+          argument with respect to a target Proposition.
         - Examples include a DataItem representing an experimental measurement or
           population frequency, a StudyResult, a TextPassage, or a prior Statement.
           For example, a DataItem containing population frequency data about a variant
@@ -5890,22 +5891,22 @@ classes:
         multivalued: true
       direction_of_evidence_provided:
         name: direction_of_evidence_provided
-        description: The direction of the evidence-based assessment that the Evidence
-          Line provides with respect to its target Proposition (supports, disputes,
-          or neutral).
+        description: The direction of the evidence-based assessment that the EvidenceLine
+          provides with respect to its target Proposition (supports, disputes, or
+          neutral).
         status: Draft
         range: DirectionEnum
         required: false
         multivalued: false
       strength_of_evidence_provided:
         name: strength_of_evidence_provided
-        description: The strength of support that an Evidence Line is determined to
+        description: The strength of support that an EvidenceLine is determined to
           provide for or against its target Proposition, evaluated relative to the
           direction indicated by the direction_of_evidence_provided.
         comments:
         - Values of this attribute can be defined for a given profile based on domain/application
           needs, but should be framed in qualitative terms (e.g. 'strong', 'moderate',
-          'weak'). The 'score_of_evidence_provided' attribute can be used to report
+          'weak'). The score_of_evidence_provided attribute can be used to report
           quantitative assessments of evidence provided.
         - Different assessment frameworks use different qualitative scales, such as
           'strong', 'moderate', and 'supporting'; 'high', 'medium', and 'low'; classification
@@ -5914,8 +5915,9 @@ classes:
           are not necessarily equivalent. A profile should define the applicable vocabulary
           and how its values express strength in the context of the direction of assessment.
           A classification that also conveys direction or other semantics should only
-          be used when appropriate for the strength slot. Use a string for an agreed
-          textual value, or a Coding to capture a term and its code system where appropriate.
+          be used when appropriate for strength_of_evidence_provided. Use a string
+          for an agreed textual value, or a Coding to capture a term and its code
+          system where appropriate.
         status: Draft
         range: Any
         required: false
@@ -5926,7 +5928,7 @@ classes:
       score_of_evidence_provided:
         name: score_of_evidence_provided
         description: A quantitative score indicating the strength of support that
-          an Evidence Line is determined to provide for or against its target Proposition,
+          an EvidenceLine is determined to provide for or against its target Proposition,
           evaluated relative to the direction indicated by the direction_of_evidence_provided
           value.
         comments:
@@ -5939,14 +5941,14 @@ classes:
       evidence_item_sources:
         name: evidence_item_sources
         description: A DataSource from which information was curated or retrieved
-          and evaluated as evidence in building the Evidence Line.
+          and evaluated as evidence in building the EvidenceLine.
         comments:
-        - This is a shortcut relation that directly links an Evidence Line to sources
+        - This is a shortcut relation that directly links an EvidenceLine to sources
           of its evidence items, without having to represent those evidence items
           directly.
         - A source referenced here provided information actually evaluated in constructing
-          the Evidence Line. Merely reporting an evidence item, without being used
-          as a source of that item for this Evidence Line, does not warrant a reference
+          the EvidenceLine. Merely reporting an evidence item, without being used
+          as a source of that item for this EvidenceLine, does not warrant a reference
           in this property.
         status: Draft
         range: DataSource
@@ -5969,7 +5971,7 @@ classes:
       agent.
     - 'Propositions may be used in two contexts in this model: (1) in Statements to
       represent the possible fact that is put forth as true, or  that is subjected
-      to an assessment of the level of evidence supporting it; (2) in Evidence Lines
+      to an assessment of the level of evidence supporting it; (2) in EvidenceLines
       to represent the possible fact that an argument built from evidence items is
       evaluated against.'
     from_schema: https://w3id.org/sepio-model
@@ -6003,7 +6005,7 @@ classes:
         description: The Entity or concept about which the Proposition is made.
         comments:
         - While the Core Information Model is domain-agnostic, and supports Propositions
-          about any type of Entity, for most VA use cases, the subject will be  some
+          about any type of Entity, for most VA use cases, the 'subject' will be some
           type of genetic variation. But data creators may want to make statements
           about other entities or concepts that represent evidence for a statement
           about variation (e.g. a statement that a gene is valid for some disease
@@ -6021,14 +6023,14 @@ classes:
         - range: Coding
       predicate:
         name: predicate
-        description: The relationship declared to hold between the subject and the
-          object of the Proposition.
+        description: The relationship declared to hold between the 'subject' and the
+          'object' of the Proposition.
         comments:
         - When applied to represent a particular type of Proposition (via 'Profiling'),
           implementers can define a value set of predicates for the relationships
           relevant in the domain - ideally using terms from community ontologies or
           terminologies. For example, in a  'Variant Pathogenicity Statement' Profile,
-          the predicate value set might include terms from the GENO ontology defining  'pathogenic
+          the 'predicate' value set might include terms from the GENO ontology defining  'pathogenic
           for condition', 'benign for condition', and 'uncertain significance for
           condition' relationships (GENO:0000840, GENO:0000843, GENO:0000845).
         status: Draft
@@ -6037,11 +6039,11 @@ classes:
         multivalued: false
       object:
         name: object
-        description: An Entity or concept that is related to the subject of a Proposition
-          via its predicate.
+        description: An Entity or concept that is related to the 'subject' of a Proposition
+          via its 'predicate'.
         comments:
-        - The object of a Proposition can be any Entity or concept that is related
-          to the subject, e.g. for Genetic Variation subjects this is often a disease,
+        - The 'object' of a Proposition can be any Entity or concept that is related
+          to the 'subject', e.g. for Genetic Variation subjects this is often a disease,
           drug, gene, molecular consequence, functional impact on gene or protein.
         - Use an Entity if the Proposition describes a specific entity in the dataset,
           or a Coding object if it describes a concept from a terminology or code
@@ -6060,7 +6062,7 @@ classes:
           by providing additional detail, or constraining the statement to apply in
           a particular context.
         comments:
-        - The qualifier attribute allows representation of more complex, n-ary propositions
+        - The 'qualifier' attribute allows representation of more complex, n-ary propositions
           that may not be accommodated by a simple subject-predicate-object (SPO)
           triple. For example, if a triple asserts that 'Variant X' - predicts sensitivity
           to - 'Treatment Y', a qualifier can be used to indicate that this applies
@@ -6071,15 +6073,15 @@ classes:
           in which the phenotype is observed to manifest. Profiles of specific proposition
           types may define more than one qualifier, as needed to capture different
           types of qualifying information.
-        - The SEPIO core model specifies use of a key-value 'Qualifier' object to
-          capture the meaning and value of each type of qualifying information relevant
-          for a given type of Statement. But in practice, profiles for specific Proposition
+        - The SEPIO core model specifies use of a key-value Qualifier object to capture
+          the meaning and value of each type of qualifying information relevant for
+          a given type of Statement. But in practice, profiles for specific Proposition
           types may choose to define one or more specializations of the generic 'qualifier'
           property as named attributes. This makes the data more succinct and parsable,
           and allows specific constraints to be applied and validated for different
           qualifiers. For example, a VariantPathogenicityStatement profile may define
-          a named 'alleleOriginQualifier' attribute that is required, and a named
-          'geneContextQualifier' attribute that is optional - both of which conceptually
+          a named allele_origin_qualifier attribute that is required, and a named
+          gene_context_qualifier attribute that is optional - both of which conceptually
           specialize the core-im 'qualifier' property. Under this approach, the core
           'qualifier' acts as a placeholder to seed such specializations, but is not
           used directly in profiles.
@@ -6090,8 +6092,8 @@ classes:
       negated:
         name: negated
         description: A boolean flag set to 'true' to represent a negation of the proposition
-          expressed by the subject, predicate, object, and qualifier(s) (e.g. that
-          "Variant X is NOT pathogenic for Disease Y")
+          expressed by the 'subject', 'predicate', 'object', and 'qualifier' values
+          (e.g. that "Variant X is NOT pathogenic for Disease Y")
         comments:
         - Along with the 'subject', 'predicate', 'object', and 'qualifier' attributes,
           the 'negated' element contributes to the semantics of the possible fact
@@ -6111,7 +6113,7 @@ classes:
       research settings.
     title: Study Group
     comments:
-    - A Study Group may include all participants in a given study, or specific subsets
+    - A StudyGroup may include all participants in a given study, or specific subsets
       that are designated based on shared roles or characteristics.
     from_schema: https://w3id.org/sepio-model
     status: Draft
@@ -6174,13 +6176,13 @@ classes:
       terminology or code system.
     title: Coding
     comments:
-    - Either a code, label, or both must be provided.
+    - Either a 'code', 'label', or both must be provided.
     - Coding supports use of terms from ontologies/terminologies in a structured object
-      that reports id, label, and metadata about the system it came from.  This follows
-      the FHIR approach.  It is used in the model when implementers are free to create
-      their own value sets of terms which get reported within coding objects in SEPIO
-      data. Validation requires additional tooling - as constraints are not defined
-      in the schema itself.
+      that reports a 'code', 'label', and metadata about the system it came from.  This
+      follows the FHIR approach.  It is used in the model when implementers are free
+      to create their own value sets of terms which get reported within coding objects
+      in SEPIO data. Validation requires additional tooling - as constraints are not
+      defined in the schema itself.
     from_schema: https://w3id.org/sepio-model
     is_a: Utility
     slots:
@@ -6250,11 +6252,11 @@ classes:
       name:
         name: name
         description: A descriptive name that describes the type of information captured
-          in the Qualifier value.
+          in Qualifier.value.
         comments:
         - Recommended convention is to treat this like the name of an attribute in
-          the model - use snake case syntax, and append 'Qualifier' to the end of
-          the name. e.g. 'diseaseContextQualifier', or 'alleleOriginQualifier'.
+          the model - use snake case syntax, and append '_qualifier' to the end of
+          the name. e.g. 'disease_context_qualifier', or 'allele_origin_qualifier'.
         status: Informative
         range: string
         required: true
@@ -6296,7 +6298,7 @@ classes:
       ISCN for karyotypes, HLA nomenclature for HLA genes/alleles).
     title: Expression
     comments:
-    - Similar to the 'Coding' data type, which provides the same fields but for coded
+    - Similar to the Coding data type, which provides the same fields but for coded
       values, as opposed to human-readable names.
     from_schema: https://w3id.org/sepio-model
     is_a: Utility
@@ -6471,10 +6473,10 @@ classes:
         description: Text occurring immediately before the passage in the source,
           which may help locate it.
         comments:
-        - The prefix and suffix slots capture text immediately adjacent to the passage,
-          helping distinguish repeated occurrences of the same character sequence.
-          They are intended to align with the contextual matching approach of the
-          W3C Text Quote Selector.
+        - The prefix_text and suffix_text slots capture text immediately adjacent
+          to the passage, helping distinguish repeated occurrences of the same character
+          sequence. They are intended to align with the contextual matching approach
+          of the W3C Text Quote Selector.
         status: Draft
         range: string
         required: false
@@ -6498,12 +6500,12 @@ classes:
     title: Record Metadata
     comments:
     - SEPIO distinguishes an InformationEntity from its concrete representations.
-      An enduring information entity, such as a Statement as an Information Entity,
+      An enduring information entity, such as a Statement as an InformationEntity,
       represents abstracted information independently of a particular encoding in
       a serialized record. Such a Statement may be updated or represented in multiple
-      serializations over time. Each RecordMetadata object describes one such  concrete
+      serializations over time. Each RecordMetadata object describes one such concrete
       encoding - which may be text on a web page, an object in a JSON document, a
-      row in a  database - not describe the enduring information entity itself.
+      row in a database - not describe the enduring information entity itself.
     - 'For example, a ClinGen system may ingest a ClinVar variant classification statement,
       normalize identifiers, and serialize the result as a local record. Separate
       RecordMetadata objects describe the ClinGen anchor record and the particular
@@ -6561,9 +6563,9 @@ classes:
         description: The native identifier of the described record in the system or
           dataset that maintains it.
         comments:
-        - This is distinct from the logical id of the InformationEntity in the implementing
+        - This is distinct from the logical 'id' of the InformationEntity in the implementing
           system. A native identifier may be useful for the anchor record when it
-          differs from that logical id, and is particularly useful for identifying
+          differs from that logical 'id', and is particularly useful for identifying
           an upstream source record.
         - A native identifier may persist across versions and serializations and need
           not uniquely identify the concrete representation or the RecordMetadata
@@ -6640,10 +6642,10 @@ classes:
           available or presented.
         comments:
         - These URLs concern the described record (e.g. for a ClinVar RCV web page
-          for a record of a Variant Pathogenicity Statement), rather than general
-          entry points for the InformationResource or the particular access URL used
-          in a retrieval activity. Prefer URLs that identify the relevant version
-          or representation when available.
+          for a variant classification statement), rather than general entry points
+          for the InformationResource or the particular access URL used in a retrieval
+          activity. Prefer URLs that identify the relevant version or representation
+          when available.
         status: Draft
         range: uri
         required: false
@@ -6798,9 +6800,8 @@ classes:
           that they are known.
         - The retrieval context is relative to the described record (typically the
           anchor record). A single RetrievalSource may identify a direct ingest source.
-          Additional RetrievalSource objects can  be created to describe known upstream
-          sources without, and  the order in which records were retrieved form them
-          (using immediate_upstream_resource).
+          Additional RetrievalSource objects can be created to describe known upstream
+          sources, with or without specifying their order (using RetrievalSource.immediate_upstream_resource).
         - RetrievalSource objects may be reused across records if the complete retrieval
           context they describe applies to each record. A shared resource alone is
           not sufficient to establish that retrieval contexts are the same.
@@ -6822,9 +6823,9 @@ classes:
       historical status. These statuses concern the concrete representation, rather
       than an assessment of the scientific validity of its information content.
     - A RecordStatus object should convey meaningful status information through a
-      structured status value, a textual description, or both. Profiles may impose
-      further constraints on the required fields, status vocabularies, and allowed
-      transitions for their workflows.
+      structured record_status value, a textual 'description', or both. Profiles may
+      impose further constraints on the required fields, status vocabularies, and
+      allowed transitions for their workflows.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     is_a: Utility
@@ -7002,11 +7003,11 @@ classes:
       additional details for individual steps. The same flat collection of RetrievalSource
       objects supports each level of detail; the collection itself does not specify
       an order.
-    - An illustrative case is ClinGen importing and normalizing a ClinVar classification.
-      The local ClinGen record's RecordMetadata can reference a RetrievalSource identifying
-      ClinVar as the direct ingest source and, when known, describe the source dataset,
-      ClinVar source record, access URL, retrieval date, and retrieving agents and
-      methods.
+    - An illustrative case is ClinGen importing and normalizing a ClinVar variant
+      classification statement. The local ClinGen record's RecordMetadata can reference
+      a RetrievalSource identifying ClinVar as the direct ingest source and, when
+      known, describe the source dataset, ClinVar source record, access URL, retrieval
+      date, and retrieving agents and methods.
     - Where records share the same retrieval context, implementers may represent it
       once using a reusable RetrievalSource object and reference it from each relevant
       record. Reuse is appropriate only when all reported details, including the source
@@ -7067,7 +7068,7 @@ classes:
           context described by this RetrievalSource.
         comments:
         - Reference the resource generally or a particular version or release when
-          known. Use the InformationResource's logical id to identify the intended
+          known. Use the InformationResource's logical 'id' to identify the intended
           instance unambiguously. The resource_id of an InformationResource, such
           as an InfoRes identifier, may remain the same across its versions or releases.
         - This is distinct from record_resource on RecordMetadata, which identifies
@@ -7120,12 +7121,12 @@ classes:
           general resource-level sourcing relationships.
         - To reconstruct a linear retrieval chain, start at a RetrievalSource marked
           as a direct ingest source and find the RetrievalSource in the same described
-          record's record_retrieval_sources collection whose source_resource matches
-          the immediate_upstream_resource. Repeat for each known step. For example,
-          if a local system imports a claim through an aggregator that obtained it
-          from ClinVar, the aggregator's RetrievalSource can identify ClinVar as its
-          immediate upstream resource, with a separate RetrievalSource object describing
-          ClinVar.
+          record's RecordMetadata.record_retrieval_sources collection whose source_resource
+          matches the immediate_upstream_resource. Repeat for each known step. For
+          example, if a local system imports a claim through an aggregator that obtained
+          it from ClinVar, the aggregator's RetrievalSource can identify ClinVar as
+          its immediate upstream resource, with a separate RetrievalSource object
+          describing ClinVar.
         - This single-valued attribute supports linear chains and identification of
           one known immediate upstream resource. It cannot fully express multiple
           upstream inputs to a single step or disambiguate repeated occurrences of
@@ -7158,14 +7159,15 @@ classes:
           records, including native identifiers, versions, format, and other record-level
           metadata. If multiple records from the same retrieval context supplied inputs,
           they may be captured together here.
-        - Use record_resource and record_dataset on a source RecordMetadata object
-          when needed to distinguish its context; avoid repeating source_resource
-          and source_dataset when the context is already unambiguous. Do not duplicate
-          these source records in InformationEntity.source_record_metadata simply
-          because their metadata is available through the retrieval structure.
-        - It is not necessary to populate record_retrieval_sources recursively on
-          source records to construct a retrieval chain. Use the flat collection on
-          the described record and immediate_upstream_resource for that purpose.
+        - Use RecordMetadata.record_resource and RecordMetadata.record_dataset for
+          a source record when needed to distinguish its context; avoid repeating
+          source_resource and source_dataset when the context is already unambiguous.
+          Do not duplicate these source records in InformationEntity.source_record_metadata
+          simply because their metadata is available through the retrieval structure.
+        - It is not necessary to populate RecordMetadata.record_retrieval_sources
+          recursively on source records to construct a retrieval chain. Use the flat
+          collection on the described record and immediate_upstream_resource for that
+          purpose.
         status: Draft
         range: RecordMetadata
         required: false
@@ -7274,8 +7276,8 @@ classes:
         name: values
         description: The specific value or values of the indicated trait or role that
           define a criterion for group membership (e.g. east Asian, female, adolescent,
-          cancer). The value_operator specifies how the values are interpreted, including
-          values that must be absent.
+          cancer). The value_operator specifies how the 'values' are interpreted,
+          including values that must be absent.
         comments:
         - Select the value type appropriate to the characteristic, such as a Coding
           for a coded category, a numeric value for a quantitative characteristic,
@@ -7295,7 +7297,7 @@ classes:
         - range: boolean
       value_operator:
         name: value_operator
-        description: A logical operator defining how the listed Characteristic values
+        description: A logical operator defining how the listed Characteristic.values
           are interpreted as a criterion for StudyGroup membership.
         comments:
         - 'AND requires all listed values to be present among the characteristics
@@ -7322,6 +7324,6 @@ classes:
     class_uri: linkml:Any
 metamodel_version: 1.12.0
 source_file: sepio_linkml.yaml
-source_file_date: '2026-12-22T05:25:03'
+source_file_date: '2026-12-22T05:27:07'
 source_file_size: 616
 

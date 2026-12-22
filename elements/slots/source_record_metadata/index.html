@@ -496,13 +496,13 @@
 
 
 <h1 id="slot-source_record_metadata">Slot: source_record_metadata</h1>
-<p><em>Provenance, technical, or administrative metadata about upstream concrete records that were used in producing the local record representing the Information Entity.</em></p>
+<p><em>Provenance, technical, or administrative metadata about upstream concrete records that were used in producing the local record representing the InformationEntity.</em></p>
 <h2 id="comments">Comments</h2>
 <ul>
 <li>Use this attribute to describe actual source records used in producing the anchor record and the information it reports, not merely other records known to convey equivalent information. Source records are often external to the current system or dataset, but may also be records within it that supplied inputs.</li>
 <li>In the ClinGen example, this attribute may describe the ClinVar record or records from which the local representation was derived, including their identifiers, versions, serialization metadata, and administrative status where known.</li>
-<li>This is a lightweight way to capture source record metadata without requiring a full account of the retrieval and transformation process. Use record_identifier, record_resource, and record_dataset to distinguish source records where possible. For identifiers alone, use record_metadata.source_record_ids.</li>
-<li>When recording retrieval provenance, use record_metadata.record_retrieval_sources and the source_records attributes of its RetrievalSource objects to associate source record metadata with the resources and retrieval activities that supplied it. Do not duplicate the same RecordMetadata in source_record_metadata if the detailed retrieval structure already provides it.</li>
+<li>This is a lightweight way to capture source record metadata without requiring a full account of the retrieval and transformation process. Use RecordMetadata.record_identifier, RecordMetadata.record_resource, and RecordMetadata.record_dataset to distinguish source records where possible. For identifiers alone, use RecordMetadata.source_record_ids.</li>
+<li>When recording retrieval provenance, use RecordMetadata.record_retrieval_sources and RetrievalSource.source_records on the relevant objects to associate source record metadata with the resources and retrieval activities that supplied it. Do not duplicate the same RecordMetadata in source_record_metadata if the detailed retrieval structure already provides it.</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/slot/source_record_metadata">sepio_linkml:slot/source_record_metadata</a></p>
 <!-- no inheritance hierarchy -->
@@ -534,12 +534,12 @@
 </tr>
 <tr>
 <td><a href="../../classes/TextPassage/">TextPassage</a></td>
-<td>An Information Entity representing a bounded sequence of characters reproduce...</td>
+<td>An InformationEntity representing a bounded sequence of characters reproduced...</td>
 <td>no</td>
 </tr>
 <tr>
 <td><a href="../../classes/DataItem/">DataItem</a></td>
-<td>An Information Entity representing an individual piece of data, generated or ...</td>
+<td>An InformationEntity representing an individual piece of data, generated or a...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -601,8 +601,7 @@
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">source_record_metadata</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Provenance, technical, or administrative metadata about upstream concrete</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">records that were used in producing the local record representing the Information</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Entity.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">records that were used in producing the local record representing the InformationEntity.</span>
 <span class="nt">comments</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use this attribute to describe actual source records used in producing the anchor</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">record and the information it reports, not merely other records known to convey</span>
@@ -612,14 +611,14 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">from which the local representation was derived, including their identifiers, versions,</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">serialization metadata, and administrative status where known.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This is a lightweight way to capture source record metadata without requiring a</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">full account of the retrieval and transformation process. Use record_identifier,</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">record_resource, and record_dataset to distinguish source records where possible.</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">For identifiers alone, use record_metadata.source_record_ids.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">When recording retrieval provenance, use record_metadata.record_retrieval_sources</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and the source_records attributes of its RetrievalSource objects to associate source</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">record metadata with the resources and retrieval activities that supplied it. Do</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">not duplicate the same RecordMetadata in source_record_metadata if the detailed</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">retrieval structure already provides it.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">full account of the retrieval and transformation process. Use RecordMetadata.record_identifier,</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata.record_resource, and RecordMetadata.record_dataset to distinguish</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">source records where possible. For identifiers alone, use RecordMetadata.source_record_ids.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">When recording retrieval provenance, use RecordMetadata.record_retrieval_sources</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and RetrievalSource.source_records on the relevant objects to associate source record</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">metadata with the resources and retrieval activities that supplied it. Do not duplicate</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the same RecordMetadata in source_record_metadata if the detailed retrieval structure</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">already provides it.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>

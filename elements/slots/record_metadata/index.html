@@ -496,13 +496,13 @@
 
 
 <h1 id="slot-record_metadata">Slot: record_metadata</h1>
-<p><em>Provenance, technical, or administrative metadata about the particular concrete record representing the Information Entity in the current implementing system or dataset.</em></p>
+<p><em>Provenance, technical, or administrative metadata about the particular concrete record representing the InformationEntity in the current implementing system or dataset.</em></p>
 <h2 id="comments">Comments</h2>
 <ul>
 <li>This attribute describes the local serialization (the anchor record), rather than the abstract information content it conveys. It can capture how, when, and by whom the record was serialized, its format and location, its version and lifecycle status, and the provenance of its derivation from upstream records.</li>
-<li>For example, when ClinGen ingests a ClinVar classification and represents it in its own system, record_metadata describes the ClinGen serialization. Use source_record_metadata to describe the particular ClinVar record used to produce it.</li>
-<li>Information-level provenance describes the generation, assessment, and use of the underlying, enduring information. Retrieving and normalizing an existing classification without generating a new claim is a record-level activity; evaluating evidence to make a new classification is an information-level activity. A workflow may involve both.</li>
-<li>Use record_retrieval_sources within the RecordMetadata object to describe the actual retrieval path and associated metadata for the anchor record, including upstream retrieval steps when known.</li>
+<li>For example, when ClinGen ingests a ClinVar variant classification statement and represents it in its own system, record_metadata describes the ClinGen serialization. Use source_record_metadata to describe the particular ClinVar record used to produce it.</li>
+<li>Information-level provenance describes the generation, assessment, and use of the underlying, enduring information. Retrieving and normalizing an existing variant classification statement without generating a new claim is a record-level activity; evaluating evidence to make a new classification statement is an information-level activity. A workflow may involve both.</li>
+<li>Use RecordMetadata.record_retrieval_sources to describe the actual retrieval path and associated metadata for the anchor record, including upstream retrieval steps when known.</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/slot/record_metadata">sepio_linkml:slot/record_metadata</a></p>
 <!-- no inheritance hierarchy -->
@@ -534,12 +534,12 @@
 </tr>
 <tr>
 <td><a href="../../classes/TextPassage/">TextPassage</a></td>
-<td>An Information Entity representing a bounded sequence of characters reproduce...</td>
+<td>An InformationEntity representing a bounded sequence of characters reproduced...</td>
 <td>yes</td>
 </tr>
 <tr>
 <td><a href="../../classes/DataItem/">DataItem</a></td>
-<td>An Information Entity representing an individual piece of data, generated or ...</td>
+<td>An InformationEntity representing an individual piece of data, generated or a...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -596,24 +596,25 @@
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_metadata</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Provenance, technical, or administrative metadata about the particular</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">concrete record representing the Information Entity in the current implementing</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">system or dataset.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">concrete record representing the InformationEntity in the current implementing system</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or dataset.</span>
 <span class="nt">comments</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute describes the local serialization (the anchor record), rather than</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the abstract information content it conveys. It can capture how, when, and by whom</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the record was serialized, its format and location, its version and lifecycle status,</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and the provenance of its derivation from upstream records.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">For example, when ClinGen ingests a ClinVar classification and represents it in</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">its own system, record_metadata describes the ClinGen serialization. Use source_record_metadata</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">to describe the particular ClinVar record used to produce it.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">For example, when ClinGen ingests a ClinVar variant classification statement and</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">represents it in its own system, record_metadata describes the ClinGen serialization.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Use source_record_metadata to describe the particular ClinVar record used to produce</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">it.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Information-level provenance describes the generation, assessment, and use of the</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">underlying, enduring information. Retrieving and normalizing an existing classification</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">without generating a new claim is a record-level activity; evaluating evidence to</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">make a new classification is an information-level activity. A workflow may involve</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">both.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use record_retrieval_sources within the RecordMetadata object to describe the actual</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">retrieval path and associated metadata for the anchor record, including upstream</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">retrieval steps when known.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">underlying, enduring information. Retrieving and normalizing an existing variant</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">classification statement without generating a new claim is a record-level activity;</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">evaluating evidence to make a new classification statement is an information-level</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">activity. A workflow may involve both.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use RecordMetadata.record_retrieval_sources to describe the actual retrieval path</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and associated metadata for the anchor record, including upstream retrieval steps</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">when known.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>

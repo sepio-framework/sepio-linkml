@@ -329,7 +329,7 @@
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
 <h1 id="class-data-item-dataitem">Class: Data Item (DataItem)</h1>
-<p><em>An Information Entity representing an individual piece of data, generated or acquired through methods which reliably produce truthful information about something.</em></p>
+<p><em>An InformationEntity representing an individual piece of data, generated or acquired through methods which reliably produce truthful information about something.</em></p>
 <h2 id="comments">Comments</h2>
 <ul>
 <li>Examples include raw observations or measurements such as an allele count, or a patient's weight, derived calculations such as frequency or mean, and computed statistical scores/metrics such as p-values and z-scores.</li>
@@ -582,7 +582,7 @@
 <details>
 <summary>Implementation Guidance</summary>
 * Confidence intervals reflect the degree of uncertainty in a sampling method. They may be bounded on one or both sides, and are  computed for a designated confidence level (most often 95% or 99%). For example, a Hazard Ratio of 0.47 might have a 95% confidence interval between 0.42 and 0.55, with a p-value of 0.001.<br/>
-* The DataItem used to represent a confidence interval will indicate what type of interval is reported (e.g. '95% CI'), and will contain separate componentDataItems representing the upper and lower bounds of the interval (e.g. '0.42' and '0.55').<br/>
+* The DataItem used to represent a confidence interval will indicate what type of interval is reported (e.g. '95% CI'), and will contain separate DataItems connected via component_data_item, representing the upper and lower bounds of the interval (e.g. '0.42' and '0.55').<br/>
 </details>
 <hr/>
 <p><a href="../../slots/component_data_item/">component_data_item</a> --&gt; <a href="./">DataItem</a> [*] <br/></p>
@@ -602,31 +602,31 @@
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
 <summary>Implementation Guidance</summary>
-* e.g. In the context of a Statement object, this attribute may be used to indicate entities/concepts it is about, in lieu of providing a more precise description of what the Statement asserts to be true using subject, predicate, object, and qualifier properties. e.g. the Statement that "BRCA2 c.8023A&gt;G is pathogenic for Breast Cancer" might be annotated to be about the variant 'BRCA2 c.8023A&gt;G', and the disease 'Breast Cancer'.<br/>
-* Use an Entity if the Information Entity describes a specific entity in the dataset, or a Coding object if it describes a concept from a terminology or code system.<br/>
+* e.g. In the context of a Statement object, this attribute may be used to indicate entities/concepts it is about, in lieu of providing a more precise description of what the Statement asserts to be true using 'subject', 'predicate', 'object', and 'qualifier' properties. e.g. the Statement that "BRCA2 c.8023A&gt;G is pathogenic for Breast Cancer" might be annotated to be about the variant 'BRCA2 c.8023A&gt;G', and the disease 'Breast Cancer'.<br/>
+* Use an Entity if the InformationEntity describes a specific entity in the dataset, or a Coding object if it describes a concept from a terminology or code system.<br/>
 </details>
 <p><a href="../../slots/contributions/">contributions</a> --&gt; <a href="../Contribution/">Contribution</a> [*] <br/></p>
 <blockquote>
-<p>Specific actions taken by an Agent toward the creation, modification, validation, or deprecation of an Information Entity. <br/></p>
+<p>Specific actions taken by an Agent toward the creation, modification, validation, or deprecation of an InformationEntity. <br/></p>
 </blockquote>
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
 <summary>Implementation Guidance</summary>
-* This attribute holds one or more Contribution objects, which provide structured descriptions of a contribution made to the Information Entity by a particular agent.<br/>
+* This attribute holds one or more Contribution objects, which provide structured descriptions of a contribution made to the InformationEntity by a particular agent.<br/>
 </details>
 <p><a href="../../slots/date_authored/">date_authored</a> --&gt; <a href="../Any/">Any</a> or <br/><a href="../../types/Datetime/">Datetime</a> or <br/><a href="../../slots/date/">date</a> or <br/><a href="../../types/PartialDate/">PartialDate</a> [0..1] <br/></p>
 <blockquote>
-<p>Indicates when the information content expressed in the Information Entity was generated. <br/></p>
+<p>Indicates when the information content expressed in the InformationEntity was generated. <br/></p>
 </blockquote>
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
 <summary>Implementation Guidance</summary>
-* The term 'authored' as used in the model refers to the generation of 'information content' in the abstract  sense, as opposed to a concrete encoding of this information in a specific language or format. e.g. for a Statement, this attribute captures when the information content expressed in the Statement was first generated by an agent.  Information about when a particular concrete encoding of this information was created (e.g. as a row in a table, or an object in a json document) would live in date_record_serialized on the RecordMetadata object describing that serialization.<br/>
+* The term 'authored' as used in the model refers to the generation of 'information content' in the abstract  sense, as opposed to a concrete encoding of this information in a specific language or format. e.g. for a Statement, this attribute captures when the information content expressed in the Statement was first generated by an agent.  Information about when a particular concrete encoding of this information was created (e.g. as a row in a table, or an object in a json document) would live in RecordMetadata.date_record_serialized on the object describing that serialization.<br/>
 * Use the most precise known value: datetime for a date and time, date for a complete calendar date, or PartialDate for a known year or year and month. Do not invent missing date or time components.<br/>
 </details>
 <p><a href="../../slots/specified_by/">specified_by</a> --&gt; <a href="../Method/">Method</a> [*] <br/></p>
 <blockquote>
-<p>A Method specifying all or part of the process that led to creation of the Information Entity. <br/></p>
+<p>A Method specifying all or part of the process that led to creation of the InformationEntity. <br/></p>
 </blockquote>
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
@@ -636,51 +636,51 @@
 </details>
 <p><a href="../../slots/supporting_methods/">supporting_methods</a> --&gt; <a href="../Method/">Method</a> [*] <br/></p>
 <blockquote>
-<p>A Method specifying a procedure that was executed to directly or indirectly support creation of the Information Entity. <br/></p>
+<p>A Method specifying a procedure that was executed to directly or indirectly support creation of the InformationEntity. <br/></p>
 </blockquote>
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
 <summary>Implementation Guidance</summary>
-* These may include methods that directly produced the Information Entity, or upstream/accessory methods that indirectly support its creation, such as methods used to produce data interpreted as evidence to generate a Statement.<br/>
+* These may include methods that directly produced the InformationEntity, or upstream/accessory methods that indirectly support its creation, such as methods used to produce data interpreted as evidence to generate a Statement.<br/>
 * This attribute references specific Method objects, rather than the types of methods used (supporting_method_types) or the actual executions of methods (Activity objects).<br/>
 </details>
 <p><a href="../../slots/supporting_method_types/">supporting_method_types</a> --&gt; <a href="../Coding/">Coding</a> [*] <br/></p>
 <blockquote>
-<p>Types of methodological approaches that were executed to directly or indirectly support creation of the Information Entity. <br/></p>
+<p>Types of methodological approaches that were executed to directly or indirectly support creation of the InformationEntity. <br/></p>
 </blockquote>
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
 <summary>Implementation Guidance</summary>
-* This field captures terms representing TYPES of methods applied, vs the 'specified_by' or 'supporting_methods' attributes which reference specific Method objects. These may include types of methods that directly produced the Information Entity, or upstream/accessory methods that indirectly support creation of the Information Entity.<br/>
+* This field captures terms representing TYPES of methods applied, vs the specified_by or supporting_methods attributes which reference specific Method objects. These may include types of methods that directly produced the InformationEntity, or upstream/accessory methods that indirectly support creation of the InformationEntity.<br/>
 * Implementers should define a relevant source or set of method type codes/terms to use here, based on the needs of the domain or application.<br/>
 </details>
 <p><a href="../../slots/derived_from/">derived_from</a> --&gt; <a href="../InformationEntity/">InformationEntity</a> [*] <br/></p>
 <blockquote>
-<p>Another Information Entity from which this Information Entity is derived, in whole or in part. <br/></p>
+<p>Another InformationEntity from which this InformationEntity is derived, in whole or in part. <br/></p>
 </blockquote>
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <p><a href="../../slots/reported_in/">reported_in</a> --&gt; <a href="../DataSource/">DataSource</a> [*] <br/></p>
 <blockquote>
-<p>A DataSource (e.g. a Document, DataSet, or InformationResource) in which the information represented by the Information Entity is reported. <br/></p>
+<p>A DataSource (e.g. a Document, DataSet, or InformationResource) in which the information represented by the InformationEntity is reported. <br/></p>
 </blockquote>
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
 <summary>Implementation Guidance</summary>
-* This attribute identifies where information is reported, regardless of whether information from that source was retrieved or curated and used in creating or assessing the Information Entity. For example, a Statement may cite a publication that expresses the same claim, even if it was not used in generating the Statement.<br/>
-* For a Data Item, this might be a publication with a table or figure that reports its value. Use this attribute for sources known to report the information itself, rather than sources that only report evidence for it.<br/>
+* This attribute identifies where information is reported, regardless of whether information from that source was retrieved or curated and used in creating or assessing the InformationEntity. For example, a Statement may cite a publication that expresses the same claim, even if it was not used in generating the Statement.<br/>
+* For a DataItem, this might be a publication with a table or figure that reports its value. Use this attribute for sources known to report the information itself, rather than sources that only report evidence for it.<br/>
 * Unlike 'sources' and the more specific evidence source properties, reported_in does not assert that information from the identified source was actually used. A source that both reports the information and was used may be captured in both reported_in and the appropriate source property.<br/>
 </details>
 <p><a href="../../slots/sources/">sources</a> --&gt; <a href="../DataSource/">DataSource</a> [*] <br/></p>
 <blockquote>
-<p>A DataSource from which information was curated or retrieved and used to obtain, generate, or assess the Information Entity. <br/></p>
+<p>A DataSource from which information was curated or retrieved and used to obtain, generate, or assess the InformationEntity. <br/></p>
 </blockquote>
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
 <summary>Implementation Guidance</summary>
-* This attribute may identify sources from which the information represented by the Information Entity was obtained, or sources from which evidence used to generate or assess that information was obtained.<br/>
-* Use sources when information from the source was actually used to obtain, generate, or assess the Information Entity, including when it is not known whether the retrieved information was the information itself or evidence supporting it. Use reported_in for sources known to report the information, without implying that they were used.<br/>
-* For a Statement, use evidence_sources when it is known that a source provided information used as evidence in generating or assessing the Statement.<br/>
-* Use RecordMetadata.record_retrieval_sources for provenance of the retrieval and transformation of particular concrete records of an Information Entity. This is distinct from, and may complement, information-level provenance that describes how the underlying information represented was generated.<br/>
+* This attribute may identify sources from which the information represented by the InformationEntity was obtained, or sources from which evidence used to generate or assess that information was obtained.<br/>
+* Use 'sources' when information from the source was actually used to obtain, generate, or assess the InformationEntity, including when it is not known whether the retrieved information was the information itself or evidence supporting it. Use reported_in for sources known to report the information, without implying that they were used.<br/>
+* For a Statement, use Statement.evidence_sources when it is known that a source provided information used as evidence in generating or assessing the Statement.<br/>
+* Use RecordMetadata.record_retrieval_sources for provenance of the retrieval and transformation of particular concrete records of an InformationEntity. This is distinct from, and may complement, information-level provenance that describes how the underlying information represented was generated.<br/>
 </details>
 <p><a href="../../slots/information_quality/">information_quality</a> --&gt; <a href="../Coding/">Coding</a> [0..1] <br/></p>
 <blockquote>
@@ -696,27 +696,27 @@
 </details>
 <p><a href="../../slots/record_metadata/">record_metadata</a> --&gt; <a href="../RecordMetadata/">RecordMetadata</a> [0..1] <br/></p>
 <blockquote>
-<p>Provenance, technical, or administrative metadata about the particular concrete record representing the Information Entity in the current implementing system or dataset. <br/></p>
+<p>Provenance, technical, or administrative metadata about the particular concrete record representing the InformationEntity in the current implementing system or dataset. <br/></p>
 </blockquote>
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
 <summary>Implementation Guidance</summary>
 * This attribute describes the local serialization (the anchor record), rather than the abstract information content it conveys. It can capture how, when, and by whom the record was serialized, its format and location, its version and lifecycle status, and the provenance of its derivation from upstream records.<br/>
-* For example, when ClinGen ingests a ClinVar classification and represents it in its own system, record_metadata describes the ClinGen serialization. Use source_record_metadata to describe the particular ClinVar record used to produce it.<br/>
-* Information-level provenance describes the generation, assessment, and use of the underlying, enduring information. Retrieving and normalizing an existing classification without generating a new claim is a record-level activity; evaluating evidence to make a new classification is an information-level activity. A workflow may involve both.<br/>
-* Use record_retrieval_sources within the RecordMetadata object to describe the actual retrieval path and associated metadata for the anchor record, including upstream retrieval steps when known.<br/>
+* For example, when ClinGen ingests a ClinVar variant classification statement and represents it in its own system, record_metadata describes the ClinGen serialization. Use source_record_metadata to describe the particular ClinVar record used to produce it.<br/>
+* Information-level provenance describes the generation, assessment, and use of the underlying, enduring information. Retrieving and normalizing an existing variant classification statement without generating a new claim is a record-level activity; evaluating evidence to make a new classification statement is an information-level activity. A workflow may involve both.<br/>
+* Use RecordMetadata.record_retrieval_sources to describe the actual retrieval path and associated metadata for the anchor record, including upstream retrieval steps when known.<br/>
 </details>
 <p><a href="../../slots/source_record_metadata/">source_record_metadata</a> --&gt; <a href="../RecordMetadata/">RecordMetadata</a> [*] <br/></p>
 <blockquote>
-<p>Provenance, technical, or administrative metadata about upstream concrete records that were used in producing the local record representing the Information Entity. <br/></p>
+<p>Provenance, technical, or administrative metadata about upstream concrete records that were used in producing the local record representing the InformationEntity. <br/></p>
 </blockquote>
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
 <summary>Implementation Guidance</summary>
 * Use this attribute to describe actual source records used in producing the anchor record and the information it reports, not merely other records known to convey equivalent information. Source records are often external to the current system or dataset, but may also be records within it that supplied inputs.<br/>
 * In the ClinGen example, this attribute may describe the ClinVar record or records from which the local representation was derived, including their identifiers, versions, serialization metadata, and administrative status where known.<br/>
-* This is a lightweight way to capture source record metadata without requiring a full account of the retrieval and transformation process. Use record_identifier, record_resource, and record_dataset to distinguish source records where possible. For identifiers alone, use record_metadata.source_record_ids.<br/>
-* When recording retrieval provenance, use record_metadata.record_retrieval_sources and the source_records attributes of its RetrievalSource objects to associate source record metadata with the resources and retrieval activities that supplied it. Do not duplicate the same RecordMetadata in source_record_metadata if the detailed retrieval structure already provides it.<br/>
+* This is a lightweight way to capture source record metadata without requiring a full account of the retrieval and transformation process. Use RecordMetadata.record_identifier, RecordMetadata.record_resource, and RecordMetadata.record_dataset to distinguish source records where possible. For identifiers alone, use RecordMetadata.source_record_ids.<br/>
+* When recording retrieval provenance, use RecordMetadata.record_retrieval_sources and RetrievalSource.source_records on the relevant objects to associate source record metadata with the resources and retrieval activities that supplied it. Do not duplicate the same RecordMetadata in source_record_metadata if the detailed retrieval structure already provides it.<br/>
 </details>
 <p><a href="../../slots/id/">id</a> --&gt; <a href="../../types/String/">String</a> [1] <br/></p>
 <blockquote>
@@ -725,7 +725,7 @@
 <p>Inherited from: <a href="../Entity/">Entity</a></p>
 <details>
 <summary>Implementation Guidance</summary>
-* Note that it is common for implementers to create their own internal logical ids - typically a serially or randomly generated value like a UUID that is assigned to the data object as it is created in a system. But an implementer may choose to reuse an existing, globally unique id from an external system or authority for this purpose (e.g. an HGNC id for a Gene object) - as long as it is unique within the implementing system, and can be used to reference the identified object in this context.<br/>
+* Note that it is common for implementers to create their own internal logical 'id' values - typically a serially or randomly generated value like a UUID that is assigned to the data object as it is created in a system. But an implementer may choose to reuse an existing, globally unique id from an external system or authority for this purpose (e.g. an HGNC identifier for a gene object) - as long as it is unique within the implementing system, and can be used to reference the identified object in this context.<br/>
 </details>
 <p><a href="../../slots/identifiers/">identifiers</a> --&gt; <a href="../../types/String/">String</a> [*] <br/></p>
 <blockquote>
@@ -735,7 +735,7 @@
 <details>
 <summary>Implementation Guidance</summary>
 * Preferred values for this attribute are CURIEs or URIs - so the system that provisioned the identifier is clear.<br/>
-* A given real world entity - e.g. a genetic variant - may have many business identifiers defined by different systems, which can be captured in the "identifiers" property to indicate that they represent the same thing.<br/>
+* A given real world entity - e.g. a genetic variant - may have many business identifiers defined by different systems, which can be captured in the 'identifiers' property to indicate that they represent the same thing.<br/>
 * Unprefixed accessions are also permitted. Profiles may require URIs or CURIEs where appropriate.<br/>
 </details>
 <p><a href="../../slots/type/">type</a> --&gt; <a href="../../types/String/">String</a> [1] <br/></p>
@@ -837,7 +837,7 @@
 <h3 id="direct">Direct</h3>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataItem</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An Information Entity representing an individual piece of data, generated</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An InformationEntity representing an individual piece of data, generated</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or acquired through methods which reliably produce truthful information about something.</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Data Item</span>
 <span class="nt">comments</span><span class="p">:</span>
@@ -945,8 +945,9 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">might have a 95% confidence interval between 0.42 and 0.55, with a p-value of</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">0.001.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The DataItem used to represent a confidence interval will indicate what type</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of interval is reported (e.g. '95% CI'), and will contain separate componentDataItems</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">representing the upper and lower bounds of the interval (e.g. '0.42' and '0.55').</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of interval is reported (e.g. '95% CI'), and will contain separate DataItems</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">connected via component_data_item, representing the upper and lower bounds of</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the interval (e.g. '0.42' and '0.55').</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -977,7 +978,7 @@
 <h3 id="induced">Induced</h3>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataItem</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An Information Entity representing an individual piece of data, generated</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An InformationEntity representing an individual piece of data, generated</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or acquired through methods which reliably produce truthful information about something.</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Data Item</span>
 <span class="nt">comments</span><span class="p">:</span>
@@ -1089,8 +1090,9 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">might have a 95% confidence interval between 0.42 and 0.55, with a p-value of</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">0.001.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The DataItem used to represent a confidence interval will indicate what type</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of interval is reported (e.g. '95% CI'), and will contain separate componentDataItems</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">representing the upper and lower bounds of the interval (e.g. '0.42' and '0.55').</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of interval is reported (e.g. '95% CI'), and will contain separate DataItems</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">connected via component_data_item, representing the upper and lower bounds of</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the interval (e.g. '0.42' and '0.55').</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Informative</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -1125,11 +1127,11 @@
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">e.g. In the context of a Statement object, this attribute may be used to indicate</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">entities/concepts it is about, in lieu of providing a more precise description</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of what the Statement asserts to be true using subject, predicate, object, and</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">qualifier properties. e.g. the Statement that "BRCA2 c.8023A&gt;G is pathogenic</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of what the Statement asserts to be true using 'subject', 'predicate', 'object',</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and 'qualifier' properties. e.g. the Statement that "BRCA2 c.8023A&gt;G is pathogenic</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">for Breast Cancer" might be annotated to be about the variant 'BRCA2 c.8023A&gt;G',</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and the disease 'Breast Cancer'.</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use an Entity if the Information Entity describes a specific entity in the dataset,</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use an Entity if the InformationEntity describes a specific entity in the dataset,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or a Coding object if it describes a concept from a terminology or code system.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
@@ -1146,10 +1148,10 @@
 <span class="w">  </span><span class="nt">contributions</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">contributions</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Specific actions taken by an Agent toward the creation, modification,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">validation, or deprecation of an Information Entity.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">validation, or deprecation of an InformationEntity.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute holds one or more Contribution objects, which provide structured</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">descriptions of a contribution made to the Information Entity by a particular</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">descriptions of a contribution made to the InformationEntity by a particular</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">agent.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
@@ -1162,8 +1164,8 @@
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">date_authored</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">date_authored</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Indicates when the information content expressed in the Information</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Entity was generated.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Indicates when the information content expressed in the InformationEntity</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">was generated.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The term 'authored' as used in the model refers to the generation of 'information</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">content' in the abstract  sense, as opposed to a concrete encoding of this information</span>
@@ -1171,7 +1173,7 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">when the information content expressed in the Statement was first generated</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">by an agent.  Information about when a particular concrete encoding of this</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">information was created (e.g. as a row in a table, or an object in a json document)</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">would live in date_record_serialized on the RecordMetadata object describing</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">would live in RecordMetadata.date_record_serialized on the object describing</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">that serialization.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Use</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">most</span><span class="nv"> </span><span class="s">precise</span><span class="nv"> </span><span class="s">known</span><span class="nv"> </span><span class="s">value:</span><span class="nv"> </span><span class="s">datetime</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">date</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">time,</span><span class="nv"> </span><span class="s">date</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span>
 <span class="w">      </span><span class="s">complete</span><span class="nv"> </span><span class="s">calendar</span><span class="nv"> </span><span class="s">date,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">PartialDate</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">known</span><span class="nv"> </span><span class="s">year</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">year</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">month.</span><span class="nv"> </span><span class="s">Do</span>
@@ -1192,7 +1194,7 @@
 <span class="w">  </span><span class="nt">specified_by</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">specified_by</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A Method specifying all or part of the process that led to creation</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of the Information Entity.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of the InformationEntity.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Examples - an experimental protocol or data analysis specification that describe</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">how data were generated, or an evidence interpretation guideline that describes</span>
@@ -1215,11 +1217,11 @@
 <span class="w">  </span><span class="nt">supporting_methods</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">supporting_methods</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A Method specifying a procedure that was executed to directly or</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">indirectly support creation of the Information Entity.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">indirectly support creation of the InformationEntity.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">These may include methods that directly produced the Information Entity, or</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">upstream/accessory methods that indirectly support its creation, such as methods</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">used to produce data interpreted as evidence to generate a Statement.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">These may include methods that directly produced the InformationEntity, or upstream/accessory</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">methods that indirectly support its creation, such as methods used to produce</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">data interpreted as evidence to generate a Statement.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute references specific Method objects, rather than the types of</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">methods used (supporting_method_types) or the actual executions of methods (Activity</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">objects).</span>
@@ -1235,13 +1237,12 @@
 <span class="w">  </span><span class="nt">supporting_method_types</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">supporting_method_types</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Types of methodological approaches that were executed to directly</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or indirectly support creation of the Information Entity.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or indirectly support creation of the InformationEntity.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This field captures terms representing TYPES of methods applied, vs the 'specified_by'</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or 'supporting_methods' attributes which reference specific Method objects.</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">These may include types of methods that directly produced the Information Entity,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or upstream/accessory methods that indirectly support creation of the Information</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Entity.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This field captures terms representing TYPES of methods applied, vs the specified_by</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or supporting_methods attributes which reference specific Method objects. These</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">may include types of methods that directly produced the InformationEntity, or</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">upstream/accessory methods that indirectly support creation of the InformationEntity.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Implementers should define a relevant source or set of method type codes/terms</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to use here, based on the needs of the domain or application.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
@@ -1255,8 +1256,8 @@
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">derived_from</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">derived_from</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Another Information Entity from which this Information Entity is</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">derived, in whole or in part.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Another InformationEntity from which this InformationEntity is derived,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in whole or in part.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -1269,13 +1270,13 @@
 <span class="w">  </span><span class="nt">reported_in</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reported_in</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A DataSource (e.g. a Document, DataSet, or InformationResource) in</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">which the information represented by the Information Entity is reported.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">which the information represented by the InformationEntity is reported.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute identifies where information is reported, regardless of whether</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">information from that source was retrieved or curated and used in creating or</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">assessing the Information Entity. For example, a Statement may cite a publication</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">assessing the InformationEntity. For example, a Statement may cite a publication</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">that expresses the same claim, even if it was not used in generating the Statement.</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">For a Data Item, this might be a publication with a table or figure that reports</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">For a DataItem, this might be a publication with a table or figure that reports</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">its value. Use this attribute for sources known to report the information itself,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">rather than sources that only report evidence for it.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Unlike 'sources' and the more specific evidence source properties, reported_in</span>
@@ -1294,22 +1295,22 @@
 <span class="w">  </span><span class="nt">sources</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sources</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A DataSource from which information was curated or retrieved and</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">used to obtain, generate, or assess the Information Entity.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">used to obtain, generate, or assess the InformationEntity.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute may identify sources from which the information represented by</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the Information Entity was obtained, or sources from which evidence used to</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">generate or assess that information was obtained.</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use sources when information from the source was actually used to obtain, generate,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or assess the Information Entity, including when it is not known whether the</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">retrieved information was the information itself or evidence supporting it.</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Use reported_in for sources known to report the information, without implying</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the InformationEntity was obtained, or sources from which evidence used to generate</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or assess that information was obtained.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use 'sources' when information from the source was actually used to obtain,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">generate, or assess the InformationEntity, including when it is not known whether</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the retrieved information was the information itself or evidence supporting</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">it. Use reported_in for sources known to report the information, without implying</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">that they were used.</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">For a Statement, use evidence_sources when it is known that a source provided</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">information used as evidence in generating or assessing the Statement.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">For a Statement, use Statement.evidence_sources when it is known that a source</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">provided information used as evidence in generating or assessing the Statement.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use RecordMetadata.record_retrieval_sources for provenance of the retrieval</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and transformation of particular concrete records of an Information Entity.</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">This is distinct from, and may complement, information-level provenance that</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">describes how the underlying information represented was generated.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and transformation of particular concrete records of an InformationEntity. This</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">is distinct from, and may complement, information-level provenance that describes</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">how the underlying information represented was generated.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -1351,25 +1352,25 @@
 <span class="w">  </span><span class="nt">record_metadata</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_metadata</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Provenance, technical, or administrative metadata about the particular</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">concrete record representing the Information Entity in the current implementing</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">concrete record representing the InformationEntity in the current implementing</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">system or dataset.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute describes the local serialization (the anchor record), rather</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">than the abstract information content it conveys. It can capture how, when,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and by whom the record was serialized, its format and location, its version</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and lifecycle status, and the provenance of its derivation from upstream records.</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">For example, when ClinGen ingests a ClinVar classification and represents it</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in its own system, record_metadata describes the ClinGen serialization. Use</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">source_record_metadata to describe the particular ClinVar record used to produce</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">it.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">For example, when ClinGen ingests a ClinVar variant classification statement</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and represents it in its own system, record_metadata describes the ClinGen serialization.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Use source_record_metadata to describe the particular ClinVar record used to</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">produce it.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Information-level provenance describes the generation, assessment, and use of</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the underlying, enduring information. Retrieving and normalizing an existing</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">classification without generating a new claim is a record-level activity; evaluating</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">evidence to make a new classification is an information-level activity. A workflow</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">may involve both.</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use record_retrieval_sources within the RecordMetadata object to describe the</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">actual retrieval path and associated metadata for the anchor record, including</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">upstream retrieval steps when known.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">variant classification statement without generating a new claim is a record-level</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">activity; evaluating evidence to make a new classification statement is an information-level</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">activity. A workflow may involve both.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use RecordMetadata.record_retrieval_sources to describe the actual retrieval</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">path and associated metadata for the anchor record, including upstream retrieval</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">steps when known.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -1383,7 +1384,7 @@
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">source_record_metadata</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Provenance, technical, or administrative metadata about upstream</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">concrete records that were used in producing the local record representing the</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Information Entity.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">InformationEntity.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use this attribute to describe actual source records used in producing the anchor</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record and the information it reports, not merely other records known to convey</span>
@@ -1393,14 +1394,14 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">from which the local representation was derived, including their identifiers,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">versions, serialization metadata, and administrative status where known.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This is a lightweight way to capture source record metadata without requiring</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a full account of the retrieval and transformation process. Use record_identifier,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record_resource, and record_dataset to distinguish source records where possible.</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">For identifiers alone, use record_metadata.source_record_ids.</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">When recording retrieval provenance, use record_metadata.record_retrieval_sources</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and the source_records attributes of its RetrievalSource objects to associate</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">source record metadata with the resources and retrieval activities that supplied</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">it. Do not duplicate the same RecordMetadata in source_record_metadata if the</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">detailed retrieval structure already provides it.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a full account of the retrieval and transformation process. Use RecordMetadata.record_identifier,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">RecordMetadata.record_resource, and RecordMetadata.record_dataset to distinguish</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">source records where possible. For identifiers alone, use RecordMetadata.source_record_ids.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">When recording retrieval provenance, use RecordMetadata.record_retrieval_sources</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and RetrievalSource.source_records on the relevant objects to associate source</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record metadata with the resources and retrieval activities that supplied it.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Do not duplicate the same RecordMetadata in source_record_metadata if the detailed</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">retrieval structure already provides it.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -1418,12 +1419,12 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">from another.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Note that it is common for implementers to create their own internal logical</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">ids - typically a serially or randomly generated value like a UUID that is assigned</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to the data object as it is created in a system. But an implementer may choose</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to reuse an existing, globally unique id from an external system or authority</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">for this purpose (e.g. an HGNC id for a Gene object) - as long as it is unique</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">within the implementing system, and can be used to reference the identified</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">object in this context.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">'id' values - typically a serially or randomly generated value like a UUID that</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">is assigned to the data object as it is created in a system. But an implementer</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">may choose to reuse an existing, globally unique id from an external system</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or authority for this purpose (e.g. an HGNC identifier for a gene object) -</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">as long as it is unique within the implementing system, and can be used to reference</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the identified object in this context.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -1445,7 +1446,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Preferred values for this attribute are CURIEs or URIs - so the system that</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">provisioned the identifier is clear.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A given real world entity - e.g. a genetic variant - may have many business</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">identifiers defined by different systems, which can be captured in the "identifiers"</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">identifiers defined by different systems, which can be captured in the 'identifiers'</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">property to indicate that they represent the same thing.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Unprefixed accessions are also permitted. Profiles may require URIs or CURIEs</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">where appropriate.</span>

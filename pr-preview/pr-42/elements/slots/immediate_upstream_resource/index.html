@@ -501,7 +501,6 @@
 <ul>
 <li>This relationship is specific to the information involved in this retrieval context. It does not assert a general sourcing relationship for all information provided by the resource. Use InformationResource.upstream_resources for general resource-level sourcing relationships.</li>
 <li>To reconstruct a linear retrieval chain, start at a RetrievalSource marked as a direct ingest source and find the RetrievalSource in the same described record's record_retrieval_sources collection whose source_resource matches the immediate_upstream_resource. Repeat for each known step. For example, if a local system imports a claim through an aggregator that obtained it from ClinVar, the aggregator's RetrievalSource can identify ClinVar as its immediate upstream resource, with a separate RetrievalSource object describing ClinVar.</li>
-<li>Match resource instances unambiguously, using their logical identifiers and relevant versions or releases, rather than only version-independent resource_id values. If a resource has multiple RetrievalSource objects in this collection, the intended preceding step must be identifiable for the chain to be unambiguous. Avoid ambiguous or cyclic paths. An omitted immediate upstream resource or a missing matching RetrievalSource may reflect incomplete knowledge, not necessarily the beginning of the chain.</li>
 <li>This single-valued attribute supports linear chains and identification of one known immediate upstream resource. It cannot fully express multiple upstream inputs to a single step or disambiguate repeated occurrences of the same resource instance in a chain. More complex retrieval graphs may require a specialized profile or future model extension. These cross-object consistency conditions are not automatically enforced by the Core schema.</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/slot/immediate_upstream_resource">sepio_linkml:slot/immediate_upstream_resource</a></p>
@@ -569,12 +568,6 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">an aggregator that obtained it from ClinVar, the aggregator's RetrievalSource can</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">identify ClinVar as its immediate upstream resource, with a separate RetrievalSource</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">object describing ClinVar.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Match resource instances unambiguously, using their logical identifiers and relevant</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">versions or releases, rather than only version-independent resource_id values. If</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">a resource has multiple RetrievalSource objects in this collection, the intended</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">preceding step must be identifiable for the chain to be unambiguous. Avoid ambiguous</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or cyclic paths. An omitted immediate upstream resource or a missing matching RetrievalSource</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">may reflect incomplete knowledge, not necessarily the beginning of the chain.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This single-valued attribute supports linear chains and identification of one known</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">immediate upstream resource. It cannot fully express multiple upstream inputs to</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">a single step or disambiguate repeated occurrences of the same resource instance</span>

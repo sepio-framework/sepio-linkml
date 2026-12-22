@@ -323,8 +323,8 @@
 <p><em>A reusable structure describing a particular InformationResource's role in providing information used in producing a concrete record, together with details of the relevant retrieval activity and upstream source relationships, where known.</em></p>
 <h2 id="comments">Comments</h2>
 <ul>
-<li>A RetrievalSource describes a resource in a particular retrieval context, rather than describing the resource itself. The source_resource attribute references the InformationResource. The described record is the concrete record whose RecordMetadata references the RetrievalSource, typically the anchor record in the local dataset.</li>
-<li>The focus of this structure is the retrieval, movement, and transformation of information in concrete records (e.g. extraction, transformation, and loading of existing data), not the scientific processes through which the underlying information was first generated or assessed. A workflow involving both retrieval and generation of new knowledge may require both record-level and information-level provenance.</li>
+<li>A RetrievalSource describes a resource as it participates in a particular retrieval context/event,  rather than describing the resource itself. The described record is the concrete record whose RecordMetadata references the RetrievalSource, typically the anchor record in the local dataset.</li>
+<li>The focus of this structure is the retrieval, movement, and transformation of information in concrete records (e.g. extraction, transformation, and loading of existing data), not the scientific or reasoning processes through which the underlying information was first generated or assessed. A workflow involving both information retrieval and generation of new knowledge may require both record-level and information-level provenance.</li>
 <li>The model supports progressively detailed provenance. Implementers may identify just the direct ingest source, identify additional known upstream sources without asserting their order, reconstruct a known linear retrieval path, or supply additional details for individual steps. The same flat collection of RetrievalSource objects supports each level of detail; the collection itself does not specify an order.</li>
 <li>An illustrative case is ClinGen importing and normalizing a ClinVar classification. The local ClinGen record's RecordMetadata can reference a RetrievalSource identifying ClinVar as the direct ingest source and, when known, describe the source dataset, ClinVar source record, access URL, retrieval date, and retrieving agents and methods.</li>
 <li>Where records share the same retrieval context, implementers may represent it once using a reusable RetrievalSource object and reference it from each relevant record. Reuse is appropriate only when all reported details, including the source role, direct ingest designation, upstream relationships, and any source record identifiers, apply to each referencing record. Profiles may specify how such objects are packaged, represented, and resolved; Core does not prescribe inlining or reference serialization.</li>
@@ -485,7 +485,6 @@
 <summary>Implementation Guidance</summary>
 * This relationship is specific to the information involved in this retrieval context. It does not assert a general sourcing relationship for all information provided by the resource. Use InformationResource.upstream_resources for general resource-level sourcing relationships.<br/>
 * To reconstruct a linear retrieval chain, start at a RetrievalSource marked as a direct ingest source and find the RetrievalSource in the same described record's record_retrieval_sources collection whose source_resource matches the immediate_upstream_resource. Repeat for each known step. For example, if a local system imports a claim through an aggregator that obtained it from ClinVar, the aggregator's RetrievalSource can identify ClinVar as its immediate upstream resource, with a separate RetrievalSource object describing ClinVar.<br/>
-* Match resource instances unambiguously, using their logical identifiers and relevant versions or releases, rather than only version-independent resource_id values. If a resource has multiple RetrievalSource objects in this collection, the intended preceding step must be identifiable for the chain to be unambiguous. Avoid ambiguous or cyclic paths. An omitted immediate upstream resource or a missing matching RetrievalSource may reflect incomplete knowledge, not necessarily the beginning of the chain.<br/>
 * This single-valued attribute supports linear chains and identification of one known immediate upstream resource. It cannot fully express multiple upstream inputs to a single step or disambiguate repeated occurrences of the same resource instance in a chain. More complex retrieval graphs may require a specialized profile or future model extension. These cross-object consistency conditions are not automatically enforced by the Core schema.<br/>
 </details>
 <hr/>
@@ -608,15 +607,16 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">of the relevant retrieval activity and upstream source relationships, where known.</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Retrieval Source</span>
 <span class="nt">comments</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A RetrievalSource describes a resource in a particular retrieval context, rather</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">than describing the resource itself. The source_resource attribute references the</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">InformationResource. The described record is the concrete record whose RecordMetadata</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">references the RetrievalSource, typically the anchor record in the local dataset.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A RetrievalSource describes a resource as it participates in a particular retrieval</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">context/event,  rather than describing the resource itself. The described record</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">is the concrete record whose RecordMetadata references the RetrievalSource, typically</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the anchor record in the local dataset.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The focus of this structure is the retrieval, movement, and transformation of information</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">in concrete records (e.g. extraction, transformation, and loading of existing data),</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">not the scientific processes through which the underlying information was first</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">generated or assessed. A workflow involving both retrieval and generation of new</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">knowledge may require both record-level and information-level provenance.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">not the scientific or reasoning processes through which the underlying information</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">was first generated or assessed. A workflow involving both information retrieval</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and generation of new knowledge may require both record-level and information-level</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">provenance.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The model supports progressively detailed provenance. Implementers may identify</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">just the direct ingest source, identify additional known upstream sources without</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">asserting their order, reconstruct a known linear retrieval path, or supply additional</span>
@@ -749,13 +749,6 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">an aggregator that obtained it from ClinVar, the aggregator's RetrievalSource</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">can identify ClinVar as its immediate upstream resource, with a separate RetrievalSource</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">object describing ClinVar.</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Match resource instances unambiguously, using their logical identifiers and</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">relevant versions or releases, rather than only version-independent resource_id</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">values. If a resource has multiple RetrievalSource objects in this collection,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the intended preceding step must be identifiable for the chain to be unambiguous.</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Avoid ambiguous or cyclic paths. An omitted immediate upstream resource or a</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">missing matching RetrievalSource may reflect incomplete knowledge, not necessarily</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the beginning of the chain.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This single-valued attribute supports linear chains and identification of one</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">known immediate upstream resource. It cannot fully express multiple upstream</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">inputs to a single step or disambiguate repeated occurrences of the same resource</span>
@@ -911,15 +904,16 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">of the relevant retrieval activity and upstream source relationships, where known.</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Retrieval Source</span>
 <span class="nt">comments</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A RetrievalSource describes a resource in a particular retrieval context, rather</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">than describing the resource itself. The source_resource attribute references the</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">InformationResource. The described record is the concrete record whose RecordMetadata</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">references the RetrievalSource, typically the anchor record in the local dataset.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A RetrievalSource describes a resource as it participates in a particular retrieval</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">context/event,  rather than describing the resource itself. The described record</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">is the concrete record whose RecordMetadata references the RetrievalSource, typically</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the anchor record in the local dataset.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The focus of this structure is the retrieval, movement, and transformation of information</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">in concrete records (e.g. extraction, transformation, and loading of existing data),</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">not the scientific processes through which the underlying information was first</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">generated or assessed. A workflow involving both retrieval and generation of new</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">knowledge may require both record-level and information-level provenance.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">not the scientific or reasoning processes through which the underlying information</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">was first generated or assessed. A workflow involving both information retrieval</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and generation of new knowledge may require both record-level and information-level</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">provenance.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The model supports progressively detailed provenance. Implementers may identify</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">just the direct ingest source, identify additional known upstream sources without</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">asserting their order, reconstruct a known linear retrieval path, or supply additional</span>
@@ -1057,13 +1051,6 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">an aggregator that obtained it from ClinVar, the aggregator's RetrievalSource</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">can identify ClinVar as its immediate upstream resource, with a separate RetrievalSource</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">object describing ClinVar.</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Match resource instances unambiguously, using their logical identifiers and</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">relevant versions or releases, rather than only version-independent resource_id</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">values. If a resource has multiple RetrievalSource objects in this collection,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the intended preceding step must be identifiable for the chain to be unambiguous.</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Avoid ambiguous or cyclic paths. An omitted immediate upstream resource or a</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">missing matching RetrievalSource may reflect incomplete knowledge, not necessarily</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the beginning of the chain.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This single-valued attribute supports linear chains and identification of one</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">known immediate upstream resource. It cannot fully express multiple upstream</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">inputs to a single step or disambiguate repeated occurrences of the same resource</span>

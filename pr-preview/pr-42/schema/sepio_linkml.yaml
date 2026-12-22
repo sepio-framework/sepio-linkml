@@ -728,9 +728,10 @@ slots:
       that they were used.
     - For a Statement, use evidence_sources when it is known that a source provided
       information used as evidence in generating or assessing the Statement.
-    - Use record_metadata.record_retrieval_sources for provenance of the retrieval
-      and transformation of particular concrete records. This is distinct from, and
-      may complement, information-level provenance captured by sources and evidence_sources.
+    - Use RecordMetadata.record_retrieval_sources for provenance of the retrieval
+      and transformation of particular concrete records of an Information Entity.
+      This is distinct from, and may complement, information-level provenance that
+      describes how the underlying information represented was generated.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:sources
@@ -2825,7 +2826,8 @@ slots:
     multivalued: false
   recordMetadata__record_name:
     name: recordMetadata__record_name
-    description: A human-readable name or title assigned to the described record.
+    description: A human-readable name or title assigned to the described record by
+      its home system.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:record_name
@@ -3073,7 +3075,7 @@ slots:
       review, or administrative management of the described record.
     comments:
     - Examples include writing a file, validating the resulting representation, or
-      managing its release. Use information-level contributions for the creation or
+      managing its release. Use information-level Contributions for the creation or
       assessment of the underlying information content.
     - The attachment of a Contribution here establishes its record-level context.
       Contribution.contribution_made_to takes an InformationEntity, not a RecordMetadata
@@ -3115,6 +3117,9 @@ slots:
       record was retrieved, together with metadata about the relevant retrieval steps
       and source roles.
     comments:
+    - This attribute captures retrieval and transformation provenance at the concrete
+      record level. Use information-level provenance to represent activities that
+      generate or assess the underlying knowledge, including the evidence used.
     - This attribute holds a flat collection of RetrievalSource objects representing
       the direct ingest source or sources, and other known upstream resources. It
       may capture retrieval activities by the implementing system as well as earlier
@@ -3122,15 +3127,11 @@ slots:
       are known.
     - The retrieval context is relative to the described record (typically the anchor
       record). A single RetrievalSource may identify a direct ingest source. Additional
-      objects can identify known upstream sources without specifying their order,
-      or can describe a linear path using immediate_upstream_resource on the relevant
-      objects.
+      RetrievalSource objects can  be created to describe known upstream sources without,
+      and  the order in which records were retrieved form them (using immediate_upstream_resource).
     - RetrievalSource objects may be reused across records if the complete retrieval
       context they describe applies to each record. A shared resource alone is not
       sufficient to establish that retrieval contexts are the same.
-    - This attribute captures retrieval and transformation provenance at the concrete
-      record level. Use information-level provenance to represent activities that
-      generate or assess the underlying knowledge, including the evidence used.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:record_retrieval_sources
@@ -3466,13 +3467,6 @@ slots:
       an aggregator that obtained it from ClinVar, the aggregator's RetrievalSource
       can identify ClinVar as its immediate upstream resource, with a separate RetrievalSource
       object describing ClinVar.
-    - Match resource instances unambiguously, using their logical identifiers and
-      relevant versions or releases, rather than only version-independent resource_id
-      values. If a resource has multiple RetrievalSource objects in this collection,
-      the intended preceding step must be identifiable for the chain to be unambiguous.
-      Avoid ambiguous or cyclic paths. An omitted immediate upstream resource or a
-      missing matching RetrievalSource may reflect incomplete knowledge, not necessarily
-      the beginning of the chain.
     - This single-valued attribute supports linear chains and identification of one
       known immediate upstream resource. It cannot fully express multiple upstream
       inputs to a single step or disambiguate repeated occurrences of the same resource
@@ -4236,10 +4230,10 @@ classes:
           without implying that they were used.
         - For a Statement, use evidence_sources when it is known that a source provided
           information used as evidence in generating or assessing the Statement.
-        - Use record_metadata.record_retrieval_sources for provenance of the retrieval
-          and transformation of particular concrete records. This is distinct from,
-          and may complement, information-level provenance captured by sources and
-          evidence_sources.
+        - Use RecordMetadata.record_retrieval_sources for provenance of the retrieval
+          and transformation of particular concrete records of an Information Entity.
+          This is distinct from, and may complement, information-level provenance
+          that describes how the underlying information represented was generated.
         status: Draft
         range: DataSource
         required: false
@@ -6504,18 +6498,19 @@ classes:
     title: Record Metadata
     comments:
     - SEPIO distinguishes an InformationEntity from its concrete representations.
-      An enduring information entity, such as a data record at the information level,
-      represents information independently of a particular encoding in a serialized
-      record. It may be updated or represented in multiple serializations over time.
-      Each RecordMetadata object describes one concrete representation, such as text
-      on a web page, an object in a JSON document, a row in a database,  or even a
-      handwritten note - not the enduring information entity itself.
-    - 'For example, a ClinGen system may ingest a ClinVar classification, normalize
-      identifiers, and serialize the result as a local record. Separate RecordMetadata
-      objects describe the ClinGen anchor record and the particular ClinVar source
-      record. If ClinGen instead evaluates evidence to generate a new classification,
-      that knowledge-generation activity is information-level provenance, distinct
-      from any associated record-level retrieval and serialization activities.        '
+      An enduring information entity, such as a Statement as an Information Entity,
+      represents abstracted information independently of a particular encoding in
+      a serialized record. Such a Statement may be updated or represented in multiple
+      serializations over time. Each RecordMetadata object describes one such  concrete
+      encoding - which may be text on a web page, an object in a JSON document, a
+      row in a  database - not describe the enduring information entity itself.
+    - 'For example, a ClinGen system may ingest a ClinVar variant classification statement,
+      normalize identifiers, and serialize the result as a local record. Separate
+      RecordMetadata objects describe the ClinGen anchor record and the particular
+      ClinVar source record. If ClinGen instead evaluates evidence to generate a new
+      classification statement, that knowledge-generation activity is information-level
+      provenance, distinct from any associated record-level retrieval and serialization
+      activities.        '
     - Each new serialization constitutes a new concrete record, even if it is content-
       and byte-identical to an earlier serialization. Metadata about the underlying
       information, such as when a claim was first generated, belongs on the InformationEntity
@@ -6593,7 +6588,8 @@ classes:
         multivalued: false
       record_name:
         name: record_name
-        description: A human-readable name or title assigned to the described record.
+        description: A human-readable name or title assigned to the described record
+          by its home system.
         status: Draft
         range: string
         required: false
@@ -6764,7 +6760,7 @@ classes:
           production, review, or administrative management of the described record.
         comments:
         - Examples include writing a file, validating the resulting representation,
-          or managing its release. Use information-level contributions for the creation
+          or managing its release. Use information-level Contributions for the creation
           or assessment of the underlying information content.
         - The attachment of a Contribution here establishes its record-level context.
           Contribution.contribution_made_to takes an InformationEntity, not a RecordMetadata
@@ -6792,6 +6788,9 @@ classes:
           described record was retrieved, together with metadata about the relevant
           retrieval steps and source roles.
         comments:
+        - This attribute captures retrieval and transformation provenance at the concrete
+          record level. Use information-level provenance to represent activities that
+          generate or assess the underlying knowledge, including the evidence used.
         - This attribute holds a flat collection of RetrievalSource objects representing
           the direct ingest source or sources, and other known upstream resources.
           It may capture retrieval activities by the implementing system as well as
@@ -6799,15 +6798,12 @@ classes:
           that they are known.
         - The retrieval context is relative to the described record (typically the
           anchor record). A single RetrievalSource may identify a direct ingest source.
-          Additional objects can identify known upstream sources without specifying
-          their order, or can describe a linear path using immediate_upstream_resource
-          on the relevant objects.
+          Additional RetrievalSource objects can  be created to describe known upstream
+          sources without, and  the order in which records were retrieved form them
+          (using immediate_upstream_resource).
         - RetrievalSource objects may be reused across records if the complete retrieval
           context they describe applies to each record. A shared resource alone is
           not sufficient to establish that retrieval contexts are the same.
-        - This attribute captures retrieval and transformation provenance at the concrete
-          record level. Use information-level provenance to represent activities that
-          generate or assess the underlying knowledge, including the evidence used.
         status: Draft
         range: RetrievalSource
         required: false
@@ -6990,16 +6986,16 @@ classes:
       where known.
     title: Retrieval Source
     comments:
-    - A RetrievalSource describes a resource in a particular retrieval context, rather
-      than describing the resource itself. The source_resource attribute references
-      the InformationResource. The described record is the concrete record whose RecordMetadata
-      references the RetrievalSource, typically the anchor record in the local dataset.
+    - A RetrievalSource describes a resource as it participates in a particular retrieval
+      context/event,  rather than describing the resource itself. The described record
+      is the concrete record whose RecordMetadata references the RetrievalSource,
+      typically the anchor record in the local dataset.
     - The focus of this structure is the retrieval, movement, and transformation of
       information in concrete records (e.g. extraction, transformation, and loading
-      of existing data), not the scientific processes through which the underlying
-      information was first generated or assessed. A workflow involving both retrieval
-      and generation of new knowledge may require both record-level and information-level
-      provenance.
+      of existing data), not the scientific or reasoning processes through which the
+      underlying information was first generated or assessed. A workflow involving
+      both information retrieval and generation of new knowledge may require both
+      record-level and information-level provenance.
     - The model supports progressively detailed provenance. Implementers may identify
       just the direct ingest source, identify additional known upstream sources without
       asserting their order, reconstruct a known linear retrieval path, or supply
@@ -7130,13 +7126,6 @@ classes:
           from ClinVar, the aggregator's RetrievalSource can identify ClinVar as its
           immediate upstream resource, with a separate RetrievalSource object describing
           ClinVar.
-        - Match resource instances unambiguously, using their logical identifiers
-          and relevant versions or releases, rather than only version-independent
-          resource_id values. If a resource has multiple RetrievalSource objects in
-          this collection, the intended preceding step must be identifiable for the
-          chain to be unambiguous. Avoid ambiguous or cyclic paths. An omitted immediate
-          upstream resource or a missing matching RetrievalSource may reflect incomplete
-          knowledge, not necessarily the beginning of the chain.
         - This single-valued attribute supports linear chains and identification of
           one known immediate upstream resource. It cannot fully express multiple
           upstream inputs to a single step or disambiguate repeated occurrences of
@@ -7333,6 +7322,6 @@ classes:
     class_uri: linkml:Any
 metamodel_version: 1.12.0
 source_file: sepio_linkml.yaml
-source_file_date: '2026-12-22T04:44:12'
+source_file_date: '2026-12-22T05:11:57'
 source_file_size: 616
 

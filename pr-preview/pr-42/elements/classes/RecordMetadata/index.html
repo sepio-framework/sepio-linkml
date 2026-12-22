@@ -323,8 +323,8 @@
 <p><em>A reusable structure that encapsulates provenance, technical, and administrative metadata about a particular concrete record of information, as encoded in a specific form and location on a particular occasion, rather than the information content it conveys.</em></p>
 <h2 id="comments">Comments</h2>
 <ul>
-<li>SEPIO distinguishes an InformationEntity from its concrete representations. An enduring information entity, such as a data record at the information level, represents information independently of a particular encoding in a serialized record. It may be updated or represented in multiple serializations over time. Each RecordMetadata object describes one concrete representation, such as text on a web page, an object in a JSON document, a row in a database,  or even a handwritten note - not the enduring information entity itself.</li>
-<li>For example, a ClinGen system may ingest a ClinVar classification, normalize identifiers, and serialize the result as a local record. Separate RecordMetadata objects describe the ClinGen anchor record and the particular ClinVar source record. If ClinGen instead evaluates evidence to generate a new classification, that knowledge-generation activity is information-level provenance, distinct from any associated record-level retrieval and serialization activities.        </li>
+<li>SEPIO distinguishes an InformationEntity from its concrete representations. An enduring information entity, such as a Statement as an Information Entity, represents abstracted information independently of a particular encoding in a serialized record. Such a Statement may be updated or represented in multiple serializations over time. Each RecordMetadata object describes one such  concrete encoding - which may be text on a web page, an object in a JSON document, a row in a  database - not describe the enduring information entity itself.</li>
+<li>For example, a ClinGen system may ingest a ClinVar variant classification statement, normalize identifiers, and serialize the result as a local record. Separate RecordMetadata objects describe the ClinGen anchor record and the particular ClinVar source record. If ClinGen instead evaluates evidence to generate a new classification statement, that knowledge-generation activity is information-level provenance, distinct from any associated record-level retrieval and serialization activities.        </li>
 <li>Each new serialization constitutes a new concrete record, even if it is content- and byte-identical to an earlier serialization. Metadata about the underlying information, such as when a claim was first generated, belongs on the InformationEntity rather than on its RecordMetadata object.</li>
 <li>Terminology: the 'anchor record' is the local record whose provenance is being represented. The 'described record' is the particular concrete record that a given RecordMetadata object describes, whether it is the anchor record or an upstream source record. A 'source record' is an upstream record from which information was obtained. 'Local' and 'external' records reside within or outside the current implementing system or dataset, respectively; an 'external' record is not necessarily a source record.</li>
 </ul>
@@ -481,7 +481,7 @@
 <hr/>
 <p><a href="../../slots/record_name/">record_name</a> --&gt; <a href="../../types/String/">String</a> [0..1] <br/></p>
 <blockquote>
-<p>A human-readable name or title assigned to the described record.</p>
+<p>A human-readable name or title assigned to the described record by its home system.</p>
 </blockquote>
 <hr/>
 <p><a href="../../slots/record_resource/">record_resource</a> --&gt; <a href="../InformationResource/">InformationResource</a> [0..1] <br/></p>
@@ -592,7 +592,7 @@
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* Examples include writing a file, validating the resulting representation, or managing its release. Use information-level contributions for the creation or assessment of the underlying information content.<br/>
+* Examples include writing a file, validating the resulting representation, or managing its release. Use information-level Contributions for the creation or assessment of the underlying information content.<br/>
 * The attachment of a Contribution here establishes its record-level context. Contribution.contribution_made_to takes an InformationEntity, not a RecordMetadata object; do not use it to identify the concrete record as if it were the underlying information entity.<br/>
 </details>
 <hr/>
@@ -611,10 +611,10 @@
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* This attribute holds a flat collection of RetrievalSource objects representing the direct ingest source or sources, and other known upstream resources. It may capture retrieval activities by the implementing system as well as earlier activities in external systems. Populate details only to the extent that they are known.<br/>
-* The retrieval context is relative to the described record (typically the anchor record). A single RetrievalSource may identify a direct ingest source. Additional objects can identify known upstream sources without specifying their order, or can describe a linear path using immediate_upstream_resource on the relevant objects.<br/>
-* RetrievalSource objects may be reused across records if the complete retrieval context they describe applies to each record. A shared resource alone is not sufficient to establish that retrieval contexts are the same.<br/>
 * This attribute captures retrieval and transformation provenance at the concrete record level. Use information-level provenance to represent activities that generate or assess the underlying knowledge, including the evidence used.<br/>
+* This attribute holds a flat collection of RetrievalSource objects representing the direct ingest source or sources, and other known upstream resources. It may capture retrieval activities by the implementing system as well as earlier activities in external systems. Populate details only to the extent that they are known.<br/>
+* The retrieval context is relative to the described record (typically the anchor record). A single RetrievalSource may identify a direct ingest source. Additional RetrievalSource objects can  be created to describe known upstream sources without, and  the order in which records were retrieved form them (using immediate_upstream_resource).<br/>
+* RetrievalSource objects may be reused across records if the complete retrieval context they describe applies to each record. A shared resource alone is not sufficient to establish that retrieval contexts are the same.<br/>
 </details>
 <hr/>
 <h2 id="usages">Usages</h2>
@@ -780,18 +780,18 @@
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Record Metadata</span>
 <span class="nt">comments</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SEPIO distinguishes an InformationEntity from its concrete representations. An enduring</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">information entity, such as a data record at the information level, represents information</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">independently of a particular encoding in a serialized record. It may be updated</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or represented in multiple serializations over time. Each RecordMetadata object</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">describes one concrete representation, such as text on a web page, an object in</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">a JSON document, a row in a database,  or even a handwritten note - not the enduring</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">information entity itself.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'For</span><span class="nv"> </span><span class="s">example,</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">ClinGen</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">may</span><span class="nv"> </span><span class="s">ingest</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">ClinVar</span><span class="nv"> </span><span class="s">classification,</span><span class="nv"> </span><span class="s">normalize</span><span class="nv"> </span><span class="s">identifiers,</span>
-<span class="w">  </span><span class="s">and</span><span class="nv"> </span><span class="s">serialize</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">result</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">local</span><span class="nv"> </span><span class="s">record.</span><span class="nv"> </span><span class="s">Separate</span><span class="nv"> </span><span class="s">RecordMetadata</span><span class="nv"> </span><span class="s">objects</span><span class="nv"> </span><span class="s">describe</span>
-<span class="w">  </span><span class="s">the</span><span class="nv"> </span><span class="s">ClinGen</span><span class="nv"> </span><span class="s">anchor</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">particular</span><span class="nv"> </span><span class="s">ClinVar</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">record.</span><span class="nv"> </span><span class="s">If</span><span class="nv"> </span><span class="s">ClinGen</span><span class="nv"> </span><span class="s">instead</span>
-<span class="w">  </span><span class="s">evaluates</span><span class="nv"> </span><span class="s">evidence</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">generate</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">new</span><span class="nv"> </span><span class="s">classification,</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">knowledge-generation</span><span class="nv"> </span><span class="s">activity</span>
-<span class="w">  </span><span class="s">is</span><span class="nv"> </span><span class="s">information-level</span><span class="nv"> </span><span class="s">provenance,</span><span class="nv"> </span><span class="s">distinct</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">any</span><span class="nv"> </span><span class="s">associated</span><span class="nv"> </span><span class="s">record-level</span><span class="nv"> </span><span class="s">retrieval</span>
-<span class="w">  </span><span class="s">and</span><span class="nv"> </span><span class="s">serialization</span><span class="nv"> </span><span class="s">activities.</span><span class="nv">        </span><span class="s">'</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">information entity, such as a Statement as an Information Entity, represents abstracted</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">information independently of a particular encoding in a serialized record. Such</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">a Statement may be updated or represented in multiple serializations over time.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Each RecordMetadata object describes one such  concrete encoding - which may be</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">text on a web page, an object in a JSON document, a row in a  database - not describe</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the enduring information entity itself.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'For</span><span class="nv"> </span><span class="s">example,</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">ClinGen</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">may</span><span class="nv"> </span><span class="s">ingest</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">ClinVar</span><span class="nv"> </span><span class="s">variant</span><span class="nv"> </span><span class="s">classification</span><span class="nv"> </span><span class="s">statement,</span>
+<span class="w">  </span><span class="s">normalize</span><span class="nv"> </span><span class="s">identifiers,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">serialize</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">result</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">local</span><span class="nv"> </span><span class="s">record.</span><span class="nv"> </span><span class="s">Separate</span><span class="nv"> </span><span class="s">RecordMetadata</span>
+<span class="w">  </span><span class="s">objects</span><span class="nv"> </span><span class="s">describe</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">ClinGen</span><span class="nv"> </span><span class="s">anchor</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">particular</span><span class="nv"> </span><span class="s">ClinVar</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">record.</span>
+<span class="w">  </span><span class="s">If</span><span class="nv"> </span><span class="s">ClinGen</span><span class="nv"> </span><span class="s">instead</span><span class="nv"> </span><span class="s">evaluates</span><span class="nv"> </span><span class="s">evidence</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">generate</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">new</span><span class="nv"> </span><span class="s">classification</span><span class="nv"> </span><span class="s">statement,</span>
+<span class="w">  </span><span class="s">that</span><span class="nv"> </span><span class="s">knowledge-generation</span><span class="nv"> </span><span class="s">activity</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">information-level</span><span class="nv"> </span><span class="s">provenance,</span><span class="nv"> </span><span class="s">distinct</span><span class="nv"> </span><span class="s">from</span>
+<span class="w">  </span><span class="s">any</span><span class="nv"> </span><span class="s">associated</span><span class="nv"> </span><span class="s">record-level</span><span class="nv"> </span><span class="s">retrieval</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">serialization</span><span class="nv"> </span><span class="s">activities.</span><span class="nv">        </span><span class="s">'</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Each new serialization constitutes a new concrete record, even if it is content-</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and byte-identical to an earlier serialization. Metadata about the underlying information,</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">such as when a claim was first generated, belongs on the InformationEntity rather</span>
@@ -862,7 +862,8 @@
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">  </span><span class="nt">record_name</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_name</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A human-readable name or title assigned to the described record.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A human-readable name or title assigned to the described record by</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">its home system.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -1080,7 +1081,7 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">review, or administrative management of the described record.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Examples include writing a file, validating the resulting representation, or</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">managing its release. Use information-level contributions for the creation or</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">managing its release. Use information-level Contributions for the creation or</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">assessment of the underlying information content.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The attachment of a Contribution here establishes its record-level context.</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Contribution.contribution_made_to takes an InformationEntity, not a RecordMetadata</span>
@@ -1116,6 +1117,9 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record was retrieved, together with metadata about the relevant retrieval steps</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and source roles.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute captures retrieval and transformation provenance at the concrete</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record level. Use information-level provenance to represent activities that</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">generate or assess the underlying knowledge, including the evidence used.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute holds a flat collection of RetrievalSource objects representing</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the direct ingest source or sources, and other known upstream resources. It</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">may capture retrieval activities by the implementing system as well as earlier</span>
@@ -1123,15 +1127,11 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">are known.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The retrieval context is relative to the described record (typically the anchor</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record). A single RetrievalSource may identify a direct ingest source. Additional</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">objects can identify known upstream sources without specifying their order,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or can describe a linear path using immediate_upstream_resource on the relevant</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">objects.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">RetrievalSource objects can  be created to describe known upstream sources without,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and  the order in which records were retrieved form them (using immediate_upstream_resource).</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RetrievalSource objects may be reused across records if the complete retrieval</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">context they describe applies to each record. A shared resource alone is not</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">sufficient to establish that retrieval contexts are the same.</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute captures retrieval and transformation provenance at the concrete</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record level. Use information-level provenance to represent activities that</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">generate or assess the underlying knowledge, including the evidence used.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -1152,18 +1152,18 @@
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Record Metadata</span>
 <span class="nt">comments</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SEPIO distinguishes an InformationEntity from its concrete representations. An enduring</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">information entity, such as a data record at the information level, represents information</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">independently of a particular encoding in a serialized record. It may be updated</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or represented in multiple serializations over time. Each RecordMetadata object</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">describes one concrete representation, such as text on a web page, an object in</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">a JSON document, a row in a database,  or even a handwritten note - not the enduring</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">information entity itself.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'For</span><span class="nv"> </span><span class="s">example,</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">ClinGen</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">may</span><span class="nv"> </span><span class="s">ingest</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">ClinVar</span><span class="nv"> </span><span class="s">classification,</span><span class="nv"> </span><span class="s">normalize</span><span class="nv"> </span><span class="s">identifiers,</span>
-<span class="w">  </span><span class="s">and</span><span class="nv"> </span><span class="s">serialize</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">result</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">local</span><span class="nv"> </span><span class="s">record.</span><span class="nv"> </span><span class="s">Separate</span><span class="nv"> </span><span class="s">RecordMetadata</span><span class="nv"> </span><span class="s">objects</span><span class="nv"> </span><span class="s">describe</span>
-<span class="w">  </span><span class="s">the</span><span class="nv"> </span><span class="s">ClinGen</span><span class="nv"> </span><span class="s">anchor</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">particular</span><span class="nv"> </span><span class="s">ClinVar</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">record.</span><span class="nv"> </span><span class="s">If</span><span class="nv"> </span><span class="s">ClinGen</span><span class="nv"> </span><span class="s">instead</span>
-<span class="w">  </span><span class="s">evaluates</span><span class="nv"> </span><span class="s">evidence</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">generate</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">new</span><span class="nv"> </span><span class="s">classification,</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">knowledge-generation</span><span class="nv"> </span><span class="s">activity</span>
-<span class="w">  </span><span class="s">is</span><span class="nv"> </span><span class="s">information-level</span><span class="nv"> </span><span class="s">provenance,</span><span class="nv"> </span><span class="s">distinct</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">any</span><span class="nv"> </span><span class="s">associated</span><span class="nv"> </span><span class="s">record-level</span><span class="nv"> </span><span class="s">retrieval</span>
-<span class="w">  </span><span class="s">and</span><span class="nv"> </span><span class="s">serialization</span><span class="nv"> </span><span class="s">activities.</span><span class="nv">        </span><span class="s">'</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">information entity, such as a Statement as an Information Entity, represents abstracted</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">information independently of a particular encoding in a serialized record. Such</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">a Statement may be updated or represented in multiple serializations over time.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Each RecordMetadata object describes one such  concrete encoding - which may be</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">text on a web page, an object in a JSON document, a row in a  database - not describe</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the enduring information entity itself.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'For</span><span class="nv"> </span><span class="s">example,</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">ClinGen</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">may</span><span class="nv"> </span><span class="s">ingest</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">ClinVar</span><span class="nv"> </span><span class="s">variant</span><span class="nv"> </span><span class="s">classification</span><span class="nv"> </span><span class="s">statement,</span>
+<span class="w">  </span><span class="s">normalize</span><span class="nv"> </span><span class="s">identifiers,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">serialize</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">result</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">local</span><span class="nv"> </span><span class="s">record.</span><span class="nv"> </span><span class="s">Separate</span><span class="nv"> </span><span class="s">RecordMetadata</span>
+<span class="w">  </span><span class="s">objects</span><span class="nv"> </span><span class="s">describe</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">ClinGen</span><span class="nv"> </span><span class="s">anchor</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">particular</span><span class="nv"> </span><span class="s">ClinVar</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">record.</span>
+<span class="w">  </span><span class="s">If</span><span class="nv"> </span><span class="s">ClinGen</span><span class="nv"> </span><span class="s">instead</span><span class="nv"> </span><span class="s">evaluates</span><span class="nv"> </span><span class="s">evidence</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">generate</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">new</span><span class="nv"> </span><span class="s">classification</span><span class="nv"> </span><span class="s">statement,</span>
+<span class="w">  </span><span class="s">that</span><span class="nv"> </span><span class="s">knowledge-generation</span><span class="nv"> </span><span class="s">activity</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">information-level</span><span class="nv"> </span><span class="s">provenance,</span><span class="nv"> </span><span class="s">distinct</span><span class="nv"> </span><span class="s">from</span>
+<span class="w">  </span><span class="s">any</span><span class="nv"> </span><span class="s">associated</span><span class="nv"> </span><span class="s">record-level</span><span class="nv"> </span><span class="s">retrieval</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">serialization</span><span class="nv"> </span><span class="s">activities.</span><span class="nv">        </span><span class="s">'</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Each new serialization constitutes a new concrete record, even if it is content-</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and byte-identical to an earlier serialization. Metadata about the underlying information,</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">such as when a claim was first generated, belongs on the InformationEntity rather</span>
@@ -1237,7 +1237,8 @@
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">  </span><span class="nt">record_name</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">record_name</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A human-readable name or title assigned to the described record.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A human-readable name or title assigned to the described record by</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">its home system.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -1467,7 +1468,7 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">review, or administrative management of the described record.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Examples include writing a file, validating the resulting representation, or</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">managing its release. Use information-level contributions for the creation or</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">managing its release. Use information-level Contributions for the creation or</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">assessment of the underlying information content.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The attachment of a Contribution here establishes its record-level context.</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Contribution.contribution_made_to takes an InformationEntity, not a RecordMetadata</span>
@@ -1505,6 +1506,9 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record was retrieved, together with metadata about the relevant retrieval steps</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and source roles.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute captures retrieval and transformation provenance at the concrete</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record level. Use information-level provenance to represent activities that</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">generate or assess the underlying knowledge, including the evidence used.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute holds a flat collection of RetrievalSource objects representing</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the direct ingest source or sources, and other known upstream resources. It</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">may capture retrieval activities by the implementing system as well as earlier</span>
@@ -1512,15 +1516,11 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">are known.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The retrieval context is relative to the described record (typically the anchor</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record). A single RetrievalSource may identify a direct ingest source. Additional</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">objects can identify known upstream sources without specifying their order,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or can describe a linear path using immediate_upstream_resource on the relevant</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">objects.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">RetrievalSource objects can  be created to describe known upstream sources without,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and  the order in which records were retrieved form them (using immediate_upstream_resource).</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RetrievalSource objects may be reused across records if the complete retrieval</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">context they describe applies to each record. A shared resource alone is not</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">sufficient to establish that retrieval contexts are the same.</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute captures retrieval and transformation provenance at the concrete</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record level. Use information-level provenance to represent activities that</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">generate or assess the underlying knowledge, including the evidence used.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>

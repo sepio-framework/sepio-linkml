@@ -499,10 +499,10 @@
 <p><em>The resources through which information used in producing the described record was retrieved, together with metadata about the relevant retrieval steps and source roles.</em></p>
 <h2 id="comments">Comments</h2>
 <ul>
-<li>This attribute holds a flat collection of RetrievalSource objects representing the direct ingest source or sources, and other known upstream resources. It may capture retrieval activities by the implementing system as well as earlier activities in external systems. Populate details only to the extent that they are known.</li>
-<li>The retrieval context is relative to the described record (typically the anchor record). A single RetrievalSource may identify a direct ingest source. Additional objects can identify known upstream sources without specifying their order, or can describe a linear path using immediate_upstream_resource on the relevant objects.</li>
-<li>RetrievalSource objects may be reused across records if the complete retrieval context they describe applies to each record. A shared resource alone is not sufficient to establish that retrieval contexts are the same.</li>
 <li>This attribute captures retrieval and transformation provenance at the concrete record level. Use information-level provenance to represent activities that generate or assess the underlying knowledge, including the evidence used.</li>
+<li>This attribute holds a flat collection of RetrievalSource objects representing the direct ingest source or sources, and other known upstream resources. It may capture retrieval activities by the implementing system as well as earlier activities in external systems. Populate details only to the extent that they are known.</li>
+<li>The retrieval context is relative to the described record (typically the anchor record). A single RetrievalSource may identify a direct ingest source. Additional RetrievalSource objects can  be created to describe known upstream sources without, and  the order in which records were retrieved form them (using immediate_upstream_resource).</li>
+<li>RetrievalSource objects may be reused across records if the complete retrieval context they describe applies to each record. A shared resource alone is not sufficient to establish that retrieval contexts are the same.</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/slot/record_retrieval_sources">sepio_linkml:slot/record_retrieval_sources</a></p>
 <!-- no inheritance hierarchy -->
@@ -564,20 +564,20 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">record was retrieved, together with metadata about the relevant retrieval steps</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and source roles.</span>
 <span class="nt">comments</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute captures retrieval and transformation provenance at the concrete</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">record level. Use information-level provenance to represent activities that generate</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or assess the underlying knowledge, including the evidence used.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute holds a flat collection of RetrievalSource objects representing the</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">direct ingest source or sources, and other known upstream resources. It may capture</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">retrieval activities by the implementing system as well as earlier activities in</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">external systems. Populate details only to the extent that they are known.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The retrieval context is relative to the described record (typically the anchor</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">record). A single RetrievalSource may identify a direct ingest source. Additional</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">objects can identify known upstream sources without specifying their order, or can</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">describe a linear path using immediate_upstream_resource on the relevant objects.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">RetrievalSource objects can  be created to describe known upstream sources without,</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and  the order in which records were retrieved form them (using immediate_upstream_resource).</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RetrievalSource objects may be reused across records if the complete retrieval context</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">they describe applies to each record. A shared resource alone is not sufficient</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">to establish that retrieval contexts are the same.</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute captures retrieval and transformation provenance at the concrete</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">record level. Use information-level provenance to represent activities that generate</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or assess the underlying knowledge, including the evidence used.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>

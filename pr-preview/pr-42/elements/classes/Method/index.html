@@ -594,7 +594,7 @@
 * This attribute may identify sources from which the information represented by the Information Entity was obtained, or sources from which evidence used to generate or assess that information was obtained.<br/>
 * Use sources when information from the source was actually used to obtain, generate, or assess the Information Entity, including when it is not known whether the retrieved information was the information itself or evidence supporting it. Use reported_in for sources known to report the information, without implying that they were used.<br/>
 * For a Statement, use evidence_sources when it is known that a source provided information used as evidence in generating or assessing the Statement.<br/>
-* Use record_metadata.record_retrieval_sources for provenance of the retrieval and transformation of particular concrete records. This is distinct from, and may complement, information-level provenance captured by sources and evidence_sources.<br/>
+* Use RecordMetadata.record_retrieval_sources for provenance of the retrieval and transformation of particular concrete records of an Information Entity. This is distinct from, and may complement, information-level provenance that describes how the underlying information represented was generated.<br/>
 </details>
 <p><a href="../../slots/information_quality/">information_quality</a> --&gt; <a href="../Coding/">Coding</a> [0..1] <br/></p>
 <blockquote>
@@ -1150,9 +1150,10 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">that they were used.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">For a Statement, use evidence_sources when it is known that a source provided</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">information used as evidence in generating or assessing the Statement.</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use record_metadata.record_retrieval_sources for provenance of the retrieval</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and transformation of particular concrete records. This is distinct from, and</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">may complement, information-level provenance captured by sources and evidence_sources.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use RecordMetadata.record_retrieval_sources for provenance of the retrieval</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and transformation of particular concrete records of an Information Entity.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">This is distinct from, and may complement, information-level provenance that</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">describes how the underlying information represented was generated.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>

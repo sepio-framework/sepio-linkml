@@ -329,6 +329,10 @@ classes:
           - >-
             For a Statement, use evidence_sources when it is known that a source provided
             information used as evidence in generating or assessing the Statement.
+          - >-
+            Use record_metadata.record_retrieval_sources for provenance of the retrieval and
+            transformation of particular concrete records. This is distinct from, and may
+            complement, information-level provenance captured by sources and evidence_sources.
         status: Draft
         range: DataSource
         required: false
@@ -379,6 +383,10 @@ classes:
             underlying, enduring information. Retrieving and normalizing an existing classification
             without generating a new claim is a record-level activity; evaluating evidence to make a new
             classification is an information-level activity. A workflow may involve both.
+          - >-
+            Use record_retrieval_sources within the RecordMetadata object to describe the actual
+            retrieval path and associated metadata for the anchor record, including upstream
+            retrieval steps when known.
         status: Draft
         range: RecordMetadata
         required: false
@@ -389,20 +397,25 @@ classes:
           were used in producing the local record representing the Information Entity.
         comments:
           - >-
-            Use this attribute to describe actual source records used to geenrate the information reported
-            in the anchor record, not merely other records known to convey equivalent information. Source
-            records are often external to the current system or dataset, but may also be records within it
-            that supplied inputs.
+            Use this attribute to describe actual source records used in producing the anchor
+            record and the information it reports, not merely other records known to convey
+            equivalent information. Source records are often external to the current system or
+            dataset, but may also be records within it that supplied inputs.
           - >-
             In the ClinGen example, this attribute may describe the ClinVar record or records
             from which the local representation was derived, including their identifiers,
             versions, serialization metadata, and administrative status where known.
           - >-
             This is a lightweight way to capture source record metadata without requiring a
-            full account of the retrieval and transformation process. Use the record_identifier
-            and resource or dataset context to distinguish source records where possible.
-            For identifiers alone, source_record_ids on the RecordMetadata object provides
-            a shorter alternative. Avoid duplicating metadata unnecessarily.
+            full account of the retrieval and transformation process. Use record_identifier,
+            record_resource, and record_dataset to distinguish source records where possible.
+            For identifiers alone, use record_metadata.source_record_ids.
+          - >-
+            When recording retrieval provenance, use record_metadata.record_retrieval_sources
+            and the source_records attributes of its RetrievalSource objects to associate
+            source record metadata with the resources and retrieval activities that supplied it.
+            Do not duplicate the same RecordMetadata in source_record_metadata if the detailed
+            retrieval structure already provides it.
         status: Draft
         range: RecordMetadata
         required: false
@@ -909,9 +922,9 @@ classes:
           other associated services.
         comments:
           - >-
-            These URLs describe points of access to the resource. The specific URL or endpoint
-            used in a particular retrieval activity should be captured in the provenance of that
-            activity.
+            These URLs describe points of access to the resource. Use
+            RetrievalSource.source_access_url for the specific URL or endpoint used in a
+            particular retrieval activity.
         status: Draft
         range: uri
         required: false
@@ -936,7 +949,8 @@ classes:
             This property describes direct content sourcing relationships at the resource level.
             It does not establish the retrieval or knowledge provenance of any particular item
             of information provided by the resource, nor does it imply that each item derives
-            from every listed resource.
+            from every listed resource. Use RetrievalSource.immediate_upstream_resource to
+            identify the immediate upstream resource in a particular record's retrieval path.
         status: Draft
         range: InformationResource
         required: false
@@ -2271,10 +2285,10 @@ classes:
           - >-
             A native identifier may persist across versions and serializations and need not
             uniquely identify the concrete representation or the RecordMetadata object. Use
-            record_version, resource, dataset, record_format, record_urls, and serialization date
-            as appropriate to disambiguate the described record. For instance, ClinVar may use
-            the same accession and version for equivalent information exported on different dates
-            or in different formats.
+            record_version, record_resource, record_dataset, record_format, record_urls, and
+            date_record_serialized as appropriate to disambiguate the described record. For
+            instance, ClinVar may use the same accession and version for equivalent information
+            exported on different dates or in different formats.
         status: Draft
         range: string
         required: false
@@ -2450,13 +2464,15 @@ classes:
           derived through retrieval, ingest, or transformation.
         comments:
           - >-
-            This attribute is a lightweight alternative to describing source record provenance in
-            detail using  a RetreivalSource object. Prefer qualified identifiers or provide enough
-            resource and dataset context for each identifier to be interpreted unambiguously. 
-            Identifiers alone may not distinguish versions or particular serializations.
+            This attribute is a lightweight alternative to describing source record provenance
+            in detail using RetrievalSource objects. Prefer qualified identifiers or provide
+            enough context for each identifier to be interpreted unambiguously. Identifiers
+            alone may not distinguish versions or particular serializations.
           - >-
-            Use structured source_record_metadata on the InformationEntity when further metadata
-            about external records that soruces the anchor record is needed. 
+            Use InformationEntity.source_record_metadata for structured metadata about source
+            records used to produce the anchor record, or record_retrieval_sources to associate
+            particular source records with the resources and retrieval activities that supplied
+            them. Avoid duplicating information already captured in those structures.
         status: Draft
         range: string
         required: false
@@ -2490,6 +2506,33 @@ classes:
             concrete record, not the scientific validity of the information it conveys.
         status: Draft
         range: RecordStatus
+        required: false
+        multivalued: true
+      record_retrieval_sources:
+        description: >-
+          The resources through which information used in producing the described record was
+          retrieved, together with metadata about the relevant retrieval steps and source roles.
+        comments:
+          - >-
+            This attribute holds a flat collection of RetrievalSource objects representing the
+            direct ingest source or sources, and other known upstream resources. It may capture
+            retrieval activities by the implementing system as well as earlier activities in
+            external systems. Populate details only to the extent that they are known.
+          - >-
+            The retrieval context is relative to the described record (typically the anchor
+            record). A single RetrievalSource may identify a direct ingest source. Additional
+            objects can identify known upstream sources without specifying their order, or can
+            describe a linear path using immediate_upstream_resource on the relevant objects.
+          - >-
+            RetrievalSource objects may be reused across records if the complete retrieval
+            context they describe applies to each record. A shared resource alone is not
+            sufficient to establish that retrieval contexts are the same.
+          - >-
+            This attribute captures retrieval and transformation provenance at the concrete
+            record level. Use information-level provenance to represent activities that
+            generate or assess the underlying knowledge, including the evidence used.
+        status: Draft
+        range: RetrievalSource
         required: false
         multivalued: true
 
@@ -2542,11 +2585,11 @@ classes:
           A term indicating the administrative or technical status of the described record.
         comments:
           - >-
-            Use a term appropriate to the implementing system and status_type (e.g. provisional,
-            approved, archived, or validation failed). Core permits textual values and Coding
-            objects; profiles can define specific controlled vocabularies or enumerations and
-            constrain their use. A textual description may be provided instead of a structured
-            status value where appropriate.
+            Use a term appropriate to the implementing system and record_status_type (e.g.
+            provisional, approved, archived, or validation failed). Core permits textual values
+            and Coding objects; profiles can define specific controlled vocabularies or
+            enumerations and constrain their use. A textual description may be provided
+            instead of a structured status value where appropriate.
         status: Draft
         range: Any
         any_of:
@@ -2648,6 +2691,277 @@ classes:
             scientific information rather than its record status.
         status: Draft
         range: Contribution
+        required: false
+        multivalued: true
+
+  RetrievalSource:
+    description: >-
+      A reusable structure describing a particular InformationResource's role in providing
+      information used in producing a concrete record, together with details of the relevant
+      retrieval activity and upstream source relationships, where known.
+    title: Retrieval Source
+    comments:
+      - >-
+        A RetrievalSource describes a resource in a particular retrieval context, rather than
+        describing the resource itself. The source_resource attribute references the
+        InformationResource. The described record is the concrete record whose RecordMetadata
+        references the RetrievalSource, typically the anchor record in the local dataset.
+      - >-
+        The focus of this structure is the retrieval, movement, and transformation of
+        information in concrete records (e.g. extraction, transformation, and loading of
+        existing data), not the scientific processes through which the underlying information
+        was first generated or assessed. A workflow involving both retrieval and generation of
+        new knowledge may require both record-level and information-level provenance.
+      - >-
+        The model supports progressively detailed provenance. Implementers may identify just
+        the direct ingest source, identify additional known upstream sources without asserting
+        their order, reconstruct a known linear retrieval path, or supply additional details
+        for individual steps. The same flat collection of RetrievalSource objects supports
+        each level of detail; the collection itself does not specify an order.
+      - >-
+        An illustrative case is ClinGen importing and normalizing a ClinVar classification. The
+        local ClinGen record's RecordMetadata can reference a RetrievalSource identifying
+        ClinVar as the direct ingest source and, when known, describe the source dataset,
+        ClinVar source record, access URL, retrieval date, and retrieving agents and methods.
+      - >-
+        Where records share the same retrieval context, implementers may represent it once
+        using a reusable RetrievalSource object and reference it from each relevant record.
+        Reuse is appropriate only when all reported details, including the source role,
+        direct ingest designation, upstream relationships, and any source record identifiers,
+        apply to each referencing record. Profiles may specify how such objects are packaged,
+        represented, and resolved; Core does not prescribe inlining or reference serialization.
+    status: Draft
+    is_a: Utility
+    attributes:
+      id:
+        description: >-
+          The logical identifier of the RetrievalSource object within the implementing system.
+        comments:
+          - >-
+            This identifier identifies the contextual retrieval description, not the source
+            InformationResource. Use source_resource for the resource itself. Distinct retrieval
+            contexts may use the same source_resource but require different logical identifiers.
+          - >-
+            The identifier permits a RetrievalSource object to be referenced by multiple records
+            that share its retrieval context. Profiles determine whether the object is serialized
+            inline or by reference.
+        status: Draft
+        range: string
+        identifier: true
+        required: true
+        multivalued: false
+      description:
+        description: >-
+          A free-text description of the retrieval activity, source role, or related
+          transformation and provenance context.
+        comments:
+          - >-
+            Use this attribute to supplement the structured attributes with details such as
+            the purpose of a retrieval, how information was transformed, or limitations in
+            what is known about upstream activities.
+        status: Draft
+        range: string
+        required: false
+        multivalued: false
+      source_resource:
+        description: >-
+          The InformationResource that supplied information in the retrieval context described
+          by this RetrievalSource.
+        comments:
+          - >-
+            Reference the resource generally or a particular version or release when known.
+            Use the InformationResource's logical id to identify the intended instance
+            unambiguously. The resource_id of an InformationResource, such as an InfoRes
+            identifier, may remain the same across its versions or releases.
+          - >-
+            This is distinct from record_resource on RecordMetadata, which identifies the
+            resource in which the record described by that RecordMetadata is maintained or
+            made available.
+        status: Draft
+        range: InformationResource
+        required: true
+        multivalued: false
+      resource_roles:
+        description: >-
+          The role or roles played by the source resource in providing the information used
+          in producing the described record.
+        comments:
+          - >-
+            Roles are specific to the information of interest and its retrieval context. They
+            are not intrinsic attributes of an InformationResource. A resource may play more
+            than one role, for example when a retrieval combines information it originated
+            with information it aggregated from elsewhere.
+          - >-
+            Direct ingest is an independent consideration and is captured by is_ingest_source,
+            rather than by a resource role. A role does not assert evidence strength,
+            evidence direction, or the scientific validity of the retrieved information.
+        status: Draft
+        range: ResourceRoleEnum
+        required: false
+        multivalued: true
+      is_ingest_source:
+        description: >-
+          Indicates whether the source resource directly supplied information to the system
+          producing the described record.
+        comments:
+          - >-
+            True indicates that the resource was the direct ingest source for the described
+            record. False indicates that it was not the direct ingest source; omission means
+            that this has not been specified. More than one resource may directly supply
+            inputs used to produce a record.
+          - >-
+            This flag is independent of resource_roles. A direct ingest source may be a
+            primary source, an aggregator source, or a supporting data source.
+        status: Draft
+        range: boolean
+        required: false
+        multivalued: false
+      immediate_upstream_resource:
+        description: >-
+          The InformationResource that directly supplied the information of interest to
+          source_resource in the retrieval path relevant to the described record.
+        comments:
+          - >-
+            This relationship is specific to the information involved in this retrieval
+            context. It does not assert a general sourcing relationship for all information
+            provided by the resource. Use InformationResource.upstream_resources for general
+            resource-level sourcing relationships.
+          - >-
+            To reconstruct a linear retrieval chain, start at a RetrievalSource marked as a
+            direct ingest source and find the RetrievalSource in the same described record's
+            record_retrieval_sources collection whose source_resource matches the
+            immediate_upstream_resource. Repeat for each known step. For example, if a local
+            system imports a claim through an aggregator that obtained it from ClinVar, the
+            aggregator's RetrievalSource can identify ClinVar as its immediate upstream
+            resource, with a separate RetrievalSource object describing ClinVar.
+          - >-
+            Match resource instances unambiguously, using their logical identifiers and
+            relevant versions or releases, rather than only version-independent resource_id
+            values. If a resource has multiple RetrievalSource objects in this collection,
+            the intended preceding step must be identifiable for the chain to be unambiguous.
+            Avoid ambiguous or cyclic paths. An omitted immediate upstream resource or a
+            missing matching RetrievalSource may reflect incomplete knowledge, not necessarily
+            the beginning of the chain.
+          - >-
+            This single-valued attribute supports linear chains and identification of one known
+            immediate upstream resource. It cannot fully express multiple upstream inputs to
+            a single step or disambiguate repeated occurrences of the same resource instance
+            in a chain. More complex retrieval graphs may require a specialized profile or
+            future model extension. These cross-object consistency conditions are not
+            automatically enforced by the Core schema.
+        status: Draft
+        range: InformationResource
+        required: false
+        multivalued: false
+      source_dataset:
+        description: >-
+          The particular DataSet or data file made available by source_resource from which the
+          information of interest was retrieved.
+        comments:
+          - >-
+            Specify the relevant dataset version or release where known. A dataset version is
+            distinct from the version of the resource and of an individual source record.
+            If inputs span different datasets, use separate RetrievalSource objects as needed.
+        status: Draft
+        range: DataSet
+        required: false
+        multivalued: false
+      source_records:
+        description: >-
+          Metadata about specific concrete records obtained from source_resource and used in
+          producing the described record.
+        comments:
+          - >-
+            Use RecordMetadata objects to identify and describe the particular source records,
+            including native identifiers, versions, format, and other record-level metadata.
+            If multiple records from the same retrieval context supplied inputs, they may be
+            captured together here.
+          - >-
+            Use record_resource and record_dataset on a source RecordMetadata object when
+            needed to distinguish its context; avoid repeating source_resource and source_dataset
+            when the context is already unambiguous. Do not duplicate these source records in
+            InformationEntity.source_record_metadata simply because their metadata is available
+            through the retrieval structure.
+          - >-
+            It is not necessary to populate record_retrieval_sources recursively on source
+            records to construct a retrieval chain. Use the flat collection on the described
+            record and immediate_upstream_resource for that purpose.
+        status: Draft
+        range: RecordMetadata
+        required: false
+        multivalued: true
+      source_access_url:
+        description: >-
+          The specific URL or endpoint through which the information of interest was retrieved
+          from source_resource.
+        comments:
+          - >-
+            This may identify an API request, download location, query endpoint, or web page
+            actually used in the relevant retrieval. It is distinct from the general URLs of
+            the InformationResource and URLs identifying particular source records.
+        status: Draft
+        range: uri
+        required: false
+        multivalued: false
+      source_record_urls:
+        description: >-
+          URLs identifying or presenting particular source records obtained from source_resource.
+        comments:
+          - >-
+            This is a lightweight way to identify source record locations without populating
+            source_records. Where detailed RecordMetadata objects are provided, use their
+            record_urls to associate URLs with the individual records. A source record URL
+            need not be the actual URL used to retrieve the information (source_access_url).
+        status: Draft
+        range: uri
+        required: false
+        multivalued: true
+      retrieval_date:
+        description: >-
+          The date or date and time when the information of interest was retrieved from
+          source_resource in the retrieval context described by this object.
+        comments:
+          - >-
+            This is the retrieval date for the particular step, not the date when the source
+            record was serialized, the source dataset was released, or the described record
+            was produced. For an upstream step, it may concern a retrieval performed by
+            another system before the information was ingested locally.
+          - >-
+            Use the most precise known value: datetime for a date and time, date for a complete
+            calendar date, or PartialDate for a known year or year and month. Do not invent missing
+            date or time components.
+        status: Draft
+        range: Any
+        any_of:
+          - range: datetime
+          - range: date
+          - range: PartialDate
+        required: false
+        multivalued: false
+      retrieved_by:
+        description: >-
+          An Agent who performed or participated in the retrieval of information from
+          source_resource in the relevant retrieval step.
+        comments:
+          - >-
+            This may identify human or software agents in the local system or an upstream
+            system. It need not be the agent that maintains the source resource, originally
+            generated the information, or produced the subsequent serialization.
+        status: Draft
+        range: Agent
+        required: false
+        multivalued: true
+      specified_by:
+        description: >-
+          A Method specifying the procedure followed in the relevant retrieval or associated
+          data transformation activity.
+        comments:
+          - >-
+            Examples include a data acquisition protocol, ingest specification, or documented
+            transformation procedure. Use information-level methods for the procedures through
+            which the underlying scientific information was generated or assessed.
+        status: Draft
+        range: Method
         required: false
         multivalued: true
 
@@ -2783,3 +3097,32 @@ enums:
         description: >-
           None of the listed values is permitted among the characteristics of a group member.
           An individual exhibiting any listed value does not satisfy this criterion.
+
+  ResourceRoleEnum:
+    description: >-
+      Roles an InformationResource may play in providing information used in producing a
+      concrete record in a particular retrieval context.
+    comments:
+      - >-
+        Roles concern the information of interest, not all content of an InformationResource.
+        A resource can play multiple roles in a retrieval context. Whether a resource was a
+        direct ingest source is captured independently by RetrievalSource.is_ingest_source.
+      - >-
+        These roles describe information sourcing and do not establish that the retrieved
+        information supports or disputes a claim, or provide a measure of its reliability.
+    status: Draft
+    permissible_values:
+      primary source:
+        description: >-
+          A resource that originally generated or made available the information of interest
+          as an original contribution, rather than obtaining that information as an existing
+          item from another resource.
+      aggregator source:
+        description: >-
+          A resource that obtained existing information of interest from one or more upstream
+          resources and made it available, potentially integrating, normalizing, or otherwise
+          transforming its representation.
+      supporting data source:
+        description: >-
+          A resource that supplied data or other information used as an input in generating
+          the information of interest, rather than supplying the resulting information itself.

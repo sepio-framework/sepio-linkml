@@ -435,7 +435,7 @@
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* These URLs describe points of access to the resource. The specific URL or endpoint used in a particular retrieval activity should be captured in the provenance of that activity.<br/>
+* These URLs describe points of access to the resource. Use RetrievalSource.source_access_url for the specific URL or endpoint used in a particular retrieval activity.<br/>
 </details>
 <hr/>
 <p><a href="../../slots/maintained_by/">maintained_by</a> --&gt; <a href="../Agent/">Agent</a> [*] <br/></p>
@@ -453,7 +453,7 @@
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* This property describes direct content sourcing relationships at the resource level. It does not establish the retrieval or knowledge provenance of any particular item of information provided by the resource, nor does it imply that each item derives from every listed resource.<br/>
+* This property describes direct content sourcing relationships at the resource level. It does not establish the retrieval or knowledge provenance of any particular item of information provided by the resource, nor does it imply that each item derives from every listed resource. Use RetrievalSource.immediate_upstream_resource to identify the immediate upstream resource in a particular record's retrieval path.<br/>
 </details>
 <hr/>
 <h3 id="inherited-slots">Inherited slots</h3>
@@ -531,6 +531,18 @@
 <tr>
 <td><a href="../RecordMetadata/">RecordMetadata</a></td>
 <td><a href="../../slots/record_resource/">record_resource</a></td>
+<td>range</td>
+<td><a href="./">InformationResource</a></td>
+</tr>
+<tr>
+<td><a href="../RetrievalSource/">RetrievalSource</a></td>
+<td><a href="../../slots/source_resource/">source_resource</a></td>
+<td>range</td>
+<td><a href="./">InformationResource</a></td>
+</tr>
+<tr>
+<td><a href="../RetrievalSource/">RetrievalSource</a></td>
+<td><a href="../../slots/immediate_upstream_resource/">immediate_upstream_resource</a></td>
 <td>range</td>
 <td><a href="./">InformationResource</a></td>
 </tr>
@@ -668,9 +680,8 @@
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">URLs providing access to the InformationResource, its interfaces,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">documentation, or other associated services.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">These URLs describe points of access to the resource. The specific URL or endpoint</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">used in a particular retrieval activity should be captured in the provenance</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of that activity.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">These URLs describe points of access to the resource. Use RetrievalSource.source_access_url</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">for the specific URL or endpoint used in a particular retrieval activity.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
@@ -704,7 +715,9 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This property describes direct content sourcing relationships at the resource</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">level. It does not establish the retrieval or knowledge provenance of any particular</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">item of information provided by the resource, nor does it imply that each item</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">derives from every listed resource.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">derives from every listed resource. Use RetrievalSource.immediate_upstream_resource</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to identify the immediate upstream resource in a particular record's retrieval</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">path.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -824,9 +837,8 @@
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">URLs providing access to the InformationResource, its interfaces,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">documentation, or other associated services.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">These URLs describe points of access to the resource. The specific URL or endpoint</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">used in a particular retrieval activity should be captured in the provenance</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of that activity.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">These URLs describe points of access to the resource. Use RetrievalSource.source_access_url</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">for the specific URL or endpoint used in a particular retrieval activity.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationResource</span>
@@ -862,7 +874,9 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This property describes direct content sourcing relationships at the resource</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">level. It does not establish the retrieval or knowledge provenance of any particular</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">item of information provided by the resource, nor does it imply that each item</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">derives from every listed resource.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">derives from every listed resource. Use RetrievalSource.immediate_upstream_resource</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to identify the immediate upstream resource in a particular record's retrieval</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">path.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -891,6 +905,7 @@
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationResource</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RetrievalSource</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
@@ -971,6 +986,7 @@
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordStatus</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RetrievalSource</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>

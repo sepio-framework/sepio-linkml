@@ -443,7 +443,7 @@
 </blockquote>
 <details>
 <summary>Implementation Guidance</summary>
-* Use a term appropriate to the implementing system and status_type (e.g. provisional, approved, archived, or validation failed). Core permits textual values and Coding objects; profiles can define specific controlled vocabularies or enumerations and constrain their use. A textual description may be provided instead of a structured status value where appropriate.<br/>
+* Use a term appropriate to the implementing system and record_status_type (e.g. provisional, approved, archived, or validation failed). Core permits textual values and Coding objects; profiles can define specific controlled vocabularies or enumerations and constrain their use. A textual description may be provided instead of a structured status value where appropriate.<br/>
 </details>
 <hr/>
 <p><a href="../../slots/record_status_start/">record_status_start</a> --&gt; <a href="../Any/">Any</a> or <br/><a href="../../types/Datetime/">Datetime</a> or <br/><a href="../../slots/date/">date</a> or <br/><a href="../../types/PartialDate/">PartialDate</a> [0..1] <br/></p>
@@ -578,6 +578,7 @@
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordStatus</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RetrievalSource</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
@@ -605,11 +606,11 @@
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A term indicating the administrative or technical status of the described</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use a term appropriate to the implementing system and status_type (e.g. provisional,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">approved, archived, or validation failed). Core permits textual values and Coding</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">objects; profiles can define specific controlled vocabularies or enumerations</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and constrain their use. A textual description may be provided instead of a</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">structured status value where appropriate.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use a term appropriate to the implementing system and record_status_type (e.g.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">provisional, approved, archived, or validation failed). Core permits textual</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">values and Coding objects; profiles can define specific controlled vocabularies</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or enumerations and constrain their use. A textual description may be provided</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">instead of a structured status value where appropriate.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -773,6 +774,7 @@
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordStatus</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RetrievalSource</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
@@ -801,11 +803,11 @@
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A term indicating the administrative or technical status of the described</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">record.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use a term appropriate to the implementing system and status_type (e.g. provisional,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">approved, archived, or validation failed). Core permits textual values and Coding</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">objects; profiles can define specific controlled vocabularies or enumerations</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and constrain their use. A textual description may be provided instead of a</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">structured status value where appropriate.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use a term appropriate to the implementing system and record_status_type (e.g.</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">provisional, approved, archived, or validation failed). Core permits textual</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">values and Coding objects; profiles can define specific controlled vocabularies</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or enumerations and constrain their use. A textual description may be provided</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">instead of a structured status value where appropriate.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>

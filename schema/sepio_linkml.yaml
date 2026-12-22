@@ -528,6 +528,26 @@ slots:
     multivalued: true
     inlined: true
     inlined_as_list: true
+  entity__assessments:
+    name: entity__assessments
+    description: An Assessment of a particular characteristic or dimension of the
+      Entity.
+    comments:
+    - Use this attribute to capture additional evaluations of the Entity, including
+      multiple assessments of the same characteristic by different agents, methods,
+      or over time. The Entity carrying the Assessment is the target of that evaluation.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    slot_uri: sepio-model:assessments
+    alias: assessments
+    owner: Entity
+    domain_of:
+    - Entity
+    range: Assessment
+    required: false
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
   informationEntity__is_about:
     name: informationEntity__is_about
     description: An entity or concept in the world that the information entity describes/is
@@ -688,8 +708,8 @@ slots:
     multivalued: true
   informationEntity__reported_in:
     name: informationEntity__reported_in
-    description: A DataSource (e.g. a Document, DataSet, or InformationResource) in
-      which the information represented by the InformationEntity is reported.
+    description: A DataSource (e.g. a Document, DataRecord, DataSet, or InformationResource)
+      in which the information represented by the InformationEntity is reported.
     comments:
     - This attribute identifies where information is reported, regardless of whether
       information from that source was retrieved or curated and used in creating or
@@ -719,7 +739,8 @@ slots:
     comments:
     - This attribute may identify sources from which the information represented by
       the InformationEntity was obtained, or sources from which evidence used to generate
-      or assess that information was obtained.
+      or assess that information was obtained. For example, a DataRecord may be the
+      source from which a specific Statement or DataItem is extracted.
     - Use 'sources' when information from the source was actually used to obtain,
       generate, or assess the InformationEntity, including when it is not known whether
       the retrieved information was the information itself or evidence supporting
@@ -761,6 +782,10 @@ slots:
       and abundance of supporting evidence.
     - Implementers should define a relevant source of codes or terms to use here,
       based on the needs of the domain or application.
+    - Use an Assessment in the inherited 'assessments' slot when a richer account
+      of information quality is needed, including provenance, quantitative scoring,
+      scope, or temporal applicability. The simpler information_quality slot remains
+      useful for reporting a qualitative characterization without these details.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     slot_uri: sepio-model:information_quality
@@ -1164,6 +1189,63 @@ slots:
     domain_of:
     - DataItem
     range: DataItem
+    required: false
+    multivalued: true
+  dataRecord__subtype:
+    name: dataRecord__subtype
+    description: A specific type of DataRecord, such as an ontology term record, gene
+      annotation record, disease catalog record, or variant classification record.
+    comments:
+    - Profiles may define a vocabulary of record types appropriate to their domain
+      or application.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    slot_uri: sepio-model:subtype
+    alias: subtype
+    owner: DataRecord
+    domain_of:
+    - DataRecord
+    range: Coding
+    required: false
+    multivalued: false
+    inlined: true
+    inlined_as_list: true
+  dataRecord__maintained_in:
+    name: dataRecord__maintained_in
+    description: The InformationResource in which the DataRecord is maintained as
+      a managed information record.
+    comments:
+    - This identifies the system maintaining the underlying record, regardless of
+      whether its information was retrieved from that system. Use reported_in for
+      sources in which the information is reported and 'sources' for sources actually
+      used. Use RecordMetadata.record_resource and RecordMetadata.record_dataset to
+      describe the location of a particular concrete representation of the record.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    slot_uri: sepio-model:maintained_in
+    alias: maintained_in
+    owner: DataRecord
+    domain_of:
+    - DataRecord
+    range: InformationResource
+    required: false
+    multivalued: false
+  dataRecord__urls:
+    name: dataRecord__urls
+    description: URLs providing access to the DataRecord, such as a stable entry or
+      landing page for the underlying information record.
+    comments:
+    - Use RecordMetadata.record_urls to identify locations of a particular concrete
+      representation or version of the record, and RetrievalSource.source_access_url
+      for the access endpoint used in a specific retrieval activity.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    slot_uri: sepio-model:urls
+    alias: urls
+    owner: DataRecord
+    domain_of:
+    - DataRecord
+    range: uri
     required: false
     multivalued: true
   dataSet__subtype:
@@ -1900,10 +1982,10 @@ slots:
       a Statement directly to evidence, bypassing the EvidenceLine class.
     comments:
     - Evidence items can represent different types of information, including measurements,
-      derived statistical values, study results, textual passages, and prior Statements.
-      A piece of information serves as evidence here only when it is interpreted in
-      assessing the validity of the Proposition, regardless of the direction of that
-      assessment.
+      derived statistical values, study results, textual passages, structured DataRecords,
+      and prior Statements. A piece of information serves as evidence here only when
+      it is interpreted in assessing the validity of the Proposition, regardless of
+      the direction of that assessment.
     - Use this shortcut when the implementing system does not represent EvidenceLine
       objects. If only the sources from which evidence was obtained are known or represented,
       use evidence_sources instead.
@@ -2144,10 +2226,10 @@ slots:
       assessed and assigned direction and, where applicable, strength as a single
       argument with respect to a target Proposition.
     - Examples include a DataItem representing an experimental measurement or population
-      frequency, a StudyResult, a TextPassage, or a prior Statement. For example,
-      a DataItem containing population frequency data about a variant becomes evidence
-      when assessed for the support it may offer for the Proposition that the variant
-      is pathogenic.
+      frequency, a StudyResult, a TextPassage, a DataRecord, or a prior Statement.
+      For example, a DataItem containing population frequency data about a variant
+      becomes evidence when assessed for the support it may offer for the Proposition
+      that the variant is pathogenic.
     - Use evidence_item_sources for sources from which relevant evidence items were
       obtained when individual items are not represented.
     from_schema: https://w3id.org/sepio-model
@@ -2765,6 +2847,232 @@ slots:
     range: string
     required: false
     multivalued: false
+  assessment__assessment_type:
+    name: assessment__assessment_type
+    description: The characteristic, criterion, or dimension with respect to which
+      the Entity is assessed, such as scientific quality, reliability, accuracy, expertise,
+      or completeness.
+    comments:
+    - Use a string for a community-agreed term or a Coding for a term from a defined
+      terminology or code system. Profiles may prescribe assessment type vocabularies.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    slot_uri: sepio-model:assessment_type
+    alias: assessment_type
+    owner: Assessment
+    domain_of:
+    - Assessment
+    range: Any
+    required: true
+    multivalued: false
+    inlined: true
+    inlined_as_list: true
+    any_of:
+    - range: string
+    - range: Coding
+  assessment__assessment_outcome:
+    name: assessment__assessment_outcome
+    description: A qualitative or categorical outcome of the assessment (e.g. 'high',
+      'expert', or 'verified').
+    comments:
+    - May be provided instead of or alongside assessment_score. Use the vocabulary
+      appropriate to the assessment type and metric.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    slot_uri: sepio-model:assessment_outcome
+    alias: assessment_outcome
+    owner: Assessment
+    domain_of:
+    - Assessment
+    range: Any
+    required: false
+    multivalued: false
+    inlined: true
+    inlined_as_list: true
+    any_of:
+    - range: string
+    - range: Coding
+  assessment__assessment_score:
+    name: assessment__assessment_score
+    description: A quantitative outcome of the assessment expressed as a numerical
+      score.
+    comments:
+    - No universal numerical bounds are prescribed in SEPIO Core. Profiles may constrain
+      scores to a particular metric and range, such as a normalized reliability score
+      between 0 and 1, a percentage, or a score on a five-point rating scale. Use
+      assessment_metric or the assessment method to establish how to interpret the
+      score.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    slot_uri: sepio-model:assessment_score
+    alias: assessment_score
+    owner: Assessment
+    domain_of:
+    - Assessment
+    range: float
+    required: false
+    multivalued: false
+  assessment__assessment_metric:
+    name: assessment__assessment_metric
+    description: The metric, scale, or rating system used to express the assessment
+      outcome or score.
+    comments:
+    - Identify how to interpret the result, such as its scoring scale, classification
+      framework, or measurement convention. Scores from different metrics are not
+      necessarily comparable.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    slot_uri: sepio-model:assessment_metric
+    alias: assessment_metric
+    owner: Assessment
+    domain_of:
+    - Assessment
+    range: Any
+    required: false
+    multivalued: false
+    inlined: true
+    inlined_as_list: true
+    any_of:
+    - range: string
+    - range: Coding
+  assessment__assessment_scope:
+    name: assessment__assessment_scope
+    description: A textual description of the context or constraints within which
+      the assessment applies.
+    comments:
+    - For example, an InformationResource reliability assessment may apply to a particular
+      type of claim, or an Agent expertise assessment may apply to a specific domain.
+      Profiles may specify the interpretation and permitted values of this attribute,
+      including how multiple scope values are interpreted.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    slot_uri: sepio-model:assessment_scope
+    alias: assessment_scope
+    owner: Assessment
+    domain_of:
+    - Assessment
+    range: string
+    required: false
+    multivalued: true
+  assessment__description:
+    name: assessment__description
+    description: A free-text description, explanation, or rationale for the assessment
+      and its outcome.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    slot_uri: sepio-model:description
+    alias: description
+    owner: Assessment
+    domain_of:
+    - Assessment
+    range: string
+    required: false
+    multivalued: false
+  assessment__assessor:
+    name: assessment__assessor
+    description: An Agent responsible for performing the assessment or assigning its
+      outcome.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    slot_uri: sepio-model:assessor
+    alias: assessor
+    owner: Assessment
+    domain_of:
+    - Assessment
+    range: Agent
+    required: false
+    multivalued: true
+  assessment__specified_by:
+    name: assessment__specified_by
+    description: A Method specifying the procedure or criteria followed in performing
+      the assessment.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    slot_uri: sepio-model:specified_by
+    alias: specified_by
+    owner: Assessment
+    domain_of:
+    - Assessment
+    range: Method
+    required: false
+    multivalued: true
+  assessment__date_assessed:
+    name: assessment__date_assessed
+    description: The date or date and time when the assessment was performed or assigned.
+    comments:
+    - This date is distinct from the period during which the assessment outcome applies.
+    - 'Use the most precise known value: datetime for a date and time, date for a
+      complete calendar date, or PartialDate for a known year or year and month. Do
+      not invent missing date or time components.'
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    slot_uri: sepio-model:date_assessed
+    alias: date_assessed
+    owner: Assessment
+    domain_of:
+    - Assessment
+    range: Any
+    required: false
+    multivalued: false
+    inlined: true
+    inlined_as_list: true
+    any_of:
+    - range: datetime
+    - range: date
+    - range: PartialDate
+  assessment__valid_from:
+    name: assessment__valid_from
+    description: The date or date and time when the assessment outcome becomes applicable.
+    comments:
+    - Use validity dates to distinguish historical and current assessments applicable
+      at different times. A later assessment need not invalidate an earlier assessment
+      for its original period of applicability.
+    - 'Use the most precise known value: datetime for a date and time, date for a
+      complete calendar date, or PartialDate for a known year or year and month. Do
+      not invent missing date or time components.'
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    slot_uri: sepio-model:valid_from
+    alias: valid_from
+    owner: Assessment
+    domain_of:
+    - Assessment
+    range: Any
+    required: false
+    multivalued: false
+    inlined: true
+    inlined_as_list: true
+    any_of:
+    - range: datetime
+    - range: date
+    - range: PartialDate
+  assessment__valid_to:
+    name: assessment__valid_to
+    description: The date or date and time when the assessment outcome ceases to be
+      applicable.
+    comments:
+    - Where known, this marks the end of the period of applicability, such as when
+      the assessment is superseded. An omitted value does not establish an end date.
+      Profiles may define boundary conventions and constraints on the validity interval.
+    - 'Use the most precise known value: datetime for a date and time, date for a
+      complete calendar date, or PartialDate for a known year or year and month. Do
+      not invent missing date or time components.'
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    slot_uri: sepio-model:valid_to
+    alias: valid_to
+    owner: Assessment
+    domain_of:
+    - Assessment
+    range: Any
+    required: false
+    multivalued: false
+    inlined: true
+    inlined_as_list: true
+    any_of:
+    - range: datetime
+    - range: date
+    - range: PartialDate
   recordMetadata__record_description:
     name: recordMetadata__record_description
     description: A free-text overview of the described record and its provenance,
@@ -3695,6 +4003,47 @@ slots:
     range: LogicalOperatorEnum
     required: false
     multivalued: false
+  assessments:
+    name: assessments
+    comments: &id001
+    - Use an Assessment to capture the outcome of verifying the fidelity of the passage
+      to its source text, such as whether the passage was confirmed to occur verbatim
+      in the source. The Assessment may also report the assessor, method, and date
+      of verification. This is distinct from assessing the strength of evidence the
+      passage provides for a Proposition.
+    from_schema: https://w3id.org/sepio-framework/sepio-linkml
+    slot_uri: sepio_linkml:assessments
+    range: string
+  id:
+    name: id
+    description: The logical identifier of the DataRecord object within the implementing
+      system.
+    comments: &id002
+    - This identifies the local object, which may describe a record maintained elsewhere.
+      Use 'identifiers' to report identifiers assigned to the underlying record by
+      its home system. An external identifier may be reused as the logical 'id' if
+      it satisfies local uniqueness requirements.
+    from_schema: https://w3id.org/sepio-framework/sepio-linkml
+    slot_uri: sepio_linkml:id
+    range: string
+  identifiers:
+    name: identifiers
+    comments: &id003
+    - Report business identifiers or accessions assigned to the underlying information
+      record, preferably as URIs or CURIEs identifying the record rather than the
+      subject it describes. Use RecordMetadata.record_identifier for the native identifier
+      of a particular described concrete record.
+    from_schema: https://w3id.org/sepio-framework/sepio-linkml
+    slot_uri: sepio_linkml:identifiers
+    range: string
+  label:
+    name: label
+    comments: &id004
+    - Where appropriate, use the human-readable name or title assigned to the record
+      by its home system.
+    from_schema: https://w3id.org/sepio-framework/sepio-linkml
+    slot_uri: sepio_linkml:label
+    range: string
   TextPassage_reported_in:
     name: TextPassage_reported_in
     comments:
@@ -3753,6 +4102,25 @@ slots:
     range: Contribution
     required: false
     multivalued: true
+  TextPassage_assessments:
+    name: TextPassage_assessments
+    comments:
+    - Use an Assessment to capture the outcome of verifying the fidelity of the passage
+      to its source text, such as whether the passage was confirmed to occur verbatim
+      in the source. The Assessment may also report the assessor, method, and date
+      of verification. This is distinct from assessing the strength of evidence the
+      passage provides for a Proposition.
+    from_schema: https://w3id.org/sepio-framework/sepio-linkml
+    is_a: assessments
+    domain: TextPassage
+    slot_uri: sepio_linkml:assessments
+    alias: assessments
+    owner: TextPassage
+    domain_of:
+    - TextPassage
+    is_usage_slot: true
+    usage_slot_name: assessments
+    range: string
   TextPassage_date_authored:
     name: TextPassage_date_authored
     comments:
@@ -3794,6 +4162,143 @@ slots:
     multivalued: false
     inlined: true
     inlined_as_list: true
+  DataRecord_id:
+    name: DataRecord_id
+    description: The logical identifier of the DataRecord object within the implementing
+      system.
+    comments:
+    - This identifies the local object, which may describe a record maintained elsewhere.
+      Use 'identifiers' to report identifiers assigned to the underlying record by
+      its home system. An external identifier may be reused as the logical 'id' if
+      it satisfies local uniqueness requirements.
+    from_schema: https://w3id.org/sepio-framework/sepio-linkml
+    is_a: id
+    domain: DataRecord
+    slot_uri: sepio_linkml:id
+    alias: id
+    owner: DataRecord
+    domain_of:
+    - DataRecord
+    is_usage_slot: true
+    usage_slot_name: id
+    range: string
+  DataRecord_identifiers:
+    name: DataRecord_identifiers
+    comments:
+    - Report business identifiers or accessions assigned to the underlying information
+      record, preferably as URIs or CURIEs identifying the record rather than the
+      subject it describes. Use RecordMetadata.record_identifier for the native identifier
+      of a particular described concrete record.
+    from_schema: https://w3id.org/sepio-framework/sepio-linkml
+    is_a: identifiers
+    domain: DataRecord
+    slot_uri: sepio_linkml:identifiers
+    alias: identifiers
+    owner: DataRecord
+    domain_of:
+    - DataRecord
+    is_usage_slot: true
+    usage_slot_name: identifiers
+    range: string
+  DataRecord_label:
+    name: DataRecord_label
+    comments:
+    - Where appropriate, use the human-readable name or title assigned to the record
+      by its home system.
+    from_schema: https://w3id.org/sepio-framework/sepio-linkml
+    is_a: label
+    domain: DataRecord
+    slot_uri: sepio_linkml:label
+    alias: label
+    owner: DataRecord
+    domain_of:
+    - DataRecord
+    is_usage_slot: true
+    usage_slot_name: label
+    range: string
+  DataRecord_is_about:
+    name: DataRecord_is_about
+    comments:
+    - Identify the entity or concept the record describes, such as a gene, disease,
+      variant, experimental sample, or other subject. The referenced entities or concepts
+      are distinct from the DataRecord itself.
+    from_schema: https://w3id.org/sepio-framework/sepio-linkml
+    is_a: informationEntity__is_about
+    domain: DataRecord
+    slot_uri: sepio_linkml:is_about
+    alias: is_about
+    owner: DataRecord
+    domain_of:
+    - DataRecord
+    is_usage_slot: true
+    usage_slot_name: is_about
+    range: Any
+    required: false
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  DataRecord_date_authored:
+    name: DataRecord_date_authored
+    comments:
+    - Refers to when the information content represented by the DataRecord was generated,
+      if known, rather than when a particular representation was serialized or retrieved.
+    from_schema: https://w3id.org/sepio-framework/sepio-linkml
+    is_a: informationEntity__date_authored
+    domain: DataRecord
+    slot_uri: sepio_linkml:date_authored
+    alias: date_authored
+    owner: DataRecord
+    domain_of:
+    - DataRecord
+    is_usage_slot: true
+    usage_slot_name: date_authored
+    range: Any
+    required: false
+    multivalued: false
+    inlined: true
+    inlined_as_list: true
+  DataRecord_record_metadata:
+    name: DataRecord_record_metadata
+    comments:
+    - Describes the local concrete representation of the DataRecord, not the DataRecord
+      as enduring information content or the source record as represented in another
+      system.
+    from_schema: https://w3id.org/sepio-framework/sepio-linkml
+    is_a: informationEntity__record_metadata
+    domain: DataRecord
+    slot_uri: sepio_linkml:record_metadata
+    alias: record_metadata
+    owner: DataRecord
+    domain_of:
+    - DataRecord
+    is_usage_slot: true
+    usage_slot_name: record_metadata
+    range: RecordMetadata
+    required: false
+    multivalued: false
+    inlined: true
+    inlined_as_list: true
+  DataRecord_source_record_metadata:
+    name: DataRecord_source_record_metadata
+    comments:
+    - Use to describe particular upstream concrete records actually used in producing
+      the local representation of the DataRecord, including their native identifiers,
+      versions, and containing dataset where known.
+    from_schema: https://w3id.org/sepio-framework/sepio-linkml
+    is_a: informationEntity__source_record_metadata
+    domain: DataRecord
+    slot_uri: sepio_linkml:source_record_metadata
+    alias: source_record_metadata
+    owner: DataRecord
+    domain_of:
+    - DataRecord
+    is_usage_slot: true
+    usage_slot_name: source_record_metadata
+    range: RecordMetadata
+    required: false
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
   InformationResource_id:
     name: InformationResource_id
     description: The logical identifier of the InformationResource object within the
@@ -3824,6 +4329,9 @@ slots:
     name: InformationResource_label
     description: The preferred version-independent name of the InformationResource,
       typically the name by which it is commonly known in its community of use.
+    comments:
+    - Where appropriate, use the human-readable name or title assigned to the record
+      by its home system.
     from_schema: https://w3id.org/sepio-framework/sepio-linkml
     is_a: entity__label
     domain: InformationResource
@@ -3871,6 +4379,41 @@ slots:
     range: string
     required: false
     multivalued: false
+  Statement_assessments:
+    name: Statement_assessments
+    comments:
+    - Use Assessment objects for auxiliary evaluations of the Statement, such as the
+      accuracy of its extraction from a source. Retain the dedicated 'direction',
+      'strength', and 'score' slots for assessing the validity of its Proposition.
+    from_schema: https://w3id.org/sepio-framework/sepio-linkml
+    is_a: assessments
+    domain: Statement
+    slot_uri: sepio_linkml:assessments
+    alias: assessments
+    owner: Statement
+    domain_of:
+    - Statement
+    is_usage_slot: true
+    usage_slot_name: assessments
+    range: string
+  EvidenceLine_assessments:
+    name: EvidenceLine_assessments
+    comments:
+    - Use Assessment objects for auxiliary evaluations of the EvidenceLine, distinct
+      from its assessment of evidence for or against the target Proposition. Retain
+      the dedicated direction_of_evidence_provided, strength_of_evidence_provided,
+      and score_of_evidence_provided slots for reporting that assessment.
+    from_schema: https://w3id.org/sepio-framework/sepio-linkml
+    is_a: assessments
+    domain: EvidenceLine
+    slot_uri: sepio_linkml:assessments
+    alias: assessments
+    owner: EvidenceLine
+    domain_of:
+    - EvidenceLine
+    is_usage_slot: true
+    usage_slot_name: assessments
+    range: string
 classes:
   Entity:
     name: Entity
@@ -3891,6 +4434,7 @@ classes:
     - entity__alternative_labels
     - entity__description
     - entity__extensions
+    - entity__assessments
     attributes:
       id:
         name: id
@@ -3974,6 +4518,18 @@ classes:
         range: Extension
         required: false
         multivalued: true
+      assessments:
+        name: assessments
+        description: An Assessment of a particular characteristic or dimension of
+          the Entity.
+        comments:
+        - Use this attribute to capture additional evaluations of the Entity, including
+          multiple assessments of the same characteristic by different agents, methods,
+          or over time. The Entity carrying the Assessment is the target of that evaluation.
+        status: Draft
+        range: Assessment
+        required: false
+        multivalued: true
     class_uri: sepio-model:Entity
   EvidenceItem:
     name: EvidenceItem
@@ -3992,6 +4548,10 @@ classes:
       for a particular Proposition. In SEPIO Core these entities are modeled as DataSources
       from which specific EvidenceItems are curated or retrieved, rather than as EvidenceItems
       in their entirety.
+    - A DataRecord may be sufficiently discrete to serve as an EvidenceItem in its
+      entirety, or may instead serve as a DataSource for more specific EvidenceItems
+      extracted from it. The role depends on the information actually evaluated as
+      evidence.
     - Profiles may introduce additional classes that implement this mixin where their
       instances represent appropriately scoped items of information that can be evaluated
       as evidence.
@@ -4008,6 +4568,7 @@ classes:
     - entity__alternative_labels
     - entity__description
     - entity__extensions
+    - entity__assessments
     class_uri: sepio-model:EvidenceItem
   DataSource:
     name: DataSource
@@ -4019,7 +4580,7 @@ classes:
     - Data is used here in its informatic sense, encompassing textual content, structured
       records, scientific Data, knowledge claims, and associated metadata.
     - A DataSource may be an InformationEntity whose content is directly accessed
-      (e.g. a  Document, or DataSet), or a larger system such as an InformationResource
+      (e.g. a Document, DataRecord, or DataSet), or a larger system such as an InformationResource
       through which content is made available.
     - DataSources may be used to obtain EvidenceItems, but they need not themselves
       be evidence items. A DataSource often provides many items of information, only
@@ -4042,6 +4603,7 @@ classes:
     - entity__alternative_labels
     - entity__description
     - entity__extensions
+    - entity__assessments
     class_uri: sepio-model:DataSource
   InformationEntity:
     name: InformationEntity
@@ -4067,6 +4629,7 @@ classes:
     - entity__alternative_labels
     - entity__description
     - entity__extensions
+    - entity__assessments
     - informationEntity__is_about
     - informationEntity__contributions
     - informationEntity__date_authored
@@ -4194,7 +4757,7 @@ classes:
         multivalued: true
       reported_in:
         name: reported_in
-        description: A DataSource (e.g. a Document, DataSet, or InformationResource)
+        description: A DataSource (e.g. a Document, DataRecord, DataSet, or InformationResource)
           in which the information represented by the InformationEntity is reported.
         comments:
         - This attribute identifies where information is reported, regardless of whether
@@ -4220,7 +4783,8 @@ classes:
         comments:
         - This attribute may identify sources from which the information represented
           by the InformationEntity was obtained, or sources from which evidence used
-          to generate or assess that information was obtained.
+          to generate or assess that information was obtained. For example, a DataRecord
+          may be the source from which a specific Statement or DataItem is extracted.
         - Use 'sources' when information from the source was actually used to obtain,
           generate, or assess the InformationEntity, including when it is not known
           whether the retrieved information was the information itself or evidence
@@ -4257,6 +4821,10 @@ classes:
           Assertions, the relevance and abundance of supporting evidence.
         - Implementers should define a relevant source of codes or terms to use here,
           based on the needs of the domain or application.
+        - Use an Assessment in the inherited 'assessments' slot when a richer account
+          of information quality is needed, including provenance, quantitative scoring,
+          scope, or temporal applicability. The simpler information_quality slot remains
+          useful for reporting a qualitative characterization without these details.
         status: Draft
         range: Coding
         required: false
@@ -4336,6 +4904,7 @@ classes:
     - entity__alternative_labels
     - entity__description
     - entity__extensions
+    - entity__assessments
     - informationEntity__is_about
     - informationEntity__contributions
     - informationEntity__date_authored
@@ -4396,6 +4965,7 @@ classes:
     - entity__alternative_labels
     - entity__description
     - entity__extensions
+    - entity__assessments
     - informationEntity__is_about
     - informationEntity__contributions
     - informationEntity__date_authored
@@ -4491,8 +5061,8 @@ classes:
     - A TextPassage represents the textual expression of information as a sequence
       of characters, rather than a structured semantic representation of the information
       those characters convey. It is distinct from the physical or digital artifact
-      that carries the text, and from the particular data record in which the passage
-      is encoded.
+      that carries the text, and from the particular concrete record in which the
+      passage is encoded.
     - A TextPassage may express one or more Statements, report DataItems or StudyResults,
       describe methods, or convey other types of information. It need not express
       a Statement or assert the validity of a Proposition. When a structured representation
@@ -4534,6 +5104,7 @@ classes:
     - TextPassage_reported_in
     - TextPassage_sources
     - TextPassage_contributions
+    - TextPassage_assessments
     - TextPassage_date_authored
     - TextPassage_record_metadata
     slot_usage:
@@ -4560,6 +5131,12 @@ classes:
           the agents, methods, and dates involved in extracting, selecting, or verifying
           the passage.
         is_a: informationEntity__contributions
+      assessments:
+        name: assessments
+        comments: *id001
+        from_schema: https://w3id.org/sepio-framework/sepio-linkml
+        slot_uri: sepio_linkml:assessments
+        range: string
       date_authored:
         name: date_authored
         comments:
@@ -4637,6 +5214,7 @@ classes:
     - entity__alternative_labels
     - entity__description
     - entity__extensions
+    - entity__assessments
     - informationEntity__is_about
     - informationEntity__contributions
     - informationEntity__date_authored
@@ -4750,6 +5328,162 @@ classes:
         required: false
         multivalued: true
     class_uri: sepio-model:DataItem
+  DataRecord:
+    name: DataRecord
+    definition_uri: https://w3id.org/sepio-model/DataRecord
+    description: An InformationEntity representing a discrete collection of related
+      information organized and maintained as a structured record within a dataset
+      or information system.
+    title: Data Record
+    comments:
+    - DataRecords are defined by the organization and presentation of their information
+      as discrete, structured records, not by the type, level, or granularity of the
+      information they convey. A DataRecord may report established knowledge, hypotheses,
+      predictions, classifications, experimental observations, measurements, derived
+      statistical data, annotations, free-text summaries, or combinations of these
+      and other types of information. Examples include ontology term entries, gene
+      annotation records, disease catalog entries, variant classification records,
+      and records of experimental results.
+    - A DataRecord represents the underlying structured information at the InformationEntity
+      level, independently of any particular encoding, format, location, or occasion
+      of serialization. A RecordMetadata object describes one particular concrete
+      representation of information, which may be a representation of a DataRecord
+      or another InformationEntity.
+    - A DataRecord may be represented in SEPIO simply to identify and describe an
+      existing record, what it is about, and where it is maintained, without reproducing
+      its full information content. Being external to an implementing system is a
+      contextual role, not an intrinsic feature of a DataRecord.
+    - DataRecords implement both the EvidenceItem and DataSource mixins. A record
+      is often sufficiently discrete to be evaluated in its entirety as evidence for
+      a Proposition. Alternatively, it may be a source from which specific EvidenceItems
+      (e.g. a Statement, DataItem, or TextPassage) are curated or retrieved. For example,
+      a disease catalog record may itself be evaluated as corroborating evidence for
+      a disease classification, or it may serve as the source from which a particular
+      gene-disease relationship is extracted. When a record contains substantially
+      more information than is relevant to an assessment, prefer representing and
+      evaluating the more specific evidence items rather than treating the entire
+      record as evidence. Mixin membership alone does not establish the role played
+      by a particular DataRecord.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    is_a: InformationEntity
+    mixins:
+    - EvidenceItem
+    - DataSource
+    slots:
+    - entity__type
+    - entity__alternative_labels
+    - entity__description
+    - entity__extensions
+    - entity__assessments
+    - informationEntity__contributions
+    - informationEntity__specified_by
+    - informationEntity__supporting_methods
+    - informationEntity__supporting_method_types
+    - informationEntity__derived_from
+    - informationEntity__reported_in
+    - informationEntity__sources
+    - informationEntity__information_quality
+    - dataRecord__subtype
+    - dataRecord__maintained_in
+    - dataRecord__urls
+    - DataRecord_id
+    - DataRecord_identifiers
+    - DataRecord_label
+    - DataRecord_is_about
+    - DataRecord_date_authored
+    - DataRecord_record_metadata
+    - DataRecord_source_record_metadata
+    slot_usage:
+      id:
+        name: id
+        description: The logical identifier of the DataRecord object within the implementing
+          system.
+        comments: *id002
+        from_schema: https://w3id.org/sepio-framework/sepio-linkml
+        slot_uri: sepio_linkml:id
+        range: string
+      identifiers:
+        name: identifiers
+        comments: *id003
+        from_schema: https://w3id.org/sepio-framework/sepio-linkml
+        slot_uri: sepio_linkml:identifiers
+        range: string
+      label:
+        name: label
+        comments: *id004
+        from_schema: https://w3id.org/sepio-framework/sepio-linkml
+        slot_uri: sepio_linkml:label
+        range: string
+      is_about:
+        name: is_about
+        comments:
+        - Identify the entity or concept the record describes, such as a gene, disease,
+          variant, experimental sample, or other subject. The referenced entities
+          or concepts are distinct from the DataRecord itself.
+        is_a: informationEntity__is_about
+      date_authored:
+        name: date_authored
+        comments:
+        - Refers to when the information content represented by the DataRecord was
+          generated, if known, rather than when a particular representation was serialized
+          or retrieved.
+        is_a: informationEntity__date_authored
+      record_metadata:
+        name: record_metadata
+        comments:
+        - Describes the local concrete representation of the DataRecord, not the DataRecord
+          as enduring information content or the source record as represented in another
+          system.
+        is_a: informationEntity__record_metadata
+      source_record_metadata:
+        name: source_record_metadata
+        comments:
+        - Use to describe particular upstream concrete records actually used in producing
+          the local representation of the DataRecord, including their native identifiers,
+          versions, and containing dataset where known.
+        is_a: informationEntity__source_record_metadata
+    attributes:
+      subtype:
+        name: subtype
+        description: A specific type of DataRecord, such as an ontology term record,
+          gene annotation record, disease catalog record, or variant classification
+          record.
+        comments:
+        - Profiles may define a vocabulary of record types appropriate to their domain
+          or application.
+        status: Draft
+        range: Coding
+        required: false
+        multivalued: false
+      maintained_in:
+        name: maintained_in
+        description: The InformationResource in which the DataRecord is maintained
+          as a managed information record.
+        comments:
+        - This identifies the system maintaining the underlying record, regardless
+          of whether its information was retrieved from that system. Use reported_in
+          for sources in which the information is reported and 'sources' for sources
+          actually used. Use RecordMetadata.record_resource and RecordMetadata.record_dataset
+          to describe the location of a particular concrete representation of the
+          record.
+        status: Draft
+        range: InformationResource
+        required: false
+        multivalued: false
+      urls:
+        name: urls
+        description: URLs providing access to the DataRecord, such as a stable entry
+          or landing page for the underlying information record.
+        comments:
+        - Use RecordMetadata.record_urls to identify locations of a particular concrete
+          representation or version of the record, and RetrievalSource.source_access_url
+          for the access endpoint used in a specific retrieval activity.
+        status: Draft
+        range: uri
+        required: false
+        multivalued: true
+    class_uri: sepio-model:DataRecord
   DataSet:
     name: DataSet
     definition_uri: https://w3id.org/sepio-model/DataSet
@@ -4763,6 +5497,9 @@ classes:
       or a specific version of a VCF file that describes variations observed in a
       particular patient and various annotations made on them, or a SIFT dataset of
       computational predictions of functional impact for a set of variants.
+    - Individual records of information within a DataSet may be represented as DataRecord
+      objects, without requiring the full contents of the DataSet to be represented
+      in SEPIO.
     from_schema: https://w3id.org/sepio-model
     status: Draft
     is_a: InformationEntity
@@ -4776,6 +5513,7 @@ classes:
     - entity__alternative_labels
     - entity__description
     - entity__extensions
+    - entity__assessments
     - informationEntity__is_about
     - informationEntity__contributions
     - informationEntity__date_authored
@@ -4865,9 +5603,9 @@ classes:
       multiple versions of each dataset, and provide access to its content through
       APIs, query endpoints, streaming services, data downloads, web portals, or other
       interfaces.
-    - An InformationResource is distinct from the DataSets or other InformationEntities
-      whose content it makes available, and from the Agents responsible for its maintenance
-      and operation.
+    - An InformationResource is distinct from the DataSets, DataRecords, and other
+      InformationEntities whose content it makes available, and from the Agents responsible
+      for its maintenance and operation.
     - InformationResources may serve as DataSources from which EvidenceItems are obtained
       through manual curation or automated retrieval and ingest activities, but are
       generally too expansive to serve as discrete EvidenceItems themselves.
@@ -4880,6 +5618,7 @@ classes:
     - entity__identifiers
     - entity__type
     - entity__extensions
+    - entity__assessments
     - informationResource__resource_id
     - informationResource__full_name
     - informationResource__resource_version
@@ -5028,6 +5767,7 @@ classes:
     - entity__alternative_labels
     - entity__description
     - entity__extensions
+    - entity__assessments
     - activity__subtype
     - activity__date
     - activity__performed_by
@@ -5122,6 +5862,7 @@ classes:
     - entity__alternative_labels
     - entity__description
     - entity__extensions
+    - entity__assessments
     - activity__subtype
     - activity__date
     - activity__performed_by
@@ -5197,6 +5938,7 @@ classes:
     - entity__alternative_labels
     - entity__description
     - entity__extensions
+    - entity__assessments
     - agent__subtype
     - agent__name
     attributes:
@@ -5291,6 +6033,14 @@ classes:
     - statement__has_evidence_lines
     - statement__has_evidence
     - statement__evidence_sources
+    - Statement_assessments
+    slot_usage:
+      assessments:
+        name: assessments
+        comments:
+        - Use Assessment objects for auxiliary evaluations of the Statement, such
+          as the accuracy of its extraction from a source. Retain the dedicated 'direction',
+          'strength', and 'score' slots for assessing the validity of its Proposition.
     attributes:
       statement_text:
         name: statement_text
@@ -5558,10 +6308,10 @@ classes:
           class.
         comments:
         - Evidence items can represent different types of information, including measurements,
-          derived statistical values, study results, textual passages, and prior Statements.
-          A piece of information serves as evidence here only when it is interpreted
-          in assessing the validity of the Proposition, regardless of the direction
-          of that assessment.
+          derived statistical values, study results, textual passages, structured
+          DataRecords, and prior Statements. A piece of information serves as evidence
+          here only when it is interpreted in assessing the validity of the Proposition,
+          regardless of the direction of that assessment.
         - Use this shortcut when the implementing system does not represent EvidenceLine
           objects. If only the sources from which evidence was obtained are known
           or represented, use evidence_sources instead.
@@ -5628,6 +6378,7 @@ classes:
     - entity__alternative_labels
     - entity__description
     - entity__extensions
+    - entity__assessments
     - informationEntity__is_about
     - informationEntity__contributions
     - informationEntity__date_authored
@@ -5829,6 +6580,15 @@ classes:
     - evidenceLine__strength_of_evidence_provided
     - evidenceLine__score_of_evidence_provided
     - evidenceLine__evidence_item_sources
+    - EvidenceLine_assessments
+    slot_usage:
+      assessments:
+        name: assessments
+        comments:
+        - Use Assessment objects for auxiliary evaluations of the EvidenceLine, distinct
+          from its assessment of evidence for or against the target Proposition. Retain
+          the dedicated direction_of_evidence_provided, strength_of_evidence_provided,
+          and score_of_evidence_provided slots for reporting that assessment.
     attributes:
       subtype:
         name: subtype
@@ -5879,10 +6639,10 @@ classes:
           assessed and assigned direction and, where applicable, strength as a single
           argument with respect to a target Proposition.
         - Examples include a DataItem representing an experimental measurement or
-          population frequency, a StudyResult, a TextPassage, or a prior Statement.
-          For example, a DataItem containing population frequency data about a variant
-          becomes evidence when assessed for the support it may offer for the Proposition
-          that the variant is pathogenic.
+          population frequency, a StudyResult, a TextPassage, a DataRecord, or a prior
+          Statement. For example, a DataItem containing population frequency data
+          about a variant becomes evidence when assessed for the support it may offer
+          for the Proposition that the variant is pathogenic.
         - Use evidence_item_sources for sources from which relevant evidence items
           were obtained when individual items are not represented.
         status: Draft
@@ -5985,6 +6745,7 @@ classes:
     - entity__alternative_labels
     - entity__description
     - entity__extensions
+    - entity__assessments
     - proposition__proposition_text
     - proposition__subject
     - proposition__predicate
@@ -6126,6 +6887,7 @@ classes:
     - entity__alternative_labels
     - entity__description
     - entity__extensions
+    - entity__assessments
     - studyGroup__member_count
     - studyGroup__is_subset_of
     - studyGroup__characteristics
@@ -6490,6 +7252,203 @@ classes:
         required: false
         multivalued: false
     class_uri: sepio-model:TextLocation
+  Assessment:
+    name: Assessment
+    definition_uri: https://w3id.org/sepio-model/Assessment
+    description: A reusable structure that captures the outcome of an evaluation of
+      an entity with respect to a particular characteristic, criterion, or dimension
+      of assessment, along with optional information about the context, provenance,
+      and temporal applicability of that outcome.
+    title: Assessment
+    comments:
+    - Assessment provides a lightweight way to represent the result of an evaluation
+      of the Entity that carries it, rather than the activity of performing the evaluation
+      or a formal evidence-supported Statement asserting that result.
+    - Examples include ratings of information quality or source reliability, assessments
+      of an Agent's expertise or trustworthiness, evaluations of extraction accuracy
+      or completeness, and verification of the fidelity of a TextPassage to its source.
+      An assigned role may be captured as an assessment when it represents an evaluative
+      qualification of the Agent, rather than merely reporting a role the Agent plays.
+    - The Assessment pattern provides a richer alternative to dedicated qualitative
+      assessment slots that exist on sime classes, such as InformationEntity.information_quality,
+      or  Statement.strength. The Assessment pattern should be used when provenance,
+      quantitative scoring, scope, or temporal applicability needs to be recorded.
+      It should supplement, rather than replace, dedicated assessment slots that are
+      integral to the semantics of SEPIO classes, such as those expressing the direction
+      and strength of a Statement or EvidenceLine.
+    - An Assessment should communicate a meaningful result through assessment_outcome,
+      assessment_score, 'description', or some combination of these. Profiles may
+      require specific fields, outcome vocabularies, metrics, and numerical constraints
+      appropriate to the assessment being represented.
+    from_schema: https://w3id.org/sepio-model
+    status: Draft
+    is_a: Utility
+    slots:
+    - assessment__assessment_type
+    - assessment__assessment_outcome
+    - assessment__assessment_score
+    - assessment__assessment_metric
+    - assessment__assessment_scope
+    - assessment__description
+    - assessment__assessor
+    - assessment__specified_by
+    - assessment__date_assessed
+    - assessment__valid_from
+    - assessment__valid_to
+    attributes:
+      assessment_type:
+        name: assessment_type
+        description: The characteristic, criterion, or dimension with respect to which
+          the Entity is assessed, such as scientific quality, reliability, accuracy,
+          expertise, or completeness.
+        comments:
+        - Use a string for a community-agreed term or a Coding for a term from a defined
+          terminology or code system. Profiles may prescribe assessment type vocabularies.
+        status: Draft
+        range: Any
+        required: true
+        multivalued: false
+        any_of:
+        - range: string
+        - range: Coding
+      assessment_outcome:
+        name: assessment_outcome
+        description: A qualitative or categorical outcome of the assessment (e.g.
+          'high', 'expert', or 'verified').
+        comments:
+        - May be provided instead of or alongside assessment_score. Use the vocabulary
+          appropriate to the assessment type and metric.
+        status: Draft
+        range: Any
+        required: false
+        multivalued: false
+        any_of:
+        - range: string
+        - range: Coding
+      assessment_score:
+        name: assessment_score
+        description: A quantitative outcome of the assessment expressed as a numerical
+          score.
+        comments:
+        - No universal numerical bounds are prescribed in SEPIO Core. Profiles may
+          constrain scores to a particular metric and range, such as a normalized
+          reliability score between 0 and 1, a percentage, or a score on a five-point
+          rating scale. Use assessment_metric or the assessment method to establish
+          how to interpret the score.
+        status: Draft
+        range: float
+        required: false
+        multivalued: false
+      assessment_metric:
+        name: assessment_metric
+        description: The metric, scale, or rating system used to express the assessment
+          outcome or score.
+        comments:
+        - Identify how to interpret the result, such as its scoring scale, classification
+          framework, or measurement convention. Scores from different metrics are
+          not necessarily comparable.
+        status: Draft
+        range: Any
+        required: false
+        multivalued: false
+        any_of:
+        - range: string
+        - range: Coding
+      assessment_scope:
+        name: assessment_scope
+        description: A textual description of the context or constraints within which
+          the assessment applies.
+        comments:
+        - For example, an InformationResource reliability assessment may apply to
+          a particular type of claim, or an Agent expertise assessment may apply to
+          a specific domain. Profiles may specify the interpretation and permitted
+          values of this attribute, including how multiple scope values are interpreted.
+        status: Draft
+        range: string
+        required: false
+        multivalued: true
+      description:
+        name: description
+        description: A free-text description, explanation, or rationale for the assessment
+          and its outcome.
+        status: Draft
+        range: string
+        required: false
+        multivalued: false
+      assessor:
+        name: assessor
+        description: An Agent responsible for performing the assessment or assigning
+          its outcome.
+        status: Draft
+        range: Agent
+        required: false
+        multivalued: true
+      specified_by:
+        name: specified_by
+        description: A Method specifying the procedure or criteria followed in performing
+          the assessment.
+        status: Draft
+        range: Method
+        required: false
+        multivalued: true
+      date_assessed:
+        name: date_assessed
+        description: The date or date and time when the assessment was performed or
+          assigned.
+        comments:
+        - This date is distinct from the period during which the assessment outcome
+          applies.
+        - 'Use the most precise known value: datetime for a date and time, date for
+          a complete calendar date, or PartialDate for a known year or year and month.
+          Do not invent missing date or time components.'
+        status: Draft
+        range: Any
+        required: false
+        multivalued: false
+        any_of:
+        - range: datetime
+        - range: date
+        - range: PartialDate
+      valid_from:
+        name: valid_from
+        description: The date or date and time when the assessment outcome becomes
+          applicable.
+        comments:
+        - Use validity dates to distinguish historical and current assessments applicable
+          at different times. A later assessment need not invalidate an earlier assessment
+          for its original period of applicability.
+        - 'Use the most precise known value: datetime for a date and time, date for
+          a complete calendar date, or PartialDate for a known year or year and month.
+          Do not invent missing date or time components.'
+        status: Draft
+        range: Any
+        required: false
+        multivalued: false
+        any_of:
+        - range: datetime
+        - range: date
+        - range: PartialDate
+      valid_to:
+        name: valid_to
+        description: The date or date and time when the assessment outcome ceases
+          to be applicable.
+        comments:
+        - Where known, this marks the end of the period of applicability, such as
+          when the assessment is superseded. An omitted value does not establish an
+          end date. Profiles may define boundary conventions and constraints on the
+          validity interval.
+        - 'Use the most precise known value: datetime for a date and time, date for
+          a complete calendar date, or PartialDate for a known year or year and month.
+          Do not invent missing date or time components.'
+        status: Draft
+        range: Any
+        required: false
+        multivalued: false
+        any_of:
+        - range: datetime
+        - range: date
+        - range: PartialDate
+    class_uri: sepio-model:Assessment
   RecordMetadata:
     name: RecordMetadata
     definition_uri: https://w3id.org/sepio-model/RecordMetadata
@@ -6506,6 +7465,11 @@ classes:
       serializations over time. Each RecordMetadata object describes one such concrete
       encoding - which may be text on a web page, an object in a JSON document, a
       row in a database - not describe the enduring information entity itself.
+    - In particular, a DataRecord represents the underlying structured information
+      content maintained as a record, while a RecordMetadata object describes a particular
+      concrete representation of that DataRecord. RecordMetadata can also describe
+      concrete representations of other InformationEntities, such as Statements and
+      TextPassages.
     - 'For example, a ClinGen system may ingest a ClinVar variant classification statement,
       normalize identifiers, and serialize the result as a local record. Separate
       RecordMetadata objects describe the ClinGen anchor record and the particular
@@ -6821,7 +7785,10 @@ classes:
     - RecordStatus objects may capture lifecycle, publication, review, validation,
       or other dimensions of administrative status. They may describe a current or
       historical status. These statuses concern the concrete representation, rather
-      than an assessment of the scientific validity of its information content.
+      than an assessment of the scientific validity of its information content. Use
+      Assessment or dedicated information-level assessment slots on the relevant Entity
+      to capture evaluations of the underlying information rather than the technical
+      or administrative status of its encoding.
     - A RecordStatus object should convey meaningful status information through a
       structured record_status value, a textual 'description', or both. Profiles may
       impose further constraints on the required fields, status vocabularies, and
@@ -7324,6 +8291,6 @@ classes:
     class_uri: linkml:Any
 metamodel_version: 1.12.0
 source_file: sepio_linkml.yaml
-source_file_date: '2026-12-22T05:27:07'
+source_file_date: '2026-12-22T06:25:11'
 source_file_size: 616
 

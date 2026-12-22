@@ -323,7 +323,7 @@
 <p><em>A reusable structure describing the administrative or technical status of a particular concrete record in its home system at a point in time or over an interval.</em></p>
 <h2 id="comments">Comments</h2>
 <ul>
-<li>RecordStatus objects may capture lifecycle, publication, review, validation, or other dimensions of administrative status. They may describe a current or historical status. These statuses concern the concrete representation, rather than an assessment of the scientific validity of its information content.</li>
+<li>RecordStatus objects may capture lifecycle, publication, review, validation, or other dimensions of administrative status. They may describe a current or historical status. These statuses concern the concrete representation, rather than an assessment of the scientific validity of its information content. Use Assessment or dedicated information-level assessment slots on the relevant Entity to capture evaluations of the underlying information rather than the technical or administrative status of its encoding.</li>
 <li>A RecordStatus object should convey meaningful status information through a structured record_status value, a textual 'description', or both. Profiles may impose further constraints on the required fields, status vocabularies, and allowed transitions for their workflows.</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/class/RecordStatus">sepio_linkml:class/RecordStatus</a></p>
@@ -558,7 +558,10 @@
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordStatus objects may capture lifecycle, publication, review, validation, or</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">other dimensions of administrative status. They may describe a current or historical</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">status. These statuses concern the concrete representation, rather than an assessment</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">of the scientific validity of its information content.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">of the scientific validity of its information content. Use Assessment or dedicated</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">information-level assessment slots on the relevant Entity to capture evaluations</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">of the underlying information rather than the technical or administrative status</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">of its encoding.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A RecordStatus object should convey meaningful status information through a structured</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">record_status value, a textual 'description', or both. Profiles may impose further</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">constraints on the required fields, status vocabularies, and allowed transitions</span>
@@ -578,6 +581,7 @@
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Assessment</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordStatus</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RetrievalSource</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
@@ -754,7 +758,10 @@
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordStatus objects may capture lifecycle, publication, review, validation, or</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">other dimensions of administrative status. They may describe a current or historical</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">status. These statuses concern the concrete representation, rather than an assessment</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">of the scientific validity of its information content.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">of the scientific validity of its information content. Use Assessment or dedicated</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">information-level assessment slots on the relevant Entity to capture evaluations</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">of the underlying information rather than the technical or administrative status</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">of its encoding.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A RecordStatus object should convey meaningful status information through a structured</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">record_status value, a textual 'description', or both. Profiles may impose further</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">constraints on the required fields, status vocabularies, and allowed transitions</span>
@@ -775,6 +782,7 @@
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordStatus</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Assessment</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordStatus</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RetrievalSource</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>

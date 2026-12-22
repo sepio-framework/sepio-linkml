@@ -37,6 +37,10 @@
          <lastmod>2026-12-22</lastmod>
     </url>
     <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/classes/Assessment/</loc>
+         <lastmod>2026-12-22</lastmod>
+    </url>
+    <url>
          <loc>https://sepio-framework.github.io/sepio-linkml/elements/classes/Characteristic/</loc>
          <lastmod>2026-12-22</lastmod>
     </url>
@@ -50,6 +54,10 @@
     </url>
     <url>
          <loc>https://sepio-framework.github.io/sepio-linkml/elements/classes/DataItem/</loc>
+         <lastmod>2026-12-22</lastmod>
+    </url>
+    <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/classes/DataRecord/</loc>
          <lastmod>2026-12-22</lastmod>
     </url>
     <url>
@@ -169,6 +177,34 @@
          <lastmod>2026-12-22</lastmod>
     </url>
     <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/assessment_metric/</loc>
+         <lastmod>2026-12-22</lastmod>
+    </url>
+    <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/assessment_outcome/</loc>
+         <lastmod>2026-12-22</lastmod>
+    </url>
+    <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/assessment_scope/</loc>
+         <lastmod>2026-12-22</lastmod>
+    </url>
+    <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/assessment_score/</loc>
+         <lastmod>2026-12-22</lastmod>
+    </url>
+    <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/assessment_type/</loc>
+         <lastmod>2026-12-22</lastmod>
+    </url>
+    <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/assessments/</loc>
+         <lastmod>2026-12-22</lastmod>
+    </url>
+    <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/assessor/</loc>
+         <lastmod>2026-12-22</lastmod>
+    </url>
+    <url>
          <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/characteristics/</loc>
          <lastmod>2026-12-22</lastmod>
     </url>
@@ -206,6 +242,10 @@
     </url>
     <url>
          <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/date/</loc>
+         <lastmod>2026-12-22</lastmod>
+    </url>
+    <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/date_assessed/</loc>
          <lastmod>2026-12-22</lastmod>
     </url>
     <url>
@@ -338,6 +378,10 @@
     </url>
     <url>
          <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/maintained_by/</loc>
+         <lastmod>2026-12-22</lastmod>
+    </url>
+    <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/maintained_in/</loc>
          <lastmod>2026-12-22</lastmod>
     </url>
     <url>
@@ -662,6 +706,14 @@
     </url>
     <url>
          <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/urls/</loc>
+         <lastmod>2026-12-22</lastmod>
+    </url>
+    <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/valid_from/</loc>
+         <lastmod>2026-12-22</lastmod>
+    </url>
+    <url>
+         <loc>https://sepio-framework.github.io/sepio-linkml/elements/slots/valid_to/</loc>
          <lastmod>2026-12-22</lastmod>
     </url>
     <url>

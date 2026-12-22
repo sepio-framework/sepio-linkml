@@ -499,7 +499,7 @@
 <p><em>A DataSource from which information was curated or retrieved and used to obtain, generate, or assess the InformationEntity.</em></p>
 <h2 id="comments">Comments</h2>
 <ul>
-<li>This attribute may identify sources from which the information represented by the InformationEntity was obtained, or sources from which evidence used to generate or assess that information was obtained.</li>
+<li>This attribute may identify sources from which the information represented by the InformationEntity was obtained, or sources from which evidence used to generate or assess that information was obtained. For example, a DataRecord may be the source from which a specific Statement or DataItem is extracted.</li>
 <li>Use 'sources' when information from the source was actually used to obtain, generate, or assess the InformationEntity, including when it is not known whether the retrieved information was the information itself or evidence supporting it. Use reported_in for sources known to report the information, without implying that they were used.</li>
 <li>For a Statement, use Statement.evidence_sources when it is known that a source provided information used as evidence in generating or assessing the Statement.</li>
 <li>Use RecordMetadata.record_retrieval_sources for provenance of the retrieval and transformation of particular concrete records of an InformationEntity. This is distinct from, and may complement, information-level provenance that describes how the underlying information represented was generated.</li>
@@ -540,6 +540,11 @@
 <tr>
 <td><a href="../../classes/DataItem/">DataItem</a></td>
 <td>An InformationEntity representing an individual piece of data, generated or a...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../../classes/DataRecord/">DataRecord</a></td>
+<td>An InformationEntity representing a discrete collection of related informatio...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -605,7 +610,8 @@
 <span class="nt">comments</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute may identify sources from which the information represented by the</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">InformationEntity was obtained, or sources from which evidence used to generate</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or assess that information was obtained.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or assess that information was obtained. For example, a DataRecord may be the source</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">from which a specific Statement or DataItem is extracted.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use 'sources' when information from the source was actually used to obtain, generate,</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or assess the InformationEntity, including when it is not known whether the retrieved</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">information was the information itself or evidence supporting it. Use reported_in</span>

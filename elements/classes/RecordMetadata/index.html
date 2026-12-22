@@ -324,6 +324,7 @@
 <h2 id="comments">Comments</h2>
 <ul>
 <li>SEPIO distinguishes an InformationEntity from its concrete representations. An enduring information entity, such as a Statement as an InformationEntity, represents abstracted information independently of a particular encoding in a serialized record. Such a Statement may be updated or represented in multiple serializations over time. Each RecordMetadata object describes one such concrete encoding - which may be text on a web page, an object in a JSON document, a row in a database - not describe the enduring information entity itself.</li>
+<li>In particular, a DataRecord represents the underlying structured information content maintained as a record, while a RecordMetadata object describes a particular concrete representation of that DataRecord. RecordMetadata can also describe concrete representations of other InformationEntities, such as Statements and TextPassages.</li>
 <li>For example, a ClinGen system may ingest a ClinVar variant classification statement, normalize identifiers, and serialize the result as a local record. Separate RecordMetadata objects describe the ClinGen anchor record and the particular ClinVar source record. If ClinGen instead evaluates evidence to generate a new classification statement, that knowledge-generation activity is information-level provenance, distinct from any associated record-level retrieval and serialization activities.        </li>
 <li>Each new serialization constitutes a new concrete record, even if it is content- and byte-identical to an earlier serialization. Metadata about the underlying information, such as when a claim was first generated, belongs on the InformationEntity rather than on its RecordMetadata object.</li>
 <li>Terminology: the 'anchor record' is the local record whose provenance is being represented. The 'described record' is the particular concrete record that a given RecordMetadata object describes, whether it is the anchor record or an upstream source record. A 'source record' is an upstream record from which information was obtained. 'Local' and 'external' records reside within or outside the current implementing system or dataset, respectively; an 'external' record is not necessarily a source record.</li>
@@ -689,6 +690,18 @@
 <td><a href="./">RecordMetadata</a></td>
 </tr>
 <tr>
+<td><a href="../DataRecord/">DataRecord</a></td>
+<td><a href="../../slots/record_metadata/">record_metadata</a></td>
+<td>range</td>
+<td><a href="./">RecordMetadata</a></td>
+</tr>
+<tr>
+<td><a href="../DataRecord/">DataRecord</a></td>
+<td><a href="../../slots/source_record_metadata/">source_record_metadata</a></td>
+<td>range</td>
+<td><a href="./">RecordMetadata</a></td>
+</tr>
+<tr>
 <td><a href="../DataSet/">DataSet</a></td>
 <td><a href="../../slots/record_metadata/">record_metadata</a></td>
 <td>range</td>
@@ -786,6 +799,10 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Each RecordMetadata object describes one such concrete encoding - which may be text</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">on a web page, an object in a JSON document, a row in a database - not describe</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the enduring information entity itself.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">In particular, a DataRecord represents the underlying structured information content</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">maintained as a record, while a RecordMetadata object describes a particular concrete</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">representation of that DataRecord. RecordMetadata can also describe concrete representations</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">of other InformationEntities, such as Statements and TextPassages.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'For</span><span class="nv"> </span><span class="s">example,</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">ClinGen</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">may</span><span class="nv"> </span><span class="s">ingest</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">ClinVar</span><span class="nv"> </span><span class="s">variant</span><span class="nv"> </span><span class="s">classification</span><span class="nv"> </span><span class="s">statement,</span>
 <span class="w">  </span><span class="s">normalize</span><span class="nv"> </span><span class="s">identifiers,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">serialize</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">result</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">local</span><span class="nv"> </span><span class="s">record.</span><span class="nv"> </span><span class="s">Separate</span><span class="nv"> </span><span class="s">RecordMetadata</span>
 <span class="w">  </span><span class="s">objects</span><span class="nv"> </span><span class="s">describe</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">ClinGen</span><span class="nv"> </span><span class="s">anchor</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">particular</span><span class="nv"> </span><span class="s">ClinVar</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">record.</span>
@@ -1157,6 +1174,10 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Each RecordMetadata object describes one such concrete encoding - which may be text</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">on a web page, an object in a JSON document, a row in a database - not describe</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the enduring information entity itself.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">In particular, a DataRecord represents the underlying structured information content</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">maintained as a record, while a RecordMetadata object describes a particular concrete</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">representation of that DataRecord. RecordMetadata can also describe concrete representations</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">of other InformationEntities, such as Statements and TextPassages.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'For</span><span class="nv"> </span><span class="s">example,</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">ClinGen</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">may</span><span class="nv"> </span><span class="s">ingest</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">ClinVar</span><span class="nv"> </span><span class="s">variant</span><span class="nv"> </span><span class="s">classification</span><span class="nv"> </span><span class="s">statement,</span>
 <span class="w">  </span><span class="s">normalize</span><span class="nv"> </span><span class="s">identifiers,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">serialize</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">result</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">local</span><span class="nv"> </span><span class="s">record.</span><span class="nv"> </span><span class="s">Separate</span><span class="nv"> </span><span class="s">RecordMetadata</span>
 <span class="w">  </span><span class="s">objects</span><span class="nv"> </span><span class="s">describe</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">ClinGen</span><span class="nv"> </span><span class="s">anchor</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">particular</span><span class="nv"> </span><span class="s">ClinVar</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">record.</span>

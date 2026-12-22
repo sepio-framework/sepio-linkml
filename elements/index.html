@@ -623,6 +623,10 @@
 <td>An InformationEntity representing an individual piece of data, generated or acquired through methods which reliably produce truthful information about something.</td>
 </tr>
 <tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="classes/DataRecord/">DataRecord</a></td>
+<td>An InformationEntity representing a discrete collection of related information organized and maintained as a structured record within a dataset or information system.</td>
+</tr>
+<tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="classes/DataSet/">DataSet</a></td>
 <td>A collection of related data items or records that are organized together in a common format or structure, to enable their computational manipulation as a unit.</td>
 </tr>
@@ -665,6 +669,10 @@
 <tr>
 <td><a href="classes/Utility/">Utility</a></td>
 <td>An abstract organizational class that groups classes acting as complex datatypes in the model - providing reusable collections of fields that can be plugged into other objects to capture sets of related information.</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="classes/Assessment/">Assessment</a></td>
+<td>A reusable structure that captures the outcome of an evaluation of an entity with respect to a particular characteristic, criterion, or dimension of assessment, along with optional information about the context, provenance, and temporal applicability of that outcome.</td>
 </tr>
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="classes/Characteristic/">Characteristic</a></td>
@@ -722,6 +730,34 @@
 <td>Alternative name(s) for the Entity.</td>
 </tr>
 <tr>
+<td><a href="slots/assessment_metric/">assessment_metric</a></td>
+<td>The metric, scale, or rating system used to express the assessment outcome or score.</td>
+</tr>
+<tr>
+<td><a href="slots/assessment_outcome/">assessment_outcome</a></td>
+<td>A qualitative or categorical outcome of the assessment (e.g. 'high', 'expert', or 'verified').</td>
+</tr>
+<tr>
+<td><a href="slots/assessment_scope/">assessment_scope</a></td>
+<td>A textual description of the context or constraints within which the assessment applies.</td>
+</tr>
+<tr>
+<td><a href="slots/assessment_score/">assessment_score</a></td>
+<td>A quantitative outcome of the assessment expressed as a numerical score.</td>
+</tr>
+<tr>
+<td><a href="slots/assessment_type/">assessment_type</a></td>
+<td>The characteristic, criterion, or dimension with respect to which the Entity is assessed, such as scientific quality, reliability, accuracy, expertise, or completeness.</td>
+</tr>
+<tr>
+<td><a href="slots/assessments/">assessments</a></td>
+<td>An Assessment of a particular characteristic or dimension of the Entity.</td>
+</tr>
+<tr>
+<td><a href="slots/assessor/">assessor</a></td>
+<td>An Agent responsible for performing the assessment or assigning its outcome.</td>
+</tr>
+<tr>
 <td><a href="slots/characteristics/">characteristics</a></td>
 <td>Criteria for membership in the StudyGroup, expressed as features or roles of group members, including required or excluded values.</td>
 </tr>
@@ -760,6 +796,10 @@
 <tr>
 <td><a href="slots/date/">date</a></td>
 <td>The date or date and time at which the Activity was completed.</td>
+</tr>
+<tr>
+<td><a href="slots/date_assessed/">date_assessed</a></td>
+<td>The date or date and time when the assessment was performed or assigned.</td>
 </tr>
 <tr>
 <td><a href="slots/date_authored/">date_authored</a></td>
@@ -892,6 +932,10 @@
 <tr>
 <td><a href="slots/maintained_by/">maintained_by</a></td>
 <td>An Agent responsible for maintaining and making the InformationResource available.</td>
+</tr>
+<tr>
+<td><a href="slots/maintained_in/">maintained_in</a></td>
+<td>The InformationResource in which the DataRecord is maintained as a managed information record.</td>
 </tr>
 <tr>
 <td><a href="slots/member_count/">member_count</a></td>
@@ -1043,7 +1087,7 @@
 </tr>
 <tr>
 <td><a href="slots/reported_in/">reported_in</a></td>
-<td>A DataSource (e.g. a Document, DataSet, or InformationResource) in which the information represented by the InformationEntity is reported.</td>
+<td>A DataSource (e.g. a Document, DataRecord, DataSet, or InformationResource) in which the information represented by the InformationEntity is reported.</td>
 </tr>
 <tr>
 <td><a href="slots/resource_id/">resource_id</a></td>
@@ -1216,6 +1260,14 @@
 <tr>
 <td><a href="slots/urls/">urls</a></td>
 <td>The URL/web address from which the Method can be retrieved.</td>
+</tr>
+<tr>
+<td><a href="slots/valid_from/">valid_from</a></td>
+<td>The date or date and time when the assessment outcome becomes applicable.</td>
+</tr>
+<tr>
+<td><a href="slots/valid_to/">valid_to</a></td>
+<td>The date or date and time when the assessment outcome ceases to be applicable.</td>
 </tr>
 <tr>
 <td><a href="slots/value/">value</a></td>

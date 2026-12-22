@@ -323,7 +323,7 @@
 <p><em>An InformationEntity representing a bounded sequence of characters reproduced from the source text.</em></p>
 <h2 id="comments">Comments</h2>
 <ul>
-<li>A TextPassage represents the textual expression of information as a sequence of characters, rather than a structured semantic representation of the information those characters convey. It is distinct from the physical or digital artifact that carries the text, and from the particular data record in which the passage is encoded.</li>
+<li>A TextPassage represents the textual expression of information as a sequence of characters, rather than a structured semantic representation of the information those characters convey. It is distinct from the physical or digital artifact that carries the text, and from the particular concrete record in which the passage is encoded.</li>
 <li>A TextPassage may express one or more Statements, report DataItems or StudyResults, describe methods, or convey other types of information. It need not express a Statement or assert the validity of a Proposition. When a structured representation of the information conveyed by a passage is desired, separate InformationEntity objects of the appropriate type can be created to represent that information.</li>
 <li>TextPassages can be obtained through manual curation or automated extraction methods and evaluated as evidence in assessing the validity of a Proposition, without first translating the information the text conveys into structured data or Statements. Evidence direction and strength are assessed in the context of the EvidenceLine or Statement that uses the passage as evidence, rather than being intrinsic properties of the passage.</li>
 <li>Implementers should generally identify a particular occurrence of text in a particular source and version as a TextPassage. Identical text occurring in different sources may be represented by distinct TextPassage objects to preserve their provenance.</li>
@@ -338,6 +338,15 @@
         click InformationEntity href "../InformationEntity"
 
       TextPassage : alternative_labels
+
+      TextPassage : assessments
+
+
+
+
+    TextPassage --&gt; "*" Assessment : assessments
+    click Assessment href "../Assessment"
+
 
       TextPassage : contributions
 
@@ -585,7 +594,7 @@
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <p><a href="../../slots/reported_in/">reported_in</a> --&gt; <a href="../DataSource/">DataSource</a> [*] <br/></p>
 <blockquote>
-<p>A DataSource (e.g. a Document, DataSet, or InformationResource) in which the information represented by the InformationEntity is reported. <br/></p>
+<p>A DataSource (e.g. a Document, DataRecord, DataSet, or InformationResource) in which the information represented by the InformationEntity is reported. <br/></p>
 </blockquote>
 <p>Inherited from: <a href="../InformationEntity/">InformationEntity</a></p>
 <details>
@@ -613,6 +622,7 @@
 * The quality of information is intrinsic to the information itself, and not to a particular application of the information (e.g. as evidence for making an Assertion)<br/>
 * The quality of information is one factor that goes into the confidence we have in the information's veracity (i.e. that it is an accurate reflection of reality it intends to measure or describe). Other factors informing confidence may include who did it (we may just not trust some Agents), when (if data were created 500 years ago, we may have less confidence in it), and for Assertions, the relevance and abundance of supporting evidence.<br/>
 * Implementers should define a relevant source of codes or terms to use here, based on the needs of the domain or application.<br/>
+* Use an Assessment in the inherited 'assessments' slot when a richer account of information quality is needed, including provenance, quantitative scoring, scope, or temporal applicability. The simpler information_quality slot remains useful for reporting a qualitative characterization without these details.<br/>
 </details>
 <p><a href="../../slots/record_metadata/">record_metadata</a> --&gt; <a href="../RecordMetadata/">RecordMetadata</a> [0..1] <br/></p>
 <blockquote>
@@ -688,6 +698,15 @@
 <summary>Implementation Guidance</summary>
 * Extension objects have a key-value data structure that allows definition of custom fields in the data itself. Extensions are not expected to be natively understood, but may be used for pre-negotiated exchange of message attributes between systems.<br/>
 </details>
+<p><a href="../../slots/assessments/">assessments</a> --&gt; <a href="../Assessment/">Assessment</a> [*] <br/></p>
+<blockquote>
+<p>An Assessment of a particular characteristic or dimension of the Entity. <br/></p>
+</blockquote>
+<p>Inherited from: <a href="../Entity/">Entity</a></p>
+<details>
+<summary>Implementation Guidance</summary>
+* Use an Assessment to capture the outcome of verifying the fidelity of the passage to its source text, such as whether the passage was confirmed to occur verbatim in the source. The Assessment may also report the assessor, method, and date of verification. This is distinct from assessing the strength of evidence the passage provides for a Proposition.<br/>
+</details>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
@@ -724,7 +743,8 @@
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A TextPassage represents the textual expression of information as a sequence of</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">characters, rather than a structured semantic representation of the information</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">those characters convey. It is distinct from the physical or digital artifact that</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">carries the text, and from the particular data record in which the passage is encoded.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">carries the text, and from the particular concrete record in which the passage is</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">encoded.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A TextPassage may express one or more Statements, report DataItems or StudyResults,</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">describe methods, or convey other types of information. It need not express a Statement</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or assert the validity of a Proposition. When a structured representation of the</span>
@@ -764,6 +784,14 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use Contribution objects and their inherited Activity properties to capture</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the agents, methods, and dates involved in extracting, selecting, or verifying</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the passage.</span>
+<span class="w">  </span><span class="nt">assessments</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">assessments</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use an Assessment to capture the outcome of verifying the fidelity of the passage</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to its source text, such as whether the passage was confirmed to occur verbatim</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in the source. The Assessment may also report the assessor, method, and date</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of verification. This is distinct from assessing the strength of evidence the</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">passage provides for a Proposition.</span>
 <span class="w">  </span><span class="nt">date_authored</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">date_authored</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
@@ -837,7 +865,8 @@
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A TextPassage represents the textual expression of information as a sequence of</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">characters, rather than a structured semantic representation of the information</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">those characters convey. It is distinct from the physical or digital artifact that</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">carries the text, and from the particular data record in which the passage is encoded.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">carries the text, and from the particular concrete record in which the passage is</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">encoded.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A TextPassage may express one or more Statements, report DataItems or StudyResults,</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">describe methods, or convey other types of information. It need not express a Statement</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or assert the validity of a Proposition. When a structured representation of the</span>
@@ -877,6 +906,14 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use Contribution objects and their inherited Activity properties to capture</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the agents, methods, and dates involved in extracting, selecting, or verifying</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the passage.</span>
+<span class="w">  </span><span class="nt">assessments</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">assessments</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use an Assessment to capture the outcome of verifying the fidelity of the passage</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to its source text, such as whether the passage was confirmed to occur verbatim</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in the source. The Assessment may also report the assessor, method, and date</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of verification. This is distinct from assessing the strength of evidence the</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">passage provides for a Proposition.</span>
 <span class="w">  </span><span class="nt">date_authored</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">date_authored</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
@@ -1022,6 +1059,7 @@
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InformationEntity</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Activity</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Assessment</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RetrievalSource</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Method</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
@@ -1081,8 +1119,8 @@
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">reported_in</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reported_in</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A DataSource (e.g. a Document, DataSet, or InformationResource) in</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">which the information represented by the InformationEntity is reported.</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A DataSource (e.g. a Document, DataRecord, DataSet, or InformationResource)</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in which the information represented by the InformationEntity is reported.</span>
 <span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Identifies the source in which the passage occurs, irrespective of whether the</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">passage was obtained from that source.</span>
@@ -1134,6 +1172,10 @@
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and abundance of supporting evidence.</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Implementers should define a relevant source of codes or terms to use here,</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">based on the needs of the domain or application.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use an Assessment in the inherited 'assessments' slot when a richer account</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of information quality is needed, including provenance, quantitative scoring,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">scope, or temporal applicability. The simpler information_quality slot remains</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">useful for reporting a qualitative characterization without these details.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
 <span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
@@ -1290,6 +1332,7 @@
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TextPassage</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Assessment</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordStatus</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RetrievalSource</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
@@ -1311,6 +1354,25 @@
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Extension</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">assessments</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">assessments</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An Assessment of a particular characteristic or dimension of the</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Entity.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use an Assessment to capture the outcome of verifying the fidelity of the passage</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to its source text, such as whether the passage was confirmed to occur verbatim</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">in the source. The Assessment may also report the assessor, method, and date</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">of verification. This is distinct from assessing the strength of evidence the</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">passage provides for a Proposition.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TextPassage</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Assessment</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>

@@ -496,7 +496,7 @@
 
 
 <h1 id="slot-reported_in">Slot: reported_in</h1>
-<p><em>A DataSource (e.g. a Document, DataSet, or InformationResource) in which the information represented by the InformationEntity is reported.</em></p>
+<p><em>A DataSource (e.g. a Document, DataRecord, DataSet, or InformationResource) in which the information represented by the InformationEntity is reported.</em></p>
 <h2 id="comments">Comments</h2>
 <ul>
 <li>This attribute identifies where information is reported, regardless of whether information from that source was retrieved or curated and used in creating or assessing the InformationEntity. For example, a Statement may cite a publication that expresses the same claim, even if it was not used in generating the Statement.</li>
@@ -539,6 +539,11 @@
 <tr>
 <td><a href="../../classes/DataItem/">DataItem</a></td>
 <td>An InformationEntity representing an individual piece of data, generated or a...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../../classes/DataRecord/">DataRecord</a></td>
+<td>An InformationEntity representing a discrete collection of related informatio...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -599,8 +604,8 @@
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reported_in</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A DataSource (e.g. a Document, DataSet, or InformationResource) in which</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the information represented by the InformationEntity is reported.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A DataSource (e.g. a Document, DataRecord, DataSet, or InformationResource)</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">in which the information represented by the InformationEntity is reported.</span>
 <span class="nt">comments</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This attribute identifies where information is reported, regardless of whether information</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">from that source was retrieved or curated and used in creating or assessing the</span>

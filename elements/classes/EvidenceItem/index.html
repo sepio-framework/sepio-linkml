@@ -334,6 +334,7 @@
 <ul>
 <li>Membership in this mixin indicates that instances of a class can be used as evidence. A particular item serves as evidence when it is actually evaluated in the context of an EvidenceLine or Statement; membership alone does not establish its evidential role.</li>
 <li>Documents, DataSets, and InformationResources are generally too expansive to serve as discrete EvidenceItems themselves. They may provide access to many distinct information items, only one or a few of which are relevant evidence for a particular Proposition. In SEPIO Core these entities are modeled as DataSources from which specific EvidenceItems are curated or retrieved, rather than as EvidenceItems in their entirety.</li>
+<li>A DataRecord may be sufficiently discrete to serve as an EvidenceItem in its entirety, or may instead serve as a DataSource for more specific EvidenceItems extracted from it. The role depends on the information actually evaluated as evidence.</li>
 <li>
 <p>Profiles may introduce additional classes that implement this mixin where their instances represent appropriately scoped items of information that can be evaluated as evidence.</p>
 </li>
@@ -353,6 +354,8 @@
         click TextPassage href "../TextPassage"
       EvidenceItem &lt;|-- DataItem
         click DataItem href "../DataItem"
+      EvidenceItem &lt;|-- DataRecord
+        click DataRecord href "../DataRecord"
       EvidenceItem &lt;|-- Statement
         click Statement href "../Statement"
       EvidenceItem &lt;|-- StudyResult
@@ -360,6 +363,15 @@
 
 
       EvidenceItem : alternative_labels
+
+      EvidenceItem : assessments
+
+
+
+
+    EvidenceItem --&gt; "*" Assessment : assessments
+    click Assessment href "../Assessment"
+
 
       EvidenceItem : description
 
@@ -443,6 +455,15 @@
 <summary>Implementation Guidance</summary>
 * Extension objects have a key-value data structure that allows definition of custom fields in the data itself. Extensions are not expected to be natively understood, but may be used for pre-negotiated exchange of message attributes between systems.<br/>
 </details>
+<p><a href="../../slots/assessments/">assessments</a> --&gt; <a href="../Assessment/">Assessment</a> [*] <br/></p>
+<blockquote>
+<p>An Assessment of a particular characteristic or dimension of the Entity. <br/></p>
+</blockquote>
+<p>Inherited from: <a href="../Entity/">Entity</a></p>
+<details>
+<summary>Implementation Guidance</summary>
+* Use this attribute to capture additional evaluations of the Entity, including multiple assessments of the same characteristic by different agents, methods, or over time. The Entity carrying the Assessment is the target of that evaluation.<br/>
+</details>
 <h2 id="mixin-usage">Mixin Usage</h2>
 <table>
 <thead>
@@ -459,6 +480,10 @@
 <tr>
 <td><a href="../DataItem/">DataItem</a></td>
 <td>An InformationEntity representing an individual piece of data, generated or a...</td>
+</tr>
+<tr>
+<td><a href="../DataRecord/">DataRecord</a></td>
+<td>An InformationEntity representing a discrete collection of related informatio...</td>
 </tr>
 <tr>
 <td><a href="../Statement/">Statement</a></td>
@@ -537,6 +562,9 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">items, only one or a few of which are relevant evidence for a particular Proposition.</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">In SEPIO Core these entities are modeled as DataSources from which specific EvidenceItems</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">are curated or retrieved, rather than as EvidenceItems in their entirety.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A DataRecord may be sufficiently discrete to serve as an EvidenceItem in its entirety,</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or may instead serve as a DataSource for more specific EvidenceItems extracted from</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">it. The role depends on the information actually evaluated as evidence.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Profiles may introduce additional classes that implement this mixin where their</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">instances represent appropriately scoped items of information that can be evaluated</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">as evidence.</span>
@@ -563,6 +591,9 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">items, only one or a few of which are relevant evidence for a particular Proposition.</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">In SEPIO Core these entities are modeled as DataSources from which specific EvidenceItems</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">are curated or retrieved, rather than as EvidenceItems in their entirety.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A DataRecord may be sufficiently discrete to serve as an EvidenceItem in its entirety,</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or may instead serve as a DataSource for more specific EvidenceItems extracted from</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">it. The role depends on the information actually evaluated as evidence.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Profiles may introduce additional classes that implement this mixin where their</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">instances represent appropriately scoped items of information that can be evaluated</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">as evidence.</span>
@@ -670,6 +701,7 @@
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EvidenceItem</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Assessment</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RecordStatus</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RetrievalSource</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
@@ -691,6 +723,23 @@
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Extension</span>
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">assessments</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">assessments</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An Assessment of a particular characteristic or dimension of the</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">Entity.</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use this attribute to capture additional evaluations of the Entity, including</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">multiple assessments of the same characteristic by different agents, methods,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">or over time. The Entity carrying the Assessment is the target of that evaluation.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-model</span>
+<span class="w">    </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EvidenceItem</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Assessment</span>
 <span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>

@@ -503,6 +503,7 @@
 <li>The quality of information is intrinsic to the information itself, and not to a particular application of the information (e.g. as evidence for making an Assertion)</li>
 <li>The quality of information is one factor that goes into the confidence we have in the information's veracity (i.e. that it is an accurate reflection of reality it intends to measure or describe). Other factors informing confidence may include who did it (we may just not trust some Agents), when (if data were created 500 years ago, we may have less confidence in it), and for Assertions, the relevance and abundance of supporting evidence.</li>
 <li>Implementers should define a relevant source of codes or terms to use here, based on the needs of the domain or application.</li>
+<li>Use an Assessment in the inherited 'assessments' slot when a richer account of information quality is needed, including provenance, quantitative scoring, scope, or temporal applicability. The simpler information_quality slot remains useful for reporting a qualitative characterization without these details.</li>
 </ul>
 <p>URI: <a href="https://w3id.org/sepio-framework/sepio-linkml/slot/information_quality">sepio_linkml:slot/information_quality</a></p>
 <!-- no inheritance hierarchy -->
@@ -540,6 +541,11 @@
 <tr>
 <td><a href="../../classes/DataItem/">DataItem</a></td>
 <td>An InformationEntity representing an individual piece of data, generated or a...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../../classes/DataRecord/">DataRecord</a></td>
+<td>An InformationEntity representing a discrete collection of related informatio...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -612,6 +618,10 @@
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">of supporting evidence.</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Implementers should define a relevant source of codes or terms to use here, based</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">on the needs of the domain or application.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Use an Assessment in the inherited 'assessments' slot when a richer account of information</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">quality is needed, including provenance, quantitative scoring, scope, or temporal</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">applicability. The simpler information_quality slot remains useful for reporting</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">a qualitative characterization without these details.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/sepio-framework/sepio-linkml</span>
 <span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Draft</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
